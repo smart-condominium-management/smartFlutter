@@ -1,0 +1,198 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Amharic (`am`).
+class AppLocalizationsAm extends AppLocalizations {
+  AppLocalizationsAm([String locale = 'am']) : super(locale);
+
+  @override
+  String get appName => 'Smart Condominium';
+
+  @override
+  String get welcome => 'እንኳን ደህና መጡ';
+
+  @override
+  String get login => 'ግባ';
+
+  @override
+  String get register => 'ተመዝገብ';
+
+  @override
+  String get language => 'ቋንቋ';
+
+  @override
+  String get continueLabel => 'ቀጥል';
+
+  @override
+  String get cancel => 'ሰርዝ';
+
+  @override
+  String get save => 'አስቀምጥ';
+
+  @override
+  String get loading => 'በመጫን ላይ...';
+
+  @override
+  String get error => 'ስህተት';
+
+  @override
+  String get theme => 'ገጽታ';
+
+  @override
+  String get foundationReady => 'የመተግበሪያው መሠረት ዝግጁ ነው።';
+
+  @override
+  String get errValidation => 'እባክዎ የተሳሳቱትን መስኮች ያስተካክሉ።';
+
+  @override
+  String get errCondoCodeInvalid => 'የኮንዶሚኒየም ኮዱ አልተገኘም። እባክዎ ኮሚቴውን ያረጋግጡ።';
+
+  @override
+  String get errInvalidCredentials => 'ስልክ ቁጥር ወይም የይለፍ ቃል ተሳስቷል።';
+
+  @override
+  String get errUnauthorized => 'ክፍለ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።';
+
+  @override
+  String get errTokenExpired => 'ክፍለ ጊዜዎ አልቋል። በማደስ ላይ...';
+
+  @override
+  String get errRoleNotAllowed => 'ይህ መለያ በዚህ መተግበሪያ መጠቀም አይችልም።';
+
+  @override
+  String get errAccountNotVerified => 'የኮሚቴ ማረጋገጫ በመጠበቅ ላይ ነው።';
+
+  @override
+  String get errAccountSuspended => 'መለያዎ ታግዷል። እባክዎ ኮሚቴውን ያነጋግሩ።';
+
+  @override
+  String get errPasswordChangeRequired =>
+      'ከመቀጠልዎ በፊት ጊዜያዊ የይለፍ ቃልዎን መቀየር አለብዎት።';
+
+  @override
+  String get errForbidden => 'ይህን ተግባር ለመፈጸም አልተፈቀደልዎትም።';
+
+  @override
+  String get errNotFound => 'አልተገኘም።';
+
+  @override
+  String get errDuplicateReference =>
+      'ይህ የክፍያ ማጣቀሻ ቀደም ብሎ ጥቅም ላይ ውሏል። እባክዎ ያረጋግጡ።';
+
+  @override
+  String get errPhoneAlreadyRegistered =>
+      'ይህ ስልክ ቁጥር ቀደም ብሎ ተመዝግቧል። ለመግባት ይሞክሩ።';
+
+  @override
+  String get errFaydaAlreadyRegistered =>
+      'ይህ የፋይዳ ቁጥር ቀደም ብሎ ተመዝግቧል። ኮሚቴውን ያነጋግሩ።';
+
+  @override
+  String get errInvalidState => 'ይህ ተግባር አሁን ላለው ሁኔታ አይፈቀድም። እባክዎ ያድሱ።';
+
+  @override
+  String get errEqubMinMembers => 'ለመጀመር በቂ የጸደቁ አባላት የሉም።';
+
+  @override
+  String get errAlreadyProcessed => 'ይህ ተግባር ቀደም ብሎ ተፈጽሟል።';
+
+  @override
+  String get errPayloadTooLarge => 'ፋይሉ ከ5 ሜጋባይት ይበልጣል። እባክዎ አነስተኛ ፎቶ ይምረጡ።';
+
+  @override
+  String get errUnsupportedMediaType =>
+      'ያልተደገፈ የፋይል ዓይነት። እባክዎ JPEG ወይም PNG ይምረጡ።';
+
+  @override
+  String get errRateLimited => 'በጣም ብዙ ጥያቄዎች ተልከዋል። እባክዎ ትንሽ ቆይተው ይሞክሩ።';
+
+  @override
+  String get errInternal => 'ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get errNetwork => 'የኔትወርክ ግንኙነት ችግር። እባክዎ ኢንተርኔትዎን ያረጋግጡ።';
+
+  @override
+  String get errTimeout => 'ጥያቄው ጊዜው አልፏል። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get errCancelled => 'ጥያቄው ተሰርዟል።';
+
+  @override
+  String get errConfiguration => 'የመተግበሪያው API ማዋቀር አልተሟላም።';
+
+  @override
+  String get errUnknown => 'ያልተጠበቀ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get phoneNumber => 'ስልክ ቁጥር';
+
+  @override
+  String get phoneHint => '+2519XXXXXXXX';
+
+  @override
+  String get phoneRequiredError => 'እባክዎ ስልክ ቁጥርዎን ያስገቡ።';
+
+  @override
+  String get phoneFormatError =>
+      'ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ (+2519... ወይም +2517...)።';
+
+  @override
+  String get password => 'የይለፍ ቃል';
+
+  @override
+  String get passwordRequiredError => 'እባክዎ የይለፍ ቃልዎን ያስገቡ።';
+
+  @override
+  String get showPassword => 'የይለፍ ቃል አሳይ';
+
+  @override
+  String get hidePassword => 'የይለፍ ቃል ደብቅ';
+
+  @override
+  String get logout => 'ውጣ';
+
+  @override
+  String get changePasswordTitle => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get changePasswordSubtitle =>
+      'የነዋሪ አገልግሎቶችን ከመጠቀምዎ በፊት እባክዎ አዲስ የይለፍ ቃል ያዘጋጁ።';
+
+  @override
+  String get currentPassword => 'የአሁኑ የይለፍ ቃል';
+
+  @override
+  String get newPassword => 'አዲስ የይለፍ ቃል';
+
+  @override
+  String get confirmNewPassword => 'አዲሱን የይለፍ ቃል ያረጋግጡ';
+
+  @override
+  String get passwordsDoNotMatch => 'የይለፍ ቃሎች አይመሳሰሉም።';
+
+  @override
+  String get backToLogin => 'ወደ መግቢያ ተመለስ';
+
+  @override
+  String get pendingVerificationTitle => 'መለያው ማረጋገጫ በመጠበቅ ላይ ነው';
+
+  @override
+  String get accountSuspendedTitle => 'መለያው ታግዷል';
+
+  @override
+  String get checkingSession => 'ክፍለ ጊዜዎን በማረጋገጥ ላይ...';
+
+  @override
+  String get residentProfileTitle => 'የነዋሪ መረጃ';
+
+  @override
+  String get condominiumLabel => 'ኮንዶሚኒየም';
+
+  @override
+  String get unitLabel => 'ቤት';
+}

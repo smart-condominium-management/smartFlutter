@@ -1,0 +1,99 @@
+{
+  "@@locale": "en",
+  "appName": "Smart Condominium",
+  "@appName": {
+    "description": "Application display name"
+  },
+  "welcome": "Welcome",
+  "@welcome": {
+    "description": "Welcome greeting"
+  },
+  "login": "Login",
+  "@login": {
+    "description": "Login action label"
+  },
+  "register": "Register",
+  "@register": {
+    "description": "Register action label"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Language setting label"
+  },
+  "continueLabel": "Continue",
+  "@continueLabel": {
+    "description": "Continue action button label"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel action button label"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Save action button label"
+  },
+  "loading": "Loading...",
+  "@loading": {
+    "description": "Generic loading indicator text"
+  },
+  "error": "Error",
+  "@error": {
+    "description": "Generic error title"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Theme setting label"
+  },
+  "foundationReady": "Application foundation is ready.",
+  "@foundationReady": {
+    "description": "Placeholder status message on initial screen"
+  },
+  "errValidation": "Please check the highlighted fields.",
+  "errCondoCodeInvalid": "Condominium code not found. Please check with your committee.",
+  "errInvalidCredentials": "Wrong phone number or password.",
+  "errUnauthorized": "Your session has ended. Please log in again.",
+  "errTokenExpired": "Your session expired. Refreshing...",
+  "errRoleNotAllowed": "This account must use the web admin portal.",
+  "errAccountNotVerified": "Waiting for committee verification.",
+  "errAccountSuspended": "Your account is suspended. Please contact your committee.",
+  "errPasswordChangeRequired": "You must change your temporary password before continuing.",
+  "errForbidden": "You are not allowed to perform this action.",
+  "errNotFound": "Not found.",
+  "errDuplicateReference": "This payment reference has already been used. Please check the reference.",
+  "errPhoneAlreadyRegistered": "This phone number is already registered. Try logging in.",
+  "errFaydaAlreadyRegistered": "This Fayda number is already registered. Please contact your committee.",
+  "errInvalidState": "This action is not valid for the current status. Please refresh.",
+  "errEqubMinMembers": "Not enough approved members to start.",
+  "errAlreadyProcessed": "This request has already been processed.",
+  "errPayloadTooLarge": "The file exceeds 5 MB. Please choose a smaller photo.",
+  "errUnsupportedMediaType": "Unsupported file format. Please choose a JPEG or PNG image.",
+  "errRateLimited": "Too many requests. Please wait and try again.",
+  "errInternal": "Something went wrong. Try again.",
+  "errNetwork": "Network connection error. Please check your internet connection.",
+  "errTimeout": "The request timed out. Please try again.",
+  "errCancelled": "The request was cancelled.",
+  "errConfiguration": "Application API configuration is missing.",
+  "errUnknown": "An unexpected error occurred. Please try again.",
+  "phoneNumber": "Phone number",
+  "phoneHint": "+2519XXXXXXXX",
+  "phoneRequiredError": "Please enter your phone number.",
+  "phoneFormatError": "Enter a valid Ethiopian phone number (+2519... or +2517...).",
+  "password": "Password",
+  "passwordRequiredError": "Please enter your password.",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "logout": "Logout",
+  "changePasswordTitle": "Change Password",
+  "changePasswordSubtitle": "Please set a new password before accessing resident features.",
+  "currentPassword": "Current password",
+  "newPassword": "New password",
+  "confirmNewPassword": "Confirm new password",
+  "passwordsDoNotMatch": "Passwords do not match.",
+  "backToLogin": "Back to Login",
+  "pendingVerificationTitle": "Account Pending Verification",
+  "accountSuspendedTitle": "Account Suspended",
+  "checkingSession": "Checking your session...",
+  "residentProfileTitle": "Resident Profile",
+  "condominiumLabel": "Condominium",
+  "unitLabel": "Unit"
+}
