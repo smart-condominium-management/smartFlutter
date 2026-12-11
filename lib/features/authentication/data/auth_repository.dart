@@ -1,10 +1,10 @@
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/storage_keys.dart';
 import '../../../core/network/auth_session.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/storage/secure_storage_service.dart';
+import '../presentation/providers/auth_user_provider.dart';
 import 'models/auth_response.dart';
 import 'models/auth_user.dart';
 
@@ -14,14 +14,15 @@ class AuthRepository {
     required this._secureStorage,
     required this._onLoginSuccess,
     required this._onNoSession,
+    required this._onUserLoaded,
   });
 
   final DioClient _dioClient;
   final SecureStorageService _secureStorage;
   final void Function(bool mustChangePassword) _onLoginSuccess;
   final void Function() _onNoSession;
+  final void Function(AuthUser user) _onUserLoaded;
 
-  /// Logs in a resident and securely stores the returned tokens.
   Future<AuthResponse> login({
     required String phoneNumber,
     required String password,
@@ -52,12 +53,12 @@ class AuthRepository {
       value: authResponse.refreshToken,
     );
 
+    _onUserLoaded(authResponse.user);
     _onLoginSuccess(authResponse.mustChangePassword);
 
     return authResponse;
   }
 
-  /// Restores an existing resident session using the stored access token.
   Future<AuthUser?> restoreSession() async {
     final accessToken = await _secureStorage.read(
       StorageKeys.accessToken,
@@ -82,11 +83,27 @@ class AuthRepository {
 
     final user = AuthUser.fromJson(responseData);
 
+    _onUserLoaded(user);
     _onLoginSuccess(
       responseData['mustChangePassword'] == true,
     );
 
     return user;
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await _dioClient.post<dynamic>(
+      'auth/change-password',
+      data: {
+        'currentPassword': currentPassword,
+        'newPassword': newPassword,
+      },
+    );
+
+    _onLoginSuccess(false);
   }
 }
 
@@ -104,7 +121,11 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
       }
     },
     onNoSession: () {
+      ref.read(authUserProvider.notifier).clearUser();
       ref.read(authSessionProvider.notifier).setUnauthenticated();
+    },
+    onUserLoaded: (user) {
+      ref.read(authUserProvider.notifier).setUser(user);
     },
   );
 });

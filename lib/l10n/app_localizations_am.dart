@@ -195,4 +195,109 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get unitLabel => 'ቤት';
+
+  @override
+  String get homeTitle => 'የነዋሪ ዳሽቦርድ';
+
+  @override
+  String get welcomeBack => 'እንኳን በደህና ተመለሱ';
+
+  @override
+  String get outstandingBalance => 'ያልተከፈለ ቀሪ ሂሳብ';
+
+  @override
+  String get treasuryAccount => 'የገንዘብ ሂሳብ';
+
+  @override
+  String get bankName => 'የባንክ ስም';
+
+  @override
+  String get accountNumber => 'የሂሳብ ቁጥር';
+
+  @override
+  String get accountName => 'የሂሳብ ስም';
+
+  @override
+  String get openCharges => 'ያልተከፈሉ ክፍያዎች';
+
+  @override
+  String get noOpenCharges => 'ያልተከፈሉ ክፍያዎች የሉዎትም።';
+
+  @override
+  String get chargeType => 'የክፍያ አይነት';
+
+  @override
+  String get period => 'ወቅት';
+
+  @override
+  String get amount => 'መጠን';
+
+  @override
+  String get paidAmount => 'የተከፈለ መጠን';
+
+  @override
+  String get paymentStatus => 'ሁኔታ';
+
+  @override
+  String get retry => 'እንደገና ይሞክሩ';
+
+  @override
+  String get guardFee => 'የጥበቃ ክፍያ';
+
+  @override
+  String get serviceCharge => 'የአገልግሎት ክፍያ';
+
+  @override
+  String get iddirDue => 'የእድር መዋጮ';
+
+  @override
+  String get paymentHistoryTitle => 'የክፍያ ታሪክ';
+
+  @override
+  String get allPayments => 'ሁሉም';
+
+  @override
+  String get pending => 'በመጠባበቅ ላይ';
+
+  @override
+  String get approved => 'ጸድቋል';
+
+  @override
+  String get rejected => 'ውድቅ ተደርጓል';
+
+  @override
+  String get paymentReference => 'የማጣቀሻ ቁጥር';
+
+  @override
+  String get paymentMethod => 'ዘዴ';
+
+  @override
+  String get paymentDate => 'ቀን';
+
+  @override
+  String get noPayments => 'ምንም ክፍያ አልተገኘም።';
+
+  @override
+  String get paymentHistoryError => 'የክፍያ ታሪክን መጫን አልተቻለም።';
+
+  @override
+  String get paymentSubmissionTitle => 'ክፍያ ያስገቡ';
+
+  @override
+  String get paymentReferenceHint => 'የክፍያ ማጣቀሻ ቁጥርዎን ያስገቡ';
+
+  @override
+  String get paymentAmountHint => 'ከዜሮ በላይ የሆነ ትክክለኛ መጠን ያስገቡ';
+
+  @override
+  String get selectPaymentMethod => 'የክፍያ ዘዴ ይምረጡ';
+
+  @override
+  String get submitPayment => 'ክፍያ ያስገቡ';
+
+  @override
+  String get paymentSubmitted => 'ክፍያው በተሳካ ሁኔታ ተልኳል። ሁኔታ';
+
+  @override
+  String get paymentSubmissionError => 'ክፍያውን ማስገባት አልተሳካም። እንደገና ይሞክሩ።';
 }

@@ -456,6 +456,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unit'**
   String get unitLabel;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resident Dashboard'**
+  String get homeTitle;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @outstandingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding Balance'**
+  String get outstandingBalance;
+
+  /// No description provided for @treasuryAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasury Account'**
+  String get treasuryAccount;
+
+  /// No description provided for @bankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get bankName;
+
+  /// No description provided for @accountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Number'**
+  String get accountNumber;
+
+  /// No description provided for @accountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Name'**
+  String get accountName;
+
+  /// No description provided for @openCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Charges'**
+  String get openCharges;
+
+  /// No description provided for @noOpenCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no open charges.'**
+  String get noOpenCharges;
+
+  /// No description provided for @chargeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Charge Type'**
+  String get chargeType;
+
+  /// No description provided for @period.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get period;
+
+  /// No description provided for @amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// No description provided for @paidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid Amount'**
+  String get paidAmount;
+
+  /// No description provided for @paymentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get paymentStatus;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try Again'**
+  String get retry;
+
+  /// No description provided for @guardFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Guard Fee'**
+  String get guardFee;
+
+  /// No description provided for @serviceCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Charge'**
+  String get serviceCharge;
+
+  /// No description provided for @iddirDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Iddir Due'**
+  String get iddirDue;
+
+  /// No description provided for @paymentHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment History'**
+  String get paymentHistoryTitle;
+
+  /// No description provided for @allPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allPayments;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get approved;
+
+  /// No description provided for @rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get rejected;
+
+  /// No description provided for @paymentReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get paymentReference;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get paymentMethod;
+
+  /// No description provided for @paymentDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get paymentDate;
+
+  /// No description provided for @noPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments found.'**
+  String get noPayments;
+
+  /// No description provided for @paymentHistoryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load payment history.'**
+  String get paymentHistoryError;
+
+  /// No description provided for @paymentSubmissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Payment'**
+  String get paymentSubmissionTitle;
+
+  /// No description provided for @paymentReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your payment reference number'**
+  String get paymentReferenceHint;
+
+  /// No description provided for @paymentAmountHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount greater than zero'**
+  String get paymentAmountHint;
+
+  /// No description provided for @selectPaymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Select payment method'**
+  String get selectPaymentMethod;
+
+  /// No description provided for @submitPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Payment'**
+  String get submitPayment;
+
+  /// No description provided for @paymentSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment submitted successfully. Status'**
+  String get paymentSubmitted;
+
+  /// No description provided for @paymentSubmissionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment submission failed. Please try again.'**
+  String get paymentSubmissionError;
 }
 
 class _AppLocalizationsDelegate

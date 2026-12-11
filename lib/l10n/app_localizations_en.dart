@@ -200,4 +200,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitLabel => 'Unit';
+
+  @override
+  String get homeTitle => 'Resident Dashboard';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get outstandingBalance => 'Outstanding Balance';
+
+  @override
+  String get treasuryAccount => 'Treasury Account';
+
+  @override
+  String get bankName => 'Bank';
+
+  @override
+  String get accountNumber => 'Account Number';
+
+  @override
+  String get accountName => 'Account Name';
+
+  @override
+  String get openCharges => 'Open Charges';
+
+  @override
+  String get noOpenCharges => 'You have no open charges.';
+
+  @override
+  String get chargeType => 'Charge Type';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get paidAmount => 'Paid Amount';
+
+  @override
+  String get paymentStatus => 'Status';
+
+  @override
+  String get retry => 'Try Again';
+
+  @override
+  String get guardFee => 'Guard Fee';
+
+  @override
+  String get serviceCharge => 'Service Charge';
+
+  @override
+  String get iddirDue => 'Iddir Due';
+
+  @override
+  String get paymentHistoryTitle => 'Payment History';
+
+  @override
+  String get allPayments => 'All';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get approved => 'Approved';
+
+  @override
+  String get rejected => 'Rejected';
+
+  @override
+  String get paymentReference => 'Reference';
+
+  @override
+  String get paymentMethod => 'Method';
+
+  @override
+  String get paymentDate => 'Date';
+
+  @override
+  String get noPayments => 'No payments found.';
+
+  @override
+  String get paymentHistoryError => 'Could not load payment history.';
+
+  @override
+  String get paymentSubmissionTitle => 'Submit Payment';
+
+  @override
+  String get paymentReferenceHint => 'Enter your payment reference number';
+
+  @override
+  String get paymentAmountHint => 'Enter a valid amount greater than zero';
+
+  @override
+  String get selectPaymentMethod => 'Select payment method';
+
+  @override
+  String get submitPayment => 'Submit Payment';
+
+  @override
+  String get paymentSubmitted => 'Payment submitted successfully. Status';
+
+  @override
+  String get paymentSubmissionError =>
+      'Payment submission failed. Please try again.';
 }

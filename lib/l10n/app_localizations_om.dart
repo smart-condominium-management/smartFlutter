@@ -205,4 +205,110 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get unitLabel => 'Mana';
+
+  @override
+  String get homeTitle => 'Daashboordii Jiraataa';
+
+  @override
+  String get welcomeBack => 'Baga nagaan deebitan';
+
+  @override
+  String get outstandingBalance => 'Haftee Kaffaltii';
+
+  @override
+  String get treasuryAccount => 'Herrega Baankii';
+
+  @override
+  String get bankName => 'Maqaa Baankii';
+
+  @override
+  String get accountNumber => 'Lakkoofsa Herregaa';
+
+  @override
+  String get accountName => 'Maqaa Herregaa';
+
+  @override
+  String get openCharges => 'Kaffaltiiwwan Hin Kaffalamne';
+
+  @override
+  String get noOpenCharges => 'Kaffaltiin hin kaffalamne hin jiru.';
+
+  @override
+  String get chargeType => 'Gosa Kaffaltii';
+
+  @override
+  String get period => 'Yeroo';
+
+  @override
+  String get amount => 'Hanga';
+
+  @override
+  String get paidAmount => 'Hanga Kaffalame';
+
+  @override
+  String get paymentStatus => 'Haala';
+
+  @override
+  String get retry => 'Irra deebi\'ii yaali';
+
+  @override
+  String get guardFee => 'Kaffaltii Eegumsaa';
+
+  @override
+  String get serviceCharge => 'Kaffaltii Tajaajilaa';
+
+  @override
+  String get iddirDue => 'Gumaacha Iddir';
+
+  @override
+  String get paymentHistoryTitle => 'Seenaa Kaffaltii';
+
+  @override
+  String get allPayments => 'Hunda';
+
+  @override
+  String get pending => 'Eegaa jira';
+
+  @override
+  String get approved => 'Mirkanaa\'e';
+
+  @override
+  String get rejected => 'Kuffifame';
+
+  @override
+  String get paymentReference => 'Lakkoofsa Wabii';
+
+  @override
+  String get paymentMethod => 'Mala';
+
+  @override
+  String get paymentDate => 'Guyyaa';
+
+  @override
+  String get noPayments => 'Kaffaltiin hin argamne.';
+
+  @override
+  String get paymentHistoryError => 'Seenaa kaffaltii fe\'uun hin danda\'amne.';
+
+  @override
+  String get paymentSubmissionTitle => 'Kaffaltii Galchi';
+
+  @override
+  String get paymentReferenceHint => 'Lakkoofsa wabii kaffaltii kee galchi';
+
+  @override
+  String get paymentAmountHint => 'Hanga sirrii zeeroo caalu galchi';
+
+  @override
+  String get selectPaymentMethod => 'Mala kaffaltii filadhu';
+
+  @override
+  String get submitPayment => 'Kaffaltii Galchi';
+
+  @override
+  String get paymentSubmitted => 'Kaffaltiin milkaa\'inaan ergame. Haala';
+
+  @override
+  String get paymentSubmissionError =>
+      'Kaffaltii erguun hin milkoofne. Irra deebi\'ii yaali.';
 }

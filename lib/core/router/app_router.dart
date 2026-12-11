@@ -3,11 +3,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/authentication/presentation/pages/change_password_page.dart';
 import '../../features/authentication/presentation/pages/login_page.dart';
 import '../../features/home/presentation/pages/placeholder_home_page.dart';
 import '../network/auth_session.dart';
 import 'route_names.dart';
-
+import '../../features/payments/presentation/pages/payment_history_page.dart';
+import '../../features/payments/presentation/pages/payment_submission_page.dart';
 /// Notifies GoRouter when the authentication session changes.
 class _AuthSessionRefresh extends ChangeNotifier {
   void refresh() {
@@ -18,7 +20,6 @@ class _AuthSessionRefresh extends ChangeNotifier {
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authRefresh = _AuthSessionRefresh();
 
-  // Refresh navigation whenever authentication status changes.
   ref.listen<AuthSessionStatus>(
     authSessionProvider,
     (previous, next) {
@@ -37,26 +38,41 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 
     redirect: (context, state) {
       final sessionStatus = ref.read(authSessionProvider);
+      final currentLocation = state.matchedLocation;
 
-      final isLoginPage = state.matchedLocation == RouteNames.loginPath;
+      final isLoginPage =
+          currentLocation == RouteNames.loginPath;
 
-      // Wait until the initial authentication check finishes.
+      final isChangePasswordPage =
+          currentLocation == RouteNames.changePasswordPath;
+
+      // Wait for the initial authentication check.
       if (sessionStatus == AuthSessionStatus.unknown) {
         return null;
       }
 
-      // Authenticated residents should not return to the login page.
+      // A resident who must change their temporary password
+      // can only access the change-password page.
+      if (sessionStatus ==
+          AuthSessionStatus.passwordChangeRequired) {
+        if (!isChangePasswordPage) {
+          return RouteNames.changePasswordPath;
+        }
+
+        return null;
+      }
+
+      // Fully authenticated residents should access the home page.
       if (sessionStatus == AuthSessionStatus.authenticated) {
-        if (isLoginPage) {
+        if (isLoginPage || isChangePasswordPage) {
           return RouteNames.homePath;
         }
 
         return null;
       }
 
-      // Residents without a normal authenticated session cannot access home.
+      // Residents without an authenticated session must log in.
       if (sessionStatus == AuthSessionStatus.unauthenticated ||
-          sessionStatus == AuthSessionStatus.passwordChangeRequired ||
           sessionStatus == AuthSessionStatus.pendingVerification ||
           sessionStatus == AuthSessionStatus.suspended) {
         if (!isLoginPage) {
@@ -76,9 +92,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const LoginPage(),
       ),
       GoRoute(
+        name: RouteNames.changePassword,
+        path: RouteNames.changePasswordPath,
+        builder: (context, state) => const ChangePasswordPage(),
+      ),
+      GoRoute(
         name: RouteNames.home,
         path: RouteNames.homePath,
         builder: (context, state) => const PlaceholderHomePage(),
+      ),
+      GoRoute(
+        name: RouteNames.paymentHistory,
+        path: RouteNames.paymentHistoryPath,
+        builder: (context, state) => const PaymentHistoryPage(),
+      ),
+      GoRoute(
+        name: RouteNames.paymentSubmission,
+        path: RouteNames.paymentSubmissionPath,
+        builder: (context, state) => const PaymentSubmissionPage(),
       ),
     ],
   );

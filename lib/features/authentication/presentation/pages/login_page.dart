@@ -56,62 +56,60 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     return null;
   }
 
-  Future<void> _login() async {
-    final l10n = AppLocalizations.of(context);
 
-    if (!_formKey.currentState!.validate()) {
+Future<void> _login() async {
+  final l10n = AppLocalizations.of(context);
+
+  if (!_formKey.currentState!.validate()) {
+    return;
+  }
+
+  setState(() => _isLoading = true);
+
+  try {
+    final result = await ref.read(authRepositoryProvider).login(
+          phoneNumber: _phoneController.text.trim(),
+          password: _passwordController.text,
+        );
+
+    if (!mounted) return;
+
+    if (result.mustChangePassword) {
+      context.go(RouteNames.changePasswordPath);
       return;
     }
 
-    setState(() => _isLoading = true);
+    context.go(RouteNames.homePath);
+  } on AppException catch (exception) {
+    if (!mounted) return;
 
-    try {
-      final result = await ref.read(authRepositoryProvider).login(
-            phoneNumber: _phoneController.text.trim(),
-            password: _passwordController.text,
-          );
+    final message = AppErrorLocalizer.messageForException(
+      l10n,
+      exception,
+    );
 
-      if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  } on FormatException {
+    if (!mounted) return;
 
-      if (result.mustChangePassword) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(l10n.errPasswordChangeRequired),
-          ),
-        );
-        return;
-      }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.errUnknown)),
+    );
+  } catch (_) {
+    if (!mounted) return;
 
-      context.go(RouteNames.homePath);
-    } on AppException catch (exception) {
-      if (!mounted) return;
-
-      final message = AppErrorLocalizer.messageForException(
-        l10n,
-        exception,
-      );
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
-    } on FormatException {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errUnknown)),
-      );
-    } catch (_) {
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.errUnknown)),
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _isLoading = false);
-      }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.errUnknown)),
+    );
+  } finally {
+    if (mounted) {
+      setState(() => _isLoading = false);
     }
   }
+}
+
 
   @override
   Widget build(BuildContext context) {
