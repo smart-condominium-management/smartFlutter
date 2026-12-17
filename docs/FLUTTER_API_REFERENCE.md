@@ -1,9 +1,8 @@
 # Smart Condominium — Flutter API Integration Reference
 
-> **Source of truth:** Smart Condominium Management System Prototype API & Integration Contract v1.1 (26 November 2026).  
-> **Scope:** Flutter Resident Mobile (`flutter-resident`). Anything not specified in the contract or `openapi.yaml` must be confirmed with the Backend lead via a `CONTRACT CHANGE` request before implementation.  
-> **Repository status note:** `openapi.yaml` is referenced in Contract Sections 1.1, 24.1, and 26.1 (owned by the Backend team), but is not yet present in this Flutter repository.
-
+> **Source of truth:** Smart Condominium Management System Prototype API & Integration Contract v1.2 (11 December 2026), which supersedes v1.1 (26 November 2026). The generated `openapi/openapi.json` is canonical and supersedes even v1.2 on conflict (v1.2 §1.1).
+> **Scope:** Flutter Resident Mobile (`flutter-resident`). Anything not specified in the contract or `openapi.json` must be confirmed with the Backend lead via a `CONTRACT CHANGE` request before implementation (v1.2 §1.2).
+> **Repository status note:** `openapi/openapi.json` is referenced in Contract v1.2 §1.1 and §26 but is not yet present in this Flutter repository.
 ---
 
 ## 1. Confirmed Contract Specifications
@@ -24,7 +23,7 @@
 | `Accept` | `application/json` | All REST requests |
 | `Authorization` | `Bearer <accessToken>` | All endpoints **except** `/public/*`, `POST /auth/login`, `POST /auth/register`, `POST /auth/refresh` |
 | `X-Client-App` | `flutter-resident` | Resident app calls; server enforces role-to-app match (`RESIDENT` only; admin roles receive `403 ROLE_NOT_ALLOWED`) |
-| `Accept-Language` | `am`, `om`, or `en` | Default content language when no `lang` query parameter is sent |
+| `Accept-Language` | `am`, `om`, or `en` in requests (lowercase accepted); responses return uppercase `AM`/`OM`/`EN` in `language`/`originalLang`/`availableLanguages` fields (v1.2 §5.1) | Default content language when no `lang` query parameter is sent |
 | `Idempotency-Key` | UUID v4 string | Recommended on `POST /payments`, `POST /equbs/:id/join-requests`, `POST /iddirs/:id/claims` (24-hour replay window on `/payments`) |
 
 ### 1.3 Data & Formatting Rules (Sections 5.2, 5.3, 5.4)

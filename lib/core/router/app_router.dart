@@ -1,15 +1,20 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/announcements/data/models/announcement.dart';
+import '../../features/announcements/presentation/pages/announcement_detail_page.dart';
+import '../../features/announcements/presentation/pages/announcements_page.dart';
 import '../../features/authentication/presentation/pages/change_password_page.dart';
 import '../../features/authentication/presentation/pages/login_page.dart';
 import '../../features/home/presentation/pages/placeholder_home_page.dart';
-import '../network/auth_session.dart';
-import 'route_names.dart';
+import '../../features/maintenance/presentation/pages/maintenance_history_page.dart';
+import '../../features/maintenance/presentation/pages/maintenance_submission_page.dart';
 import '../../features/payments/presentation/pages/payment_history_page.dart';
 import '../../features/payments/presentation/pages/payment_submission_page.dart';
+import '../network/auth_session.dart';
+import 'route_names.dart';
+
 /// Notifies GoRouter when the authentication session changes.
 class _AuthSessionRefresh extends ChangeNotifier {
   void refresh() {
@@ -110,6 +115,38 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: RouteNames.paymentSubmission,
         path: RouteNames.paymentSubmissionPath,
         builder: (context, state) => const PaymentSubmissionPage(),
+      ),
+      GoRoute(
+        name: RouteNames.maintenanceHistory,
+        path: RouteNames.maintenanceHistoryPath,
+        builder: (context, state) => const MaintenanceHistoryPage(),
+      ),
+      GoRoute(
+        name: RouteNames.maintenanceSubmission,
+        path: RouteNames.maintenanceSubmissionPath,
+        builder: (context, state) => const MaintenanceSubmissionPage(),
+      ),
+      GoRoute(
+        name: RouteNames.announcements,
+        path: RouteNames.announcementsPath,
+        builder: (context, state) => const AnnouncementsPage(),
+      ),
+      GoRoute(
+        name: RouteNames.announcementDetail,
+        path: RouteNames.announcementDetailPath,
+        builder: (context, state) {
+          final announcement = state.extra;
+
+          if (announcement is! Announcement) {
+            // Deep link or refresh without `extra`: send the user back
+            // to the announcements list rather than throwing a cast error.
+            return const AnnouncementsPage();
+          }
+
+          return AnnouncementDetailPage(
+            announcement: announcement,
+          );
+        },
       ),
     ],
   );

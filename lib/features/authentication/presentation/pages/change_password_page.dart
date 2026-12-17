@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,12 +12,10 @@ class ChangePasswordPage extends ConsumerStatefulWidget {
   const ChangePasswordPage({super.key});
 
   @override
-  ConsumerState<ChangePasswordPage> createState() =>
-      _ChangePasswordPageState();
+  ConsumerState<ChangePasswordPage> createState() => _ChangePasswordPageState();
 }
 
-class _ChangePasswordPageState
-    extends ConsumerState<ChangePasswordPage> {
+class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
   final _formKey = GlobalKey<FormState>();
 
   final _currentPasswordController = TextEditingController();
@@ -48,7 +45,9 @@ class _ChangePasswordPageState
     });
 
     try {
-      await ref.read(authRepositoryProvider).changePassword(
+      await ref
+          .read(authRepositoryProvider)
+          .changePassword(
             currentPassword: _currentPasswordController.text,
             newPassword: _newPasswordController.text,
           );
@@ -63,12 +62,7 @@ class _ChangePasswordPageState
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            AppErrorLocalizer.messageForException(
-              l10n,
-              exception,
-            ),
-          ),
+          content: Text(AppErrorLocalizer.messageForException(l10n, exception)),
         ),
       );
     } finally {
@@ -93,9 +87,7 @@ class _ChangePasswordPageState
       suffixIcon: IconButton(
         tooltip: obscureText ? showLabel : hideLabel,
         onPressed: onVisibilityToggle,
-        icon: Icon(
-          obscureText ? Icons.visibility_off : Icons.visibility,
-        ),
+        icon: Icon(obscureText ? Icons.visibility_off : Icons.visibility),
       ),
     );
   }
@@ -120,20 +112,13 @@ class _ChangePasswordPageState
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(
-                      Icons.lock_reset,
-                      size: 64,
-                    ),
+                    const Icon(Icons.lock_reset, size: 64),
                     const SizedBox(height: 24),
                     Text(
                       l10n.changePasswordTitle,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineSmall
-                          ?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 12),
                     Text(
@@ -152,8 +137,7 @@ class _ChangePasswordPageState
                         hideLabel: l10n.hidePassword,
                         onVisibilityToggle: () {
                           setState(() {
-                            _obscureCurrentPassword =
-                                !_obscureCurrentPassword;
+                            _obscureCurrentPassword = !_obscureCurrentPassword;
                           });
                         },
                       ),
@@ -176,8 +160,7 @@ class _ChangePasswordPageState
                         hideLabel: l10n.hidePassword,
                         onVisibilityToggle: () {
                           setState(() {
-                            _obscureNewPassword =
-                                !_obscureNewPassword;
+                            _obscureNewPassword = !_obscureNewPassword;
                           });
                         },
                       ),
@@ -200,8 +183,7 @@ class _ChangePasswordPageState
                         hideLabel: l10n.hidePassword,
                         onVisibilityToggle: () {
                           setState(() {
-                            _obscureConfirmPassword =
-                                !_obscureConfirmPassword;
+                            _obscureConfirmPassword = !_obscureConfirmPassword;
                           });
                         },
                       ),
@@ -225,9 +207,7 @@ class _ChangePasswordPageState
                           ? const SizedBox(
                               height: 22,
                               width: 22,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : Text(l10n.changePasswordTitle),
                     ),

@@ -1,4 +1,3 @@
-
 class ResidentBalance {
   const ResidentBalance({
     required this.unit,
@@ -26,9 +25,8 @@ class ResidentBalance {
       ),
       openCharges: (json['openCharges'] as List<dynamic>? ?? [])
           .map(
-            (item) => OpenCharge.fromJson(
-              Map<String, dynamic>.from(item as Map),
-            ),
+            (item) =>
+                OpenCharge.fromJson(Map<String, dynamic>.from(item as Map)),
           )
           .toList(),
     );
@@ -36,10 +34,7 @@ class ResidentBalance {
 }
 
 class ResidentUnit {
-  const ResidentUnit({
-    required this.id,
-    required this.label,
-  });
+  const ResidentUnit({required this.id, required this.label});
 
   final String id;
   final String label;

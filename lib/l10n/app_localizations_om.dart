@@ -49,6 +49,11 @@ class AppLocalizationsOm extends AppLocalizations {
   String get errValidation => 'Maaloo dirreewwan agarsiifaman sirreessaa.';
 
   @override
+  String errValidationFields(String fields) {
+    return 'Maaloo dirreewwan kana sirreessaa: $fields';
+  }
+
+  @override
   String get errCondoCodeInvalid =>
       'Koodiin kondominiyeemii hin argamne. Koree waliin mirkaneessaa.';
 
@@ -87,6 +92,9 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get errDuplicateReference =>
       'Lakkoofsi wabii kaffaltii kun kanaan dura itti fayyadameera. Maaloo mirkaneessi.';
+
+  @override
+  String get errAmountExceedsBalance => 'Hangi kaffaltii hafeen keessan caala.';
 
   @override
   String get errPhoneAlreadyRegistered =>

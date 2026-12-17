@@ -1,4 +1,3 @@
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/dio_client.dart';
@@ -10,9 +9,7 @@ class HomeRepository {
   final DioClient _dioClient;
 
   Future<ResidentBalance> getResidentBalance() async {
-    final response = await _dioClient.get(
-      'residents/me/balance',
-    );
+    final response = await _dioClient.get('residents/me/balance');
 
     final data = response.data;
 
@@ -21,9 +18,7 @@ class HomeRepository {
     }
 
     if (data is Map) {
-      return ResidentBalance.fromJson(
-        Map<String, dynamic>.from(data),
-      );
+      return ResidentBalance.fromJson(Map<String, dynamic>.from(data));
     }
 
     throw const FormatException(
@@ -33,7 +28,5 @@ class HomeRepository {
 }
 
 final homeRepositoryProvider = Provider<HomeRepository>((ref) {
-  return HomeRepository(
-    dioClient: ref.watch(dioClientProvider),
-  );
+  return HomeRepository(dioClient: ref.watch(dioClientProvider));
 });

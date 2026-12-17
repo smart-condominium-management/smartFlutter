@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -52,10 +51,7 @@ class SmartCondominiumApp extends ConsumerWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.wifi_off,
-                      size: 48,
-                    ),
+                    const Icon(Icons.wifi_off, size: 48),
                     const SizedBox(height: 16),
                     const Text(
                       'Unable to check your session.',

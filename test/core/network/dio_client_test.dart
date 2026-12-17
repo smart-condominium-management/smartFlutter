@@ -75,19 +75,19 @@ void main() {
           ApiConstants.localBaseOrigin,
           ApiConstants.defaultApiBasePath,
         ),
-        'http://localhost:4000/api/v1',
+        'http://localhost:4000/api/v1/',
       );
       expect(
         ApiConstants.resolveBaseUrl(
           'https://dev.example.com/api/v1',
           '/api/v1',
         ),
-        'https://dev.example.com/api/v1',
+        'https://dev.example.com/api/v1/',
       );
       expect(
         ApiConstants.resolveSocketOrigin(
           socketUrlOverride: '',
-          apiBaseUrl: 'https://dev.example.com/api/v1',
+          apiBaseUrl: 'https://dev.example.com/api/v1/',
         ),
         'https://dev.example.com',
       );

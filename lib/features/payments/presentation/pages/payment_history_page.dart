@@ -1,7 +1,7 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/router/route_names.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../providers/payment_provider.dart';
@@ -10,19 +10,18 @@ class PaymentHistoryPage extends ConsumerStatefulWidget {
   const PaymentHistoryPage({super.key});
 
   @override
-  ConsumerState<PaymentHistoryPage> createState() =>
-      _PaymentHistoryPageState();
+  ConsumerState<PaymentHistoryPage> createState() => _PaymentHistoryPageState();
 }
 
-class _PaymentHistoryPageState
-    extends ConsumerState<PaymentHistoryPage> {
+class _PaymentHistoryPageState extends ConsumerState<PaymentHistoryPage> {
   String? _selectedStatus;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final paymentsAsync =
-        ref.watch(filteredPaymentHistoryProvider(_selectedStatus));
+    final paymentsAsync = ref.watch(
+      filteredPaymentHistoryProvider(_selectedStatus),
+    );
 
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -36,17 +35,17 @@ class _PaymentHistoryPageState
 
     return Scaffold(
       appBar: AppBar(
-  title: Text(l10n.paymentHistoryTitle),
-  actions: [
-    IconButton(
-      tooltip: l10n.submitPayment,
-      icon: const Icon(Icons.add_card),
-      onPressed: () {
-        context.push(RouteNames.paymentSubmissionPath);
-      },
-    ),
-  ],
-),
+        title: Text(l10n.paymentHistoryTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.submitPayment,
+            icon: const Icon(Icons.add_card),
+            onPressed: () {
+              context.push(RouteNames.paymentSubmissionPath);
+            },
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -77,9 +76,8 @@ class _PaymentHistoryPageState
                 ),
                 Expanded(
                   child: paymentsAsync.when(
-                    loading: () => const Center(
-                      child: CircularProgressIndicator(),
-                    ),
+                    loading: () =>
+                        const Center(child: CircularProgressIndicator()),
                     error: (error, stackTrace) => Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
@@ -118,14 +116,12 @@ class _PaymentHistoryPageState
                         return RefreshIndicator(
                           onRefresh: () async {
                             await ref.read(
-                              filteredPaymentHistoryProvider(
-                                _selectedStatus,
-                              ).future,
+                              filteredPaymentHistoryProvider(_selectedStatus)
+                                  .future,
                             );
                           },
                           child: ListView(
-                            physics:
-                                const AlwaysScrollableScrollPhysics(),
+                            physics: const AlwaysScrollableScrollPhysics(),
                             children: [
                               const SizedBox(height: 120),
                               Icon(
@@ -148,14 +144,12 @@ class _PaymentHistoryPageState
                       return RefreshIndicator(
                         onRefresh: () async {
                           await ref.read(
-                            filteredPaymentHistoryProvider(
-                              _selectedStatus,
-                            ).future,
+                            filteredPaymentHistoryProvider(_selectedStatus)
+                                .future,
                           );
                         },
                         child: ListView.separated(
-                          physics:
-                              const AlwaysScrollableScrollPhysics(),
+                          physics: const AlwaysScrollableScrollPhysics(),
                           padding: const EdgeInsets.all(16),
                           itemCount: payments.length,
                           separatorBuilder: (_, _) =>
@@ -163,15 +157,15 @@ class _PaymentHistoryPageState
                           itemBuilder: (context, index) {
                             final payment = payments[index];
 
-                            final statusColor =
-                                switch (payment.status.toUpperCase()) {
+                            final statusColor = switch (payment.status
+                                .toUpperCase()) {
                               'APPROVED' => Colors.green,
                               'REJECTED' => colorScheme.error,
                               _ => Colors.orange,
                             };
 
-                            final statusLabel =
-                                switch (payment.status.toUpperCase()) {
+                            final statusLabel = switch (payment.status
+                                .toUpperCase()) {
                               'APPROVED' => l10n.approved,
                               'REJECTED' => l10n.rejected,
                               _ => l10n.pending,
@@ -187,27 +181,23 @@ class _PaymentHistoryPageState
                               child: Padding(
                                 padding: const EdgeInsets.all(16),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       children: [
-                                        const Icon(
-                                          Icons.receipt_long_outlined,
-                                        ),
+                                        const Icon(Icons.receipt_long_outlined),
                                         const SizedBox(width: 10),
                                         Expanded(
                                           child: Text(
                                             payment.referenceNumber,
                                             style: textTheme.titleMedium
                                                 ?.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                            ),
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                           ),
                                         ),
                                         Container(
-                                          padding:
-                                              const EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                             horizontal: 10,
                                             vertical: 5,
                                           ),
@@ -215,8 +205,9 @@ class _PaymentHistoryPageState
                                             color: statusColor.withValues(
                                               alpha: 0.12,
                                             ),
-                                            borderRadius:
-                                                BorderRadius.circular(20),
+                                            borderRadius: BorderRadius.circular(
+                                              20,
+                                            ),
                                           ),
                                           child: Text(
                                             statusLabel,
@@ -261,10 +252,7 @@ class _PaymentHistoryPageState
 }
 
 class _PaymentDetailRow extends StatelessWidget {
-  const _PaymentDetailRow({
-    required this.label,
-    required this.value,
-  });
+  const _PaymentDetailRow({required this.label, required this.value});
 
   final String label;
   final String value;
@@ -281,9 +269,7 @@ class _PaymentDetailRow extends StatelessWidget {
             child: Text(
               label,
               style: textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context)
-                    .colorScheme
-                    .onSurfaceVariant,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
           ),

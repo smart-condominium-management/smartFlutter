@@ -1,4 +1,3 @@
-
 import 'auth_user.dart';
 
 class AuthResponse {
@@ -22,9 +21,7 @@ class AuthResponse {
       refreshToken: json['refreshToken'] as String,
       expiresIn: json['expiresIn'] as int,
       mustChangePassword: json['mustChangePassword'] as bool,
-      user: AuthUser.fromJson(
-        json['user'] as Map<String, dynamic>,
-      ),
+      user: AuthUser.fromJson(json['user'] as Map<String, dynamic>),
     );
   }
 }

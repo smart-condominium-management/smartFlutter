@@ -1,4 +1,3 @@
-
 class Payment {
   const Payment({
     required this.id,
@@ -18,12 +17,14 @@ class Payment {
 
   factory Payment.fromJson(Map<String, dynamic> json) {
     return Payment(
-      id: json['id'].toString(),
-      status: json['status'].toString(),
-      referenceNumber: json['referenceNumber'].toString(),
-      amount: json['amount'].toString(),
-      method: json['method'].toString(),
-      createdAt: DateTime.parse(json['createdAt'].toString()),
+      id: json['id']?.toString() ?? '',
+      status: json['status']?.toString() ?? 'PENDING',
+      referenceNumber: json['referenceNumber']?.toString() ?? '',
+      amount: json['amount']?.toString() ?? '0.00',
+      method: json['method']?.toString() ?? '',
+      createdAt:
+          DateTime.tryParse(json['createdAt']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
     );
   }
 }

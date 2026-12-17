@@ -1,7 +1,6 @@
-
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/errors/error_localizer.dart';
@@ -17,14 +16,18 @@ class PaymentSubmissionPage extends ConsumerStatefulWidget {
       _PaymentSubmissionPageState();
 }
 
-class _PaymentSubmissionPageState
-    extends ConsumerState<PaymentSubmissionPage> {
+class _PaymentSubmissionPageState extends ConsumerState<PaymentSubmissionPage> {
   final _formKey = GlobalKey<FormState>();
   final _referenceController = TextEditingController();
   final _amountController = TextEditingController();
 
   String? _selectedMethod;
   bool _isSubmitting = false;
+
+  // Per-field errors returned by the backend's VALIDATION_ERROR details.
+  // Keys match the contract's request field names (referenceNumber, amount,
+  // method) so backend `details[].field` maps directly.
+  final Map<String, String> _serverFieldErrors = {};
 
   final List<String> _paymentMethods = [
     'CBE',
@@ -41,7 +44,18 @@ class _PaymentSubmissionPageState
     super.dispose();
   }
 
+  void _clearServerFieldError(String field) {
+    if (_serverFieldErrors.remove(field) != null && mounted) {
+      setState(() {});
+    }
+  }
+
   Future<void> _submitPayment() async {
+    // Clear previous server-side errors before a new attempt.
+    setState(() {
+      _serverFieldErrors.clear();
+    });
+
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -68,27 +82,43 @@ class _PaymentSubmissionPageState
         _referenceController.clear();
         _amountController.clear();
         _selectedMethod = null;
+        _serverFieldErrors.clear();
       });
 
       final l10n = AppLocalizations.of(context);
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            '${l10n.paymentSubmitted} (${payment.status})',
-          ),
+          content: Text('${l10n.paymentSubmitted} (${payment.status})'),
           backgroundColor: Colors.green,
+        ),
+      );
+    } on ValidationException catch (error) {
+      if (!mounted) return;
+
+      final l10n = AppLocalizations.of(context);
+
+      // Map backend details to form fields (Contract §5.5: "Highlight fields
+      // in error.details").
+      setState(() {
+        for (final detail in error.details) {
+          _serverFieldErrors[detail.field] = detail.issue;
+        }
+      });
+
+      final message = AppErrorLocalizer.messageForException(l10n, error);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+          backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
     } on AppException catch (error) {
       if (!mounted) return;
 
       final l10n = AppLocalizations.of(context);
-
-      final message = AppErrorLocalizer.messageForException(
-        l10n,
-        error,
-      );
+      final message = AppErrorLocalizer.messageForException(l10n, error);
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -104,9 +134,7 @@ class _PaymentSubmissionPageState
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            AppLocalizations.of(context).paymentSubmissionError,
-          ),
+          content: Text(AppLocalizations.of(context).paymentSubmissionError),
           backgroundColor: Theme.of(context).colorScheme.error,
         ),
       );
@@ -125,9 +153,7 @@ class _PaymentSubmissionPageState
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.paymentSubmissionTitle),
-      ),
+      appBar: AppBar(title: Text(l10n.paymentSubmissionTitle)),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -160,16 +186,15 @@ class _PaymentSubmissionPageState
                           decoration: InputDecoration(
                             labelText: l10n.paymentReference,
                             hintText: l10n.paymentReferenceHint,
-                            prefixIcon: const Icon(
-                              Icons.receipt_outlined,
-                            ),
+                            prefixIcon: const Icon(Icons.receipt_outlined),
                             border: const OutlineInputBorder(),
+                            errorText: _serverFieldErrors['referenceNumber'],
                           ),
-                          textCapitalization:
-                              TextCapitalization.characters,
+                          textCapitalization: TextCapitalization.characters,
+                          onChanged: (_) =>
+                              _clearServerFieldError('referenceNumber'),
                           validator: (value) {
-                            if (value == null ||
-                                value.trim().isEmpty) {
+                            if (value == null || value.trim().isEmpty) {
                               return l10n.paymentReferenceHint;
                             }
                             return null;
@@ -184,13 +209,11 @@ class _PaymentSubmissionPageState
                             labelText: l10n.amount,
                             hintText: l10n.paymentAmountHint,
                             prefixText: 'ETB ',
-                            prefixIcon: const Icon(
-                              Icons.attach_money,
-                            ),
+                            prefixIcon: const Icon(Icons.attach_money),
                             border: const OutlineInputBorder(),
+                            errorText: _serverFieldErrors['amount'],
                           ),
-                          keyboardType:
-                              const TextInputType.numberWithOptions(
+                          keyboardType: const TextInputType.numberWithOptions(
                             decimal: true,
                           ),
                           inputFormatters: [
@@ -198,14 +221,13 @@ class _PaymentSubmissionPageState
                               RegExp(r'^\d*\.?\d{0,2}'),
                             ),
                           ],
+                          onChanged: (_) => _clearServerFieldError('amount'),
                           validator: (value) {
-                            if (value == null ||
-                                value.trim().isEmpty) {
+                            if (value == null || value.trim().isEmpty) {
                               return l10n.paymentAmountHint;
                             }
 
-                            final amount =
-                                double.tryParse(value.trim());
+                            final amount = double.tryParse(value.trim());
 
                             if (amount == null || amount <= 0) {
                               return l10n.paymentAmountHint;
@@ -221,23 +243,21 @@ class _PaymentSubmissionPageState
                           initialValue: _selectedMethod,
                           decoration: InputDecoration(
                             labelText: l10n.paymentMethod,
-                            prefixIcon: const Icon(
-                              Icons.account_balance,
-                            ),
+                            prefixIcon: const Icon(Icons.account_balance),
                             border: const OutlineInputBorder(),
+                            errorText: _serverFieldErrors['method'],
                           ),
                           hint: Text(l10n.selectPaymentMethod),
                           items: _paymentMethods.map((method) {
                             return DropdownMenuItem<String>(
                               value: method,
-                              child: Text(
-                                method.replaceAll('_', ' '),
-                              ),
+                              child: Text(method.replaceAll('_', ' ')),
                             );
                           }).toList(),
                           onChanged: _isSubmitting
                               ? null
                               : (value) {
+                                  _clearServerFieldError('method');
                                   setState(() {
                                     _selectedMethod = value;
                                   });
@@ -253,8 +273,7 @@ class _PaymentSubmissionPageState
                         const SizedBox(height: 28),
 
                         FilledButton.icon(
-                          onPressed:
-                              _isSubmitting ? null : _submitPayment,
+                          onPressed: _isSubmitting ? null : _submitPayment,
                           icon: _isSubmitting
                               ? const SizedBox(
                                   width: 18,
@@ -265,9 +284,7 @@ class _PaymentSubmissionPageState
                                 )
                               : const Icon(Icons.send),
                           label: Text(
-                            _isSubmitting
-                                ? l10n.pending
-                                : l10n.submitPayment,
+                            _isSubmitting ? l10n.pending : l10n.submitPayment,
                           ),
                         ),
                       ],

@@ -12,7 +12,11 @@
   "error": "ስህተት",
   "theme": "ገጽታ",
   "foundationReady": "የመተግበሪያው መሠረት ዝግጁ ነው።",
-  "errValidation": "እባክዎ የተሳሳቱትን መስኮች ያስተካክሉ።",
+  "errValidation": "እባክዎ የተመለከቱትን መስኮች ያረጋግጡ።",
+  "errValidationFields": "እባክዎ እነዚህን መስኮች ያረጋግጡ፦ {fields}",
+  "@errValidationFields": {
+    "placeholders": { "fields": { "type": "String" } }
+  },
   "errCondoCodeInvalid": "የኮንዶሚኒየም ኮዱ አልተገኘም። እባክዎ ኮሚቴውን ያረጋግጡ።",
   "errInvalidCredentials": "ስልክ ቁጥር ወይም የይለፍ ቃል ተሳስቷል።",
   "errUnauthorized": "ክፍለ ጊዜዎ አብቅቷል። እባክዎ እንደገና ይግቡ።",
@@ -24,6 +28,7 @@
   "errForbidden": "ይህን ተግባር ለመፈጸም አልተፈቀደልዎትም።",
   "errNotFound": "አልተገኘም።",
   "errDuplicateReference": "ይህ የክፍያ ማጣቀሻ ቀደም ብሎ ጥቅም ላይ ውሏል። እባክዎ ያረጋግጡ።",
+  "errAmountExceedsBalance": "የክፍያው መጠን ካለዎት ቀሪ ሂሳብ በላይ ነው።",
   "errPhoneAlreadyRegistered": "ይህ ስልክ ቁጥር ቀደም ብሎ ተመዝግቧል። ለመግባት ይሞክሩ።",
   "errFaydaAlreadyRegistered": "ይህ የፋይዳ ቁጥር ቀደም ብሎ ተመዝግቧል። ኮሚቴውን ያነጋግሩ።",
   "errInvalidState": "ይህ ተግባር አሁን ላለው ሁኔታ አይፈቀድም። እባክዎ ያድሱ።",

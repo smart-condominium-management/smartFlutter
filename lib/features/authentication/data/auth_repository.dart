@@ -29,10 +29,7 @@ class AuthRepository {
   }) async {
     final response = await _dioClient.post<Map<String, dynamic>>(
       'auth/login',
-      data: {
-        'phoneNumber': phoneNumber,
-        'password': password,
-      },
+      data: {'phoneNumber': phoneNumber, 'password': password},
     );
 
     final responseData = response.data;
@@ -60,33 +57,25 @@ class AuthRepository {
   }
 
   Future<AuthUser?> restoreSession() async {
-    final accessToken = await _secureStorage.read(
-      StorageKeys.accessToken,
-    );
+    final accessToken = await _secureStorage.read(StorageKeys.accessToken);
 
     if (accessToken == null || accessToken.isEmpty) {
       _onNoSession();
       return null;
     }
 
-    final response = await _dioClient.get<Map<String, dynamic>>(
-      'auth/me',
-    );
+    final response = await _dioClient.get<Map<String, dynamic>>('auth/me');
 
     final responseData = response.data;
 
     if (responseData == null) {
-      throw const FormatException(
-        'The current-user response was empty.',
-      );
+      throw const FormatException('The current-user response was empty.');
     }
 
     final user = AuthUser.fromJson(responseData);
 
     _onUserLoaded(user);
-    _onLoginSuccess(
-      responseData['mustChangePassword'] == true,
-    );
+    _onLoginSuccess(responseData['mustChangePassword'] == true);
 
     return user;
   }
@@ -97,10 +86,7 @@ class AuthRepository {
   }) async {
     await _dioClient.post<dynamic>(
       'auth/change-password',
-      data: {
-        'currentPassword': currentPassword,
-        'newPassword': newPassword,
-      },
+      data: {'currentPassword': currentPassword, 'newPassword': newPassword},
     );
 
     _onLoginSuccess(false);

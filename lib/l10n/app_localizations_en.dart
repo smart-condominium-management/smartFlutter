@@ -49,6 +49,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errValidation => 'Please check the highlighted fields.';
 
   @override
+  String errValidationFields(String fields) {
+    return 'Please check these fields: $fields';
+  }
+
+  @override
   String get errCondoCodeInvalid =>
       'Condominium code not found. Please check with your committee.';
 
@@ -84,6 +89,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errDuplicateReference =>
       'This payment reference has already been used. Please check the reference.';
+
+  @override
+  String get errAmountExceedsBalance =>
+      'The payment amount exceeds your outstanding balance.';
 
   @override
   String get errPhoneAlreadyRegistered =>

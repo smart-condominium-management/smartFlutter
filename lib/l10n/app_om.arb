@@ -12,7 +12,11 @@
   "error": "Dogoggora",
   "theme": "Bifa",
   "foundationReady": "Bu'uurri appii qophaa'eera.",
-  "errValidation": "Maaloo dirreewwan agarsiifaman sirreessaa.",
+    "errValidation": "Maaloo dirreewwan agarsiifaman sirreessaa.",
+  "errValidationFields": "Maaloo dirreewwan kana sirreessaa: {fields}",
+  "@errValidationFields": {
+    "placeholders": { "fields": { "type": "String" } }
+  },
   "errCondoCodeInvalid": "Koodiin kondominiyeemii hin argamne. Koree waliin mirkaneessaa.",
   "errInvalidCredentials": "Lakkoofsi bilbilaa ykn jechi iccitii sirrii miti.",
   "errUnauthorized": "Yeroon tajaajilaa keessan xumurameera. Maaloo irra deebi'ii seeni.",
@@ -24,6 +28,7 @@
   "errForbidden": "Tarkaanfii kana raawwachuun hin hayyamamu.",
   "errNotFound": "Hin argamne.",
   "errDuplicateReference": "Lakkoofsi wabii kaffaltii kun kanaan dura itti fayyadameera. Maaloo mirkaneessi.",
+    "errAmountExceedsBalance": "Hangi kaffaltii hafeen keessan caala.",
   "errPhoneAlreadyRegistered": "Lakkoofsi bilbilaa kun duraan galmaa'eera. Seenuuf yaali.",
   "errFaydaAlreadyRegistered": "Lakkoofsi Fayda kun duraan galmaa'eera. Koree qunnamaa.",
   "errInvalidState": "Tarkaanfiin kun haala amma jiruuf hin hayyamamu. Maaloo haaromsi.",

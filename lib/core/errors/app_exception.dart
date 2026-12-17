@@ -1,24 +1,26 @@
-/// Field-level validation error entry from `error.details` (Contract Section 5.5).
+/// A structured validation detail from `{ error: { details: [...] } }`.
 class ValidationErrorDetail {
-  const ValidationErrorDetail({required this.field, required this.issue});
-
-  factory ValidationErrorDetail.fromJson(Map<String, dynamic> json) {
-    return ValidationErrorDetail(
-      field: (json['field'] ?? '').toString(),
-      issue: (json['issue'] ?? '').toString(),
-    );
-  }
+  const ValidationErrorDetail({
+    required this.field,
+    required this.issue,
+  });
 
   final String field;
   final String issue;
 
+  factory ValidationErrorDetail.fromJson(Map<String, dynamic> json) {
+    return ValidationErrorDetail(
+      field: json['field']?.toString() ?? '',
+      issue: json['issue']?.toString() ?? '',
+    );
+  }
+
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ValidationErrorDetail &&
-          runtimeType == other.runtimeType &&
-          field == other.field &&
-          issue == other.issue;
+  bool operator ==(Object other) {
+    return other is ValidationErrorDetail &&
+        other.field == field &&
+        other.issue == issue;
+  }
 
   @override
   int get hashCode => Object.hash(field, issue);
@@ -27,12 +29,8 @@ class ValidationErrorDetail {
   String toString() => 'ValidationErrorDetail(field: $field, issue: $issue)';
 }
 
-/// Typed exceptions thrown by core infrastructure layers (network, storage, etc.).
-///
-/// Per Contract Section 5.5, [developerMessage] (from `error.message`) is for
-/// diagnostics/logging only and must never be displayed directly to end users.
-/// Use [errorCode] with [AppErrorLocalizer] for user-facing messages.
-sealed class AppException implements Exception {
+/// Base type for all client-side mapped API errors.
+abstract class AppException implements Exception {
   const AppException(
     this.developerMessage, {
     this.errorCode,
@@ -42,42 +40,37 @@ sealed class AppException implements Exception {
     this.cause,
   });
 
+  /// Developer-facing text from `error.message`. Never display directly.
   final String developerMessage;
+
+  /// Documented backend `error.code` (Section 20).
   final String? errorCode;
+
+  /// Documented `error.details` entries (Section 5.5).
   final List<ValidationErrorDetail> details;
+
   final int? statusCode;
   final Object? data;
   final Object? cause;
 
+  /// Short code used for `Reference: CODE` lines in dialogs.
+  String get referenceCode => errorCode ?? runtimeTypeName;
+
+  String get runtimeTypeName => 'UNKNOWN';
+
   @override
-  String toString() =>
-      '$runtimeType(errorCode: $errorCode, statusCode: $statusCode, '
-      'details: ${details.length})';
+  String toString() {
+    final code = errorCode;
+    final status = statusCode;
+    final buffer = StringBuffer(runtimeTypeName);
+    if (code != null) buffer.write('[$code]');
+    if (status != null) buffer.write('($status)');
+    buffer.write(': $developerMessage');
+    return buffer.toString();
+  }
 }
 
-final class NetworkException extends AppException {
-  const NetworkException(
-    super.developerMessage, {
-    super.errorCode,
-    super.details,
-    super.statusCode,
-    super.data,
-    super.cause,
-  });
-}
-
-final class TimeoutException extends AppException {
-  const TimeoutException(
-    super.developerMessage, {
-    super.errorCode,
-    super.details,
-    super.statusCode,
-    super.data,
-    super.cause,
-  });
-}
-
-final class ValidationException extends AppException {
+class ValidationException extends AppException {
   const ValidationException(
     super.developerMessage, {
     super.errorCode,
@@ -86,9 +79,12 @@ final class ValidationException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'VALIDATION';
 }
 
-final class UnauthorizedException extends AppException {
+class UnauthorizedException extends AppException {
   const UnauthorizedException(
     super.developerMessage, {
     super.errorCode,
@@ -97,9 +93,12 @@ final class UnauthorizedException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'UNAUTHORIZED';
 }
 
-final class ForbiddenException extends AppException {
+class ForbiddenException extends AppException {
   const ForbiddenException(
     super.developerMessage, {
     super.errorCode,
@@ -108,9 +107,12 @@ final class ForbiddenException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'FORBIDDEN';
 }
 
-final class NotFoundException extends AppException {
+class NotFoundException extends AppException {
   const NotFoundException(
     super.developerMessage, {
     super.errorCode,
@@ -119,9 +121,12 @@ final class NotFoundException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'NOT_FOUND';
 }
 
-final class ConflictException extends AppException {
+class ConflictException extends AppException {
   const ConflictException(
     super.developerMessage, {
     super.errorCode,
@@ -130,9 +135,12 @@ final class ConflictException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'CONFLICT';
 }
 
-final class PayloadTooLargeException extends AppException {
+class PayloadTooLargeException extends AppException {
   const PayloadTooLargeException(
     super.developerMessage, {
     super.errorCode,
@@ -141,9 +149,12 @@ final class PayloadTooLargeException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'PAYLOAD_TOO_LARGE';
 }
 
-final class UnsupportedMediaTypeException extends AppException {
+class UnsupportedMediaTypeException extends AppException {
   const UnsupportedMediaTypeException(
     super.developerMessage, {
     super.errorCode,
@@ -152,9 +163,12 @@ final class UnsupportedMediaTypeException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'UNSUPPORTED_MEDIA_TYPE';
 }
 
-final class RateLimitedException extends AppException {
+class RateLimitedException extends AppException {
   const RateLimitedException(
     super.developerMessage, {
     super.errorCode,
@@ -163,9 +177,12 @@ final class RateLimitedException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'RATE_LIMITED';
 }
 
-final class ServerException extends AppException {
+class ServerException extends AppException {
   const ServerException(
     super.developerMessage, {
     super.errorCode,
@@ -174,34 +191,73 @@ final class ServerException extends AppException {
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'SERVER';
 }
 
-final class RequestCancelledException extends AppException {
+class TimeoutException extends AppException {
+  const TimeoutException(
+    super.developerMessage, {
+    super.statusCode,
+    super.data,
+    super.cause,
+  });
+
+  @override
+  String get runtimeTypeName => 'TIMEOUT';
+}
+
+class NetworkException extends AppException {
+  const NetworkException(
+    super.developerMessage, {
+    super.statusCode,
+    super.data,
+    super.cause,
+  });
+
+  @override
+  String get runtimeTypeName => 'NETWORK';
+}
+
+class RequestCancelledException extends AppException {
   const RequestCancelledException(
     super.developerMessage, {
-    super.errorCode,
-    super.details,
     super.statusCode,
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'CANCELLED';
 }
 
-final class StorageException extends AppException {
-  const StorageException(super.developerMessage, {super.cause});
+class ConfigurationException extends AppException {
+  const ConfigurationException(super.developerMessage);
+
+  @override
+  String get runtimeTypeName => 'CONFIGURATION';
 }
 
-final class ConfigurationException extends AppException {
-  const ConfigurationException(super.developerMessage, {super.cause});
-}
-
-final class UnknownAppException extends AppException {
+class UnknownAppException extends AppException {
   const UnknownAppException(
     super.developerMessage, {
-    super.errorCode,
-    super.details,
     super.statusCode,
     super.data,
     super.cause,
   });
+
+  @override
+  String get runtimeTypeName => 'UNKNOWN';
+}
+
+/// Local secure-storage failure (flutter_secure_storage read/write/delete).
+class StorageException extends AppException {
+  const StorageException(
+    super.developerMessage, {
+    super.cause,
+  });
+
+  @override
+  String get runtimeTypeName => 'STORAGE';
 }

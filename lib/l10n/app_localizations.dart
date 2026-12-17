@@ -175,6 +175,12 @@ abstract class AppLocalizations {
   /// **'Please check the highlighted fields.'**
   String get errValidation;
 
+  /// No description provided for @errValidationFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check these fields: {fields}'**
+  String errValidationFields(String fields);
+
   /// No description provided for @errCondoCodeInvalid.
   ///
   /// In en, this message translates to:
@@ -240,6 +246,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This payment reference has already been used. Please check the reference.'**
   String get errDuplicateReference;
+
+  /// No description provided for @errAmountExceedsBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment amount exceeds your outstanding balance.'**
+  String get errAmountExceedsBalance;
 
   /// No description provided for @errPhoneAlreadyRegistered.
   ///

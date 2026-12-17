@@ -49,6 +49,10 @@
     "description": "Placeholder status message on initial screen"
   },
   "errValidation": "Please check the highlighted fields.",
+  "errValidationFields": "Please check these fields: {fields}",
+  "@errValidationFields": {
+    "placeholders": { "fields": { "type": "String" } }
+  },
   "errCondoCodeInvalid": "Condominium code not found. Please check with your committee.",
   "errInvalidCredentials": "Wrong phone number or password.",
   "errUnauthorized": "Your session has ended. Please log in again.",
@@ -60,6 +64,7 @@
   "errForbidden": "You are not allowed to perform this action.",
   "errNotFound": "Not found.",
   "errDuplicateReference": "This payment reference has already been used. Please check the reference.",
+  "errAmountExceedsBalance": "The payment amount exceeds your outstanding balance.",
   "errPhoneAlreadyRegistered": "This phone number is already registered. Try logging in.",
   "errFaydaAlreadyRegistered": "This Fayda number is already registered. Please contact your committee.",
   "errInvalidState": "This action is not valid for the current status. Please refresh.",

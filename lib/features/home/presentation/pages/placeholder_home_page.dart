@@ -1,13 +1,13 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/theme_provider.dart';
+import '../../../../core/router/route_names.dart';
 import '../../../../features/authentication/presentation/providers/auth_user_provider.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/home_provider.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../core/router/route_names.dart';
 
 class PlaceholderHomePage extends ConsumerWidget {
   const PlaceholderHomePage({super.key});
@@ -32,6 +32,20 @@ class PlaceholderHomePage extends ConsumerWidget {
             icon: const Icon(Icons.receipt_long_outlined),
             onPressed: () {
               context.push(RouteNames.paymentHistoryPath);
+            },
+          ),
+          IconButton(
+            tooltip: 'Maintenance',
+            icon: const Icon(Icons.build_outlined),
+            onPressed: () {
+              context.push(RouteNames.maintenanceHistoryPath);
+            },
+          ),
+          IconButton(
+            tooltip: 'Announcements',
+            icon: const Icon(Icons.campaign_outlined),
+            onPressed: () {
+              context.push(RouteNames.announcementsPath);
             },
           ),
         ],
@@ -93,7 +107,9 @@ class PlaceholderHomePage extends ConsumerWidget {
                               alignment: Alignment.centerRight,
                               child: FilledButton.icon(
                                 onPressed: () {
-                                  ref.invalidate(residentBalanceProvider);
+                                  ref.invalidate(
+                                    residentBalanceProvider,
+                                  );
                                 },
                                 icon: const Icon(Icons.refresh),
                                 label: Text(l10n.retry),
@@ -202,7 +218,7 @@ class PlaceholderHomePage extends ConsumerWidget {
                                     ),
                                     selected:
                                         activeLocale.languageCode ==
-                                        locale.languageCode,
+                                            locale.languageCode,
                                     onSelected: (_) {
                                       ref
                                           .read(localeProvider.notifier)

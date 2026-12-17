@@ -1,4 +1,3 @@
-
 class AuthUser {
   const AuthUser({
     required this.id,
@@ -22,22 +21,14 @@ class AuthUser {
       fullName: json['fullName'] as String,
       roles: List<String>.from(json['roles'] as List),
       preferredLanguage: json['preferredLanguage'] as String,
-      condo: CondoInfo.fromJson(
-        json['condo'] as Map<String, dynamic>,
-      ),
-      unit: UnitInfo.fromJson(
-        json['unit'] as Map<String, dynamic>,
-      ),
+      condo: CondoInfo.fromJson(json['condo'] as Map<String, dynamic>),
+      unit: UnitInfo.fromJson(json['unit'] as Map<String, dynamic>),
     );
   }
 }
 
 class CondoInfo {
-  const CondoInfo({
-    required this.id,
-    required this.name,
-    required this.code,
-  });
+  const CondoInfo({required this.id, required this.name, required this.code});
 
   final String id;
   final String name;
@@ -53,18 +44,12 @@ class CondoInfo {
 }
 
 class UnitInfo {
-  const UnitInfo({
-    required this.id,
-    required this.label,
-  });
+  const UnitInfo({required this.id, required this.label});
 
   final String id;
   final String label;
 
   factory UnitInfo.fromJson(Map<String, dynamic> json) {
-    return UnitInfo(
-      id: json['id'] as String,
-      label: json['label'] as String,
-    );
+    return UnitInfo(id: json['id'] as String, label: json['label'] as String);
   }
 }

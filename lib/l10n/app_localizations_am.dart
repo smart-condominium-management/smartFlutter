@@ -46,7 +46,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get foundationReady => 'የመተግበሪያው መሠረት ዝግጁ ነው።';
 
   @override
-  String get errValidation => 'እባክዎ የተሳሳቱትን መስኮች ያስተካክሉ።';
+  String get errValidation => 'እባክዎ የተመለከቱትን መስኮች ያረጋግጡ።';
+
+  @override
+  String errValidationFields(String fields) {
+    return 'እባክዎ እነዚህን መስኮች ያረጋግጡ፦ $fields';
+  }
 
   @override
   String get errCondoCodeInvalid => 'የኮንዶሚኒየም ኮዱ አልተገኘም። እባክዎ ኮሚቴውን ያረጋግጡ።';
@@ -82,6 +87,9 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get errDuplicateReference =>
       'ይህ የክፍያ ማጣቀሻ ቀደም ብሎ ጥቅም ላይ ውሏል። እባክዎ ያረጋግጡ።';
+
+  @override
+  String get errAmountExceedsBalance => 'የክፍያው መጠን ካለዎት ቀሪ ሂሳብ በላይ ነው።';
 
   @override
   String get errPhoneAlreadyRegistered =>

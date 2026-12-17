@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -56,60 +55,54 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     return null;
   }
 
+  Future<void> _login() async {
+    final l10n = AppLocalizations.of(context);
 
-Future<void> _login() async {
-  final l10n = AppLocalizations.of(context);
-
-  if (!_formKey.currentState!.validate()) {
-    return;
-  }
-
-  setState(() => _isLoading = true);
-
-  try {
-    final result = await ref.read(authRepositoryProvider).login(
-          phoneNumber: _phoneController.text.trim(),
-          password: _passwordController.text,
-        );
-
-    if (!mounted) return;
-
-    if (result.mustChangePassword) {
-      context.go(RouteNames.changePasswordPath);
+    if (!_formKey.currentState!.validate()) {
       return;
     }
 
-    context.go(RouteNames.homePath);
-  } on AppException catch (exception) {
-    if (!mounted) return;
+    setState(() => _isLoading = true);
 
-    final message = AppErrorLocalizer.messageForException(
-      l10n,
-      exception,
-    );
+    try {
+      final result = await ref
+          .read(authRepositoryProvider)
+          .login(
+            phoneNumber: _phoneController.text.trim(),
+            password: _passwordController.text,
+          );
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
-  } on FormatException {
-    if (!mounted) return;
+      if (!mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.errUnknown)),
-    );
-  } catch (_) {
-    if (!mounted) return;
+      if (result.mustChangePassword) {
+        context.go(RouteNames.changePasswordPath);
+        return;
+      }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(l10n.errUnknown)),
-    );
-  } finally {
-    if (mounted) {
-      setState(() => _isLoading = false);
+      context.go(RouteNames.homePath);
+    } on AppException catch (exception) {
+      if (!mounted) return;
+
+      final message = AppErrorLocalizer.messageForException(l10n, exception);
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    } on FormatException {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.errUnknown)));
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.errUnknown)));
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
-}
-
 
   @override
   Widget build(BuildContext context) {
@@ -159,10 +152,7 @@ Future<void> _login() async {
 
                     const SizedBox(height: 40),
 
-                    Text(
-                      l10n.phoneNumber,
-                      style: theme.textTheme.titleSmall,
-                    ),
+                    Text(l10n.phoneNumber, style: theme.textTheme.titleSmall),
 
                     const SizedBox(height: 8),
 
@@ -170,9 +160,7 @@ Future<void> _login() async {
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
                       textInputAction: TextInputAction.next,
-                      autofillHints: const [
-                        AutofillHints.telephoneNumber,
-                      ],
+                      autofillHints: const [AutofillHints.telephoneNumber],
                       decoration: InputDecoration(
                         hintText: l10n.phoneHint,
                         prefixIcon: const Icon(Icons.phone_outlined),
@@ -183,10 +171,7 @@ Future<void> _login() async {
 
                     const SizedBox(height: 20),
 
-                    Text(
-                      l10n.password,
-                      style: theme.textTheme.titleSmall,
-                    ),
+                    Text(l10n.password, style: theme.textTheme.titleSmall),
 
                     const SizedBox(height: 8),
 
@@ -194,9 +179,7 @@ Future<void> _login() async {
                       controller: _passwordController,
                       obscureText: !_isPasswordVisible,
                       textInputAction: TextInputAction.done,
-                      autofillHints: const [
-                        AutofillHints.password,
-                      ],
+                      autofillHints: const [AutofillHints.password],
                       onFieldSubmitted: (_) {
                         if (!_isLoading) _login();
                       },
@@ -219,8 +202,7 @@ Future<void> _login() async {
                           ),
                         ),
                       ),
-                      validator: (value) =>
-                          _validatePassword(value, l10n),
+                      validator: (value) => _validatePassword(value, l10n),
                     ),
 
                     const SizedBox(height: 28),

@@ -9,7 +9,5 @@ final paymentHistoryProvider = FutureProvider<List<Payment>>((ref) {
 
 final filteredPaymentHistoryProvider =
     FutureProvider.family<List<Payment>, String?>((ref, status) {
-  return ref
-      .watch(paymentRepositoryProvider)
-      .getMyPayments(status: status);
-});
+      return ref.watch(paymentRepositoryProvider).getMyPayments(status: status);
+    });

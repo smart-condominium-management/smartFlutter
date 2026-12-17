@@ -15,7 +15,6 @@ class AuthUserNotifier extends Notifier<AuthUser?> {
   }
 }
 
-final authUserProvider =
-    NotifierProvider<AuthUserNotifier, AuthUser?>(
+final authUserProvider = NotifierProvider<AuthUserNotifier, AuthUser?>(
   AuthUserNotifier.new,
 );

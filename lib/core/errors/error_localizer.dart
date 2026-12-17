@@ -1,82 +1,125 @@
 import '../../l10n/app_localizations.dart';
 import '../constants/api_error_codes.dart';
 import 'app_exception.dart';
-import 'failure.dart';
 
-/// Maps [AppException], [Failure], and backend `error.code` values to localized
-/// user-facing strings (Contract Section 5.5 & Section 20).
-///
-/// Never returns backend `error.message`.
 class AppErrorLocalizer {
   AppErrorLocalizer._();
 
+  /// Returns the localized message for [error], preferring the documented
+  /// `error.code` and falling back by exception type. Never shows
+  /// `error.message`.
   static String messageForException(
     AppLocalizations l10n,
-    AppException exception,
+    AppException error,
   ) {
-    final code = exception.errorCode;
-    if (code != null && code.isNotEmpty) {
-      final mapped = messageForCode(l10n, code);
-      if (mapped != null) {
-        return mapped;
-      }
+    final code = error.errorCode;
+
+    if (code != null) {
+      final byCode = _messageForCode(l10n, code, error);
+      if (byCode != null) return byCode;
     }
 
-    return switch (exception) {
-      NetworkException() => l10n.errNetwork,
-      TimeoutException() => l10n.errTimeout,
-      RequestCancelledException() => l10n.errCancelled,
-      ValidationException() => l10n.errValidation,
-      UnauthorizedException() => l10n.errUnauthorized,
-      ForbiddenException() => l10n.errForbidden,
-      NotFoundException() => l10n.errNotFound,
-      ConflictException() => l10n.errInvalidState,
-      PayloadTooLargeException() => l10n.errPayloadTooLarge,
-      UnsupportedMediaTypeException() => l10n.errUnsupportedMediaType,
-      RateLimitedException() => l10n.errRateLimited,
-      ServerException() => l10n.errInternal,
-      ConfigurationException() => l10n.errConfiguration,
-      StorageException() => l10n.errUnknown,
-      UnknownAppException() => l10n.errUnknown,
-    };
+    return _messageForType(l10n, error);
   }
 
-  static String messageForFailure(AppLocalizations l10n, Failure failure) {
-    final cause = failure.cause;
-    if (cause is AppException) {
-      return messageForException(l10n, cause);
+  static String? _messageForCode(
+    AppLocalizations l10n,
+    String code,
+    AppException error,
+  ) {
+    switch (code) {
+      case ApiErrorCodes.validationError:
+        final fields = error.details
+            .map((d) => d.field)
+            .where((f) => f.isNotEmpty)
+            .toSet();
+        if (fields.isEmpty) return l10n.errValidation;
+        return l10n.errValidationFields(fields.join(', '));
+
+      case ApiErrorCodes.condoCodeInvalid:
+        return l10n.errCondoCodeInvalid;
+
+      case ApiErrorCodes.invalidCredentials:
+        return l10n.errInvalidCredentials;
+
+      case ApiErrorCodes.tokenExpired:
+        return l10n.errTokenExpired;
+
+      case ApiErrorCodes.unauthorized:
+        return l10n.errUnauthorized;
+
+      case ApiErrorCodes.roleNotAllowed:
+        return l10n.errRoleNotAllowed;
+
+      case ApiErrorCodes.accountNotVerified:
+        return l10n.errAccountNotVerified;
+
+      case ApiErrorCodes.accountSuspended:
+        return l10n.errAccountSuspended;
+
+      case ApiErrorCodes.passwordChangeRequired:
+        return l10n.errPasswordChangeRequired;
+
+      case ApiErrorCodes.forbidden:
+        return l10n.errForbidden;
+
+      case ApiErrorCodes.notFound:
+        return l10n.errNotFound;
+
+      case ApiErrorCodes.duplicateReference:
+        return l10n.errDuplicateReference;
+
+      case ApiErrorCodes.phoneAlreadyRegistered:
+        return l10n.errPhoneAlreadyRegistered;
+
+      case ApiErrorCodes.faydaAlreadyRegistered:
+        return l10n.errFaydaAlreadyRegistered;
+
+      case ApiErrorCodes.invalidState:
+        return l10n.errInvalidState;
+
+      case ApiErrorCodes.equbMinMembers:
+        return l10n.errEqubMinMembers;
+
+      case ApiErrorCodes.alreadyProcessed:
+        return l10n.errAlreadyProcessed;
+
+      case ApiErrorCodes.payloadTooLarge:
+        return l10n.errPayloadTooLarge;
+
+      case ApiErrorCodes.unsupportedMediaType:
+        return l10n.errUnsupportedMediaType;
+
+      case ApiErrorCodes.rateLimited:
+        return l10n.errRateLimited;
+
+      case ApiErrorCodes.internalError:
+        return l10n.errInternal;
+
+      case ApiErrorCodes.amountExceedsBalance:
+        return l10n.errAmountExceedsBalance;
+
+      default:
+        return null;
     }
-    final code = failure.errorCode;
-    if (code != null && code.isNotEmpty) {
-      return messageForCode(l10n, code) ?? l10n.errUnknown;
+  }
+
+  static String _messageForType(AppLocalizations l10n, AppException error) {
+    if (error is TimeoutException) return l10n.errTimeout;
+    if (error is NetworkException) return l10n.errNetwork;
+    if (error is RequestCancelledException) return l10n.errCancelled;
+    if (error is ConfigurationException) return l10n.errConfiguration;
+    if (error is PayloadTooLargeException) return l10n.errPayloadTooLarge;
+    if (error is UnsupportedMediaTypeException) {
+      return l10n.errUnsupportedMediaType;
     }
+    if (error is RateLimitedException) return l10n.errRateLimited;
+    if (error is ValidationException) return l10n.errValidation;
+    if (error is UnauthorizedException) return l10n.errUnauthorized;
+    if (error is ForbiddenException) return l10n.errForbidden;
+    if (error is NotFoundException) return l10n.errNotFound;
+    if (error is ConflictException) return l10n.errInvalidState;
+    if (error is ServerException) return l10n.errInternal;
     return l10n.errUnknown;
-  }
-
-  static String? messageForCode(AppLocalizations l10n, String code) {
-    return switch (code) {
-      ApiErrorCodes.validationError => l10n.errValidation,
-      ApiErrorCodes.condoCodeInvalid => l10n.errCondoCodeInvalid,
-      ApiErrorCodes.invalidCredentials => l10n.errInvalidCredentials,
-      ApiErrorCodes.unauthorized => l10n.errUnauthorized,
-      ApiErrorCodes.tokenExpired => l10n.errTokenExpired,
-      ApiErrorCodes.roleNotAllowed => l10n.errRoleNotAllowed,
-      ApiErrorCodes.accountNotVerified => l10n.errAccountNotVerified,
-      ApiErrorCodes.accountSuspended => l10n.errAccountSuspended,
-      ApiErrorCodes.passwordChangeRequired => l10n.errPasswordChangeRequired,
-      ApiErrorCodes.forbidden => l10n.errForbidden,
-      ApiErrorCodes.notFound => l10n.errNotFound,
-      ApiErrorCodes.duplicateReference => l10n.errDuplicateReference,
-      ApiErrorCodes.phoneAlreadyRegistered => l10n.errPhoneAlreadyRegistered,
-      ApiErrorCodes.faydaAlreadyRegistered => l10n.errFaydaAlreadyRegistered,
-      ApiErrorCodes.invalidState => l10n.errInvalidState,
-      ApiErrorCodes.equbMinMembers => l10n.errEqubMinMembers,
-      ApiErrorCodes.alreadyProcessed => l10n.errAlreadyProcessed,
-      ApiErrorCodes.payloadTooLarge => l10n.errPayloadTooLarge,
-      ApiErrorCodes.unsupportedMediaType => l10n.errUnsupportedMediaType,
-      ApiErrorCodes.rateLimited => l10n.errRateLimited,
-      ApiErrorCodes.internalError => l10n.errInternal,
-      _ => null,
-    };
   }
 }
