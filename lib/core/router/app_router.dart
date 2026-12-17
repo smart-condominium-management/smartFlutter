@@ -13,6 +13,12 @@ import '../../features/maintenance/presentation/pages/maintenance_submission_pag
 import '../../features/payments/presentation/pages/payment_history_page.dart';
 import '../../features/payments/presentation/pages/payment_submission_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/equb/data/models/equb.dart';
+import '../../features/equb/presentation/pages/equb_detail_page.dart';
+import '../../features/equb/presentation/pages/equb_page.dart';
+import '../../features/iddir/data/models/iddir.dart';
+import '../../features/iddir/presentation/pages/iddir_detail_page.dart';
+import '../../features/iddir/presentation/pages/iddir_page.dart';
 import '../network/auth_session.dart';
 import 'route_names.dart';
 
@@ -153,6 +159,40 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: RouteNames.notifications,
         path: RouteNames.notificationsPath,
         builder: (context, state) => const NotificationsPage(),
+      ),
+            GoRoute(
+        name: RouteNames.equb,
+        path: RouteNames.equbPath,
+        builder: (context, state) => const EqubPage(),
+      ),
+      GoRoute(
+        name: RouteNames.equbDetail,
+        path: RouteNames.equbDetailPath,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final extra = state.extra;
+          return EqubDetailPage(
+            equbId: id,
+            initialEqub: extra is Equb ? extra : null,
+          );
+        },
+      ),
+            GoRoute(
+        name: RouteNames.iddir,
+        path: RouteNames.iddirPath,
+        builder: (context, state) => const IddirPage(),
+      ),
+      GoRoute(
+        name: RouteNames.iddirDetail,
+        path: RouteNames.iddirDetailPath,
+        builder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final extra = state.extra;
+          return IddirDetailPage(
+            iddirId: id,
+            initialIddir: extra is Iddir ? extra : null,
+          );
+        },
       ),
     ],
   );

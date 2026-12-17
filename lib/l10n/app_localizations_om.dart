@@ -331,4 +331,67 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get markAllRead => 'Hunda akka dubbifame mallattoo godhi';
+
+  @override
+  String get equbTitle => 'Equb';
+
+  @override
+  String get equbDetailTitle => 'Bal\'ina Equb';
+
+  @override
+  String get equbLoadError => 'Tarree Equb fe\'uun hin danda\'amne.';
+
+  @override
+  String get noEqubs => 'Equbni ammaaf hin jiru.';
+
+  @override
+  String get equbStatusLabel => 'Haala';
+
+  @override
+  String get equbJoinRequest => 'Miseensa ta\'uuf gaafadhu';
+
+  @override
+  String get equbJoinRequested => 'Gaaffiin miseensummaa ergameera.';
+
+  @override
+  String get equbRoundsTitle => 'Marsaa';
+
+  @override
+  String get equbRoundsError => 'Marsaa fe\'uun hin danda\'amne.';
+
+  @override
+  String get noEqubRounds => 'Marsaan ammaaf hin jiru.';
+
+  @override
+  String get iddirTitle => 'Iddir';
+
+  @override
+  String get iddirDetailTitle => 'Bal\'ina Iddir';
+
+  @override
+  String get iddirLoadError => 'Tarree Iddir fe\'uun hin danda\'amne.';
+
+  @override
+  String get noIddirs => 'Iddirni ammaaf hin jiru.';
+
+  @override
+  String get iddirMonthlyDue => 'Kaffaltii Ji\'aa';
+
+  @override
+  String get iddirMembers => 'Miseensota';
+
+  @override
+  String get iddirMyStatus => 'Haala koo';
+
+  @override
+  String get iddirJoinRequested => 'Gaaffiin miseensummaa ergameera.';
+
+  @override
+  String get iddirClaimsTitle => 'Gaaffilee';
+
+  @override
+  String get iddirClaimsError => 'Gaaffilee fe\'uun hin danda\'amne.';
+
+  @override
+  String get noIddirClaims => 'Gaaffiin ammaaf hin jiru.';
 }

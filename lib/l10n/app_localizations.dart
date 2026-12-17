@@ -702,6 +702,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark all read'**
   String get markAllRead;
+
+  /// No description provided for @equbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Equb'**
+  String get equbTitle;
+
+  /// No description provided for @equbDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Equb Details'**
+  String get equbDetailTitle;
+
+  /// No description provided for @equbLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load Equb list.'**
+  String get equbLoadError;
+
+  /// No description provided for @noEqubs.
+  ///
+  /// In en, this message translates to:
+  /// **'No Equb groups yet.'**
+  String get noEqubs;
+
+  /// No description provided for @equbStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get equbStatusLabel;
+
+  /// No description provided for @equbJoinRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to Join'**
+  String get equbJoinRequest;
+
+  /// No description provided for @equbJoinRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Join request sent.'**
+  String get equbJoinRequested;
+
+  /// No description provided for @equbRoundsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounds'**
+  String get equbRoundsTitle;
+
+  /// No description provided for @equbRoundsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load rounds.'**
+  String get equbRoundsError;
+
+  /// No description provided for @noEqubRounds.
+  ///
+  /// In en, this message translates to:
+  /// **'No rounds yet.'**
+  String get noEqubRounds;
+
+  /// No description provided for @iddirTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iddir'**
+  String get iddirTitle;
+
+  /// No description provided for @iddirDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Iddir Details'**
+  String get iddirDetailTitle;
+
+  /// No description provided for @iddirLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load Iddir list.'**
+  String get iddirLoadError;
+
+  /// No description provided for @noIddirs.
+  ///
+  /// In en, this message translates to:
+  /// **'No Iddir groups yet.'**
+  String get noIddirs;
+
+  /// No description provided for @iddirMonthlyDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Due'**
+  String get iddirMonthlyDue;
+
+  /// No description provided for @iddirMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get iddirMembers;
+
+  /// No description provided for @iddirMyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'My status'**
+  String get iddirMyStatus;
+
+  /// No description provided for @iddirJoinRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Join request sent.'**
+  String get iddirJoinRequested;
+
+  /// No description provided for @iddirClaimsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claims'**
+  String get iddirClaimsTitle;
+
+  /// No description provided for @iddirClaimsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load claims.'**
+  String get iddirClaimsError;
+
+  /// No description provided for @noIddirClaims.
+  ///
+  /// In en, this message translates to:
+  /// **'No claims yet.'**
+  String get noIddirClaims;
 }
 
 class _AppLocalizationsDelegate

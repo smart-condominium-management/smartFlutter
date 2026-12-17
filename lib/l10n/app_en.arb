@@ -142,5 +142,28 @@
 "notificationsTitle": "Notifications",
 "notificationsError": "Could not load notifications.",
 "noNotifications": "No notifications yet.",
-"markAllRead": "Mark all read"
+"markAllRead": "Mark all read",
+
+  "equbTitle": "Equb",
+  "equbDetailTitle": "Equb Details",
+  "equbLoadError": "Could not load Equb list.",
+  "noEqubs": "No Equb groups yet.",
+  "equbStatusLabel": "Status",
+  "equbJoinRequest": "Request to Join",
+  "equbJoinRequested": "Join request sent.",
+  "equbRoundsTitle": "Rounds",
+  "equbRoundsError": "Could not load rounds.",
+  "noEqubRounds": "No rounds yet.",
+
+    "iddirTitle": "Iddir",
+  "iddirDetailTitle": "Iddir Details",
+  "iddirLoadError": "Could not load Iddir list.",
+  "noIddirs": "No Iddir groups yet.",
+  "iddirMonthlyDue": "Monthly Due",
+  "iddirMembers": "Members",
+  "iddirMyStatus": "My status",
+  "iddirJoinRequested": "Join request sent.",
+  "iddirClaimsTitle": "Claims",
+  "iddirClaimsError": "Could not load claims.",
+  "noIddirClaims": "No claims yet."
 }

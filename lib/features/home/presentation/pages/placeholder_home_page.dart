@@ -62,6 +62,20 @@ class PlaceholderHomePage extends ConsumerWidget {
               context.push(RouteNames.notificationsPath);
             },
           ),
+                    IconButton(
+            tooltip: l10n.equbTitle,
+            icon: const Icon(Icons.savings_outlined),
+            onPressed: () {
+              context.push(RouteNames.equbPath);
+            },
+          ),
+                    IconButton(
+            tooltip: l10n.iddirTitle,
+            icon: const Icon(Icons.volunteer_activism_outlined),
+            onPressed: () {
+              context.push(RouteNames.iddirPath);
+            },
+          ),
         ],
       ),
       body: SafeArea(

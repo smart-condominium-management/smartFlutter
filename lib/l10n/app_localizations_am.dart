@@ -320,4 +320,67 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get markAllRead => 'ሁሉንም እንደተነበበ ምልክት አድርግ';
+
+  @override
+  String get equbTitle => 'እቁብ';
+
+  @override
+  String get equbDetailTitle => 'የእቁብ ዝርዝር';
+
+  @override
+  String get equbLoadError => 'የእቁብ ዝርዝር መጫን አልተቻለም።';
+
+  @override
+  String get noEqubs => 'እስካሁን እቁብ የለም።';
+
+  @override
+  String get equbStatusLabel => 'ሁኔታ';
+
+  @override
+  String get equbJoinRequest => 'ለመቀላቀል ጠይቅ';
+
+  @override
+  String get equbJoinRequested => 'የመቀላቀል ጥያቄ ተልኳል።';
+
+  @override
+  String get equbRoundsTitle => 'ዙሮች';
+
+  @override
+  String get equbRoundsError => 'ዙሮችን መጫን አልተቻለም።';
+
+  @override
+  String get noEqubRounds => 'እስካሁን ዙር የለም።';
+
+  @override
+  String get iddirTitle => 'እድር';
+
+  @override
+  String get iddirDetailTitle => 'የእድር ዝርዝር';
+
+  @override
+  String get iddirLoadError => 'የእድር ዝርዝር መጫን አልተቻለም።';
+
+  @override
+  String get noIddirs => 'እስካሁን እድር የለም።';
+
+  @override
+  String get iddirMonthlyDue => 'ወርሃዊ መዋጮ';
+
+  @override
+  String get iddirMembers => 'አባላት';
+
+  @override
+  String get iddirMyStatus => 'የእኔ ሁኔታ';
+
+  @override
+  String get iddirJoinRequested => 'የመቀላቀል ጥያቄ ተልኳል።';
+
+  @override
+  String get iddirClaimsTitle => 'ጥያቄዎች';
+
+  @override
+  String get iddirClaimsError => 'ጥያቄዎችን መጫን አልተቻለም።';
+
+  @override
+  String get noIddirClaims => 'እስካሁን ጥያቄ የለም።';
 }

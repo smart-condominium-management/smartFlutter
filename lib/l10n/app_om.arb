@@ -105,5 +105,28 @@
 "notificationsTitle": "Beeksisawwan",
 "notificationsError": "Beeksisawwan fe'uun hin danda'amne.",
 "noNotifications": "Beeksisni ammaaf hin jiru.",
-"markAllRead": "Hunda akka dubbifame mallattoo godhi"
+"markAllRead": "Hunda akka dubbifame mallattoo godhi",
+
+  "equbTitle": "Equb",
+  "equbDetailTitle": "Bal'ina Equb",
+  "equbLoadError": "Tarree Equb fe'uun hin danda'amne.",
+  "noEqubs": "Equbni ammaaf hin jiru.",
+  "equbStatusLabel": "Haala",
+  "equbJoinRequest": "Miseensa ta'uuf gaafadhu",
+  "equbJoinRequested": "Gaaffiin miseensummaa ergameera.",
+  "equbRoundsTitle": "Marsaa",
+  "equbRoundsError": "Marsaa fe'uun hin danda'amne.",
+  "noEqubRounds": "Marsaan ammaaf hin jiru.",
+  
+  "iddirTitle": "Iddir",
+  "iddirDetailTitle": "Bal'ina Iddir",
+  "iddirLoadError": "Tarree Iddir fe'uun hin danda'amne.",
+  "noIddirs": "Iddirni ammaaf hin jiru.",
+  "iddirMonthlyDue": "Kaffaltii Ji'aa",
+  "iddirMembers": "Miseensota",
+  "iddirMyStatus": "Haala koo",
+  "iddirJoinRequested": "Gaaffiin miseensummaa ergameera.",
+  "iddirClaimsTitle": "Gaaffilee",
+  "iddirClaimsError": "Gaaffilee fe'uun hin danda'amne.",
+  "noIddirClaims": "Gaaffiin ammaaf hin jiru."
 }

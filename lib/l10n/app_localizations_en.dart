@@ -327,4 +327,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get markAllRead => 'Mark all read';
+
+  @override
+  String get equbTitle => 'Equb';
+
+  @override
+  String get equbDetailTitle => 'Equb Details';
+
+  @override
+  String get equbLoadError => 'Could not load Equb list.';
+
+  @override
+  String get noEqubs => 'No Equb groups yet.';
+
+  @override
+  String get equbStatusLabel => 'Status';
+
+  @override
+  String get equbJoinRequest => 'Request to Join';
+
+  @override
+  String get equbJoinRequested => 'Join request sent.';
+
+  @override
+  String get equbRoundsTitle => 'Rounds';
+
+  @override
+  String get equbRoundsError => 'Could not load rounds.';
+
+  @override
+  String get noEqubRounds => 'No rounds yet.';
+
+  @override
+  String get iddirTitle => 'Iddir';
+
+  @override
+  String get iddirDetailTitle => 'Iddir Details';
+
+  @override
+  String get iddirLoadError => 'Could not load Iddir list.';
+
+  @override
+  String get noIddirs => 'No Iddir groups yet.';
+
+  @override
+  String get iddirMonthlyDue => 'Monthly Due';
+
+  @override
+  String get iddirMembers => 'Members';
+
+  @override
+  String get iddirMyStatus => 'My status';
+
+  @override
+  String get iddirJoinRequested => 'Join request sent.';
+
+  @override
+  String get iddirClaimsTitle => 'Claims';
+
+  @override
+  String get iddirClaimsError => 'Could not load claims.';
+
+  @override
+  String get noIddirClaims => 'No claims yet.';
 }

@@ -106,5 +106,28 @@
 "notificationsTitle": "ማስታወሻዎች",
 "notificationsError": "ማስታወሻዎችን መጫን አልተቻለም።",
 "noNotifications": "እስካሁን ማስታወሻ የለም።",
-"markAllRead": "ሁሉንም እንደተነበበ ምልክት አድርግ"
+"markAllRead": "ሁሉንም እንደተነበበ ምልክት አድርግ",
+
+  "equbTitle": "እቁብ",
+  "equbDetailTitle": "የእቁብ ዝርዝር",
+  "equbLoadError": "የእቁብ ዝርዝር መጫን አልተቻለም።",
+  "noEqubs": "እስካሁን እቁብ የለም።",
+  "equbStatusLabel": "ሁኔታ",
+  "equbJoinRequest": "ለመቀላቀል ጠይቅ",
+  "equbJoinRequested": "የመቀላቀል ጥያቄ ተልኳል።",
+  "equbRoundsTitle": "ዙሮች",
+  "equbRoundsError": "ዙሮችን መጫን አልተቻለም።",
+  "noEqubRounds": "እስካሁን ዙር የለም።",
+
+    "iddirTitle": "እድር",
+  "iddirDetailTitle": "የእድር ዝርዝር",
+  "iddirLoadError": "የእድር ዝርዝር መጫን አልተቻለም።",
+  "noIddirs": "እስካሁን እድር የለም።",
+  "iddirMonthlyDue": "ወርሃዊ መዋጮ",
+  "iddirMembers": "አባላት",
+  "iddirMyStatus": "የእኔ ሁኔታ",
+  "iddirJoinRequested": "የመቀላቀል ጥያቄ ተልኳል።",
+  "iddirClaimsTitle": "ጥያቄዎች",
+  "iddirClaimsError": "ጥያቄዎችን መጫን አልተቻለም።",
+  "noIddirClaims": "እስካሁን ጥያቄ የለም።"
 }

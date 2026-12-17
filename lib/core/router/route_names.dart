@@ -28,6 +28,18 @@ class RouteNames {
   static const String notifications = 'notifications';
   static const String notificationsPath = '/notifications';
 
+  static const String equb = 'equb';
+  static const String equbPath = '/equb';
+
+  static const String equbDetail = 'equb-detail';
+  static const String equbDetailPath = '/equb/:id';
+
+  static const String iddir = 'iddir';
+  static const String iddirPath = '/iddir';
+
+  static const String iddirDetail = 'iddir-detail';
+  static const String iddirDetailPath = '/iddir/:id';
+  
   static const String home = 'home';
   static const String homePath = '/';
 }
