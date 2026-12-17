@@ -101,5 +101,10 @@
 "selectPaymentMethod": "የክፍያ ዘዴ ይምረጡ",
 "submitPayment": "ክፍያ ያስገቡ",
 "paymentSubmitted": "ክፍያው በተሳካ ሁኔታ ተልኳል። ሁኔታ",
-"paymentSubmissionError": "ክፍያውን ማስገባት አልተሳካም። እንደገና ይሞክሩ።"
+"paymentSubmissionError": "ክፍያውን ማስገባት አልተሳካም። እንደገና ይሞክሩ።",
+
+"notificationsTitle": "ማስታወሻዎች",
+"notificationsError": "ማስታወሻዎችን መጫን አልተቻለም።",
+"noNotifications": "እስካሁን ማስታወሻ የለም።",
+"markAllRead": "ሁሉንም እንደተነበበ ምልክት አድርግ"
 }

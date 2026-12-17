@@ -315,4 +315,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paymentSubmissionError =>
       'Payment submission failed. Please try again.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsError => 'Could not load notifications.';
+
+  @override
+  String get noNotifications => 'No notifications yet.';
+
+  @override
+  String get markAllRead => 'Mark all read';
 }

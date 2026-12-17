@@ -308,4 +308,16 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get paymentSubmissionError => 'ክፍያውን ማስገባት አልተሳካም። እንደገና ይሞክሩ።';
+
+  @override
+  String get notificationsTitle => 'ማስታወሻዎች';
+
+  @override
+  String get notificationsError => 'ማስታወሻዎችን መጫን አልተቻለም።';
+
+  @override
+  String get noNotifications => 'እስካሁን ማስታወሻ የለም።';
+
+  @override
+  String get markAllRead => 'ሁሉንም እንደተነበበ ምልክት አድርግ';
 }

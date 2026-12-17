@@ -101,5 +101,9 @@
 "selectPaymentMethod": "Mala kaffaltii filadhu",
 "submitPayment": "Kaffaltii Galchi",
 "paymentSubmitted": "Kaffaltiin milkaa'inaan ergame. Haala",
-"paymentSubmissionError": "Kaffaltii erguun hin milkoofne. Irra deebi'ii yaali."
+"paymentSubmissionError": "Kaffaltii erguun hin milkoofne. Irra deebi'ii yaali.",
+"notificationsTitle": "Beeksisawwan",
+"notificationsError": "Beeksisawwan fe'uun hin danda'amne.",
+"noNotifications": "Beeksisni ammaaf hin jiru.",
+"markAllRead": "Hunda akka dubbifame mallattoo godhi"
 }

@@ -25,6 +25,9 @@ class RouteNames {
   static const String announcementDetail = 'announcement-detail';
   static const String announcementDetailPath = '/announcements/:id';
 
+  static const String notifications = 'notifications';
+  static const String notificationsPath = '/notifications';
+
   static const String home = 'home';
   static const String homePath = '/';
 }

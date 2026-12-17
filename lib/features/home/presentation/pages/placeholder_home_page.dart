@@ -8,6 +8,7 @@ import '../../../../features/authentication/presentation/providers/auth_user_pro
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/home_provider.dart';
+import '../../../notifications/presentation/providers/notification_provider.dart';
 
 class PlaceholderHomePage extends ConsumerWidget {
   const PlaceholderHomePage({super.key});
@@ -16,6 +17,8 @@ class PlaceholderHomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final user = ref.watch(authUserProvider);
+        ref.watch(notificationSocketListenerProvider);
+    final unreadCount = ref.watch(unreadNotificationCountProvider);
     final balanceAsync = ref.watch(residentBalanceProvider);
     final activeLocale = ref.watch(localeProvider);
     final activeThemeMode = ref.watch(themeModeProvider);
@@ -46,6 +49,17 @@ class PlaceholderHomePage extends ConsumerWidget {
             icon: const Icon(Icons.campaign_outlined),
             onPressed: () {
               context.push(RouteNames.announcementsPath);
+            },
+          ),
+          IconButton(
+            tooltip: l10n.notificationsTitle,
+            icon: Badge(
+              isLabelVisible: unreadCount > 0,
+              label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
+              child: const Icon(Icons.notifications_outlined),
+            ),
+            onPressed: () {
+              context.push(RouteNames.notificationsPath);
             },
           ),
         ],

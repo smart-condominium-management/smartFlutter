@@ -12,6 +12,7 @@ import '../../features/maintenance/presentation/pages/maintenance_history_page.d
 import '../../features/maintenance/presentation/pages/maintenance_submission_page.dart';
 import '../../features/payments/presentation/pages/payment_history_page.dart';
 import '../../features/payments/presentation/pages/payment_submission_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../network/auth_session.dart';
 import 'route_names.dart';
 
@@ -147,6 +148,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             announcement: announcement,
           );
         },
+      ),
+      GoRoute(
+        name: RouteNames.notifications,
+        path: RouteNames.notificationsPath,
+        builder: (context, state) => const NotificationsPage(),
       ),
     ],
   );

@@ -319,4 +319,16 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get paymentSubmissionError =>
       'Kaffaltii erguun hin milkoofne. Irra deebi\'ii yaali.';
+
+  @override
+  String get notificationsTitle => 'Beeksisawwan';
+
+  @override
+  String get notificationsError => 'Beeksisawwan fe\'uun hin danda\'amne.';
+
+  @override
+  String get noNotifications => 'Beeksisni ammaaf hin jiru.';
+
+  @override
+  String get markAllRead => 'Hunda akka dubbifame mallattoo godhi';
 }
