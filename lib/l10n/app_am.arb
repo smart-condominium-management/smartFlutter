@@ -119,7 +119,7 @@
   "equbRoundsError": "ዙሮችን መጫን አልተቻለም።",
   "noEqubRounds": "እስካሁን ዙር የለም።",
 
-    "iddirTitle": "እድር",
+  "iddirTitle": "እድር",
   "iddirDetailTitle": "የእድር ዝርዝር",
   "iddirLoadError": "የእድር ዝርዝር መጫን አልተቻለም።",
   "noIddirs": "እስካሁን እድር የለም።",
@@ -129,5 +129,6 @@
   "iddirJoinRequested": "የመቀላቀል ጥያቄ ተልኳል።",
   "iddirClaimsTitle": "ጥያቄዎች",
   "iddirClaimsError": "ጥያቄዎችን መጫን አልተቻለም።",
-  "noIddirClaims": "እስካሁን ጥያቄ የለም።"
+  "noIddirClaims": "እስካሁን ጥያቄ የለም።",
+  "announcements": "ማስታወቂያዎች"
 }

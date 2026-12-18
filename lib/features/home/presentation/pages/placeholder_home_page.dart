@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+
 
 import '../../../../core/theme/theme_provider.dart';
-import '../../../../core/router/route_names.dart';
+
 import '../../../../features/authentication/presentation/providers/auth_user_provider.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/home_provider.dart';
-import '../../../notifications/presentation/providers/notification_provider.dart';
+
 
 class PlaceholderHomePage extends ConsumerWidget {
   const PlaceholderHomePage({super.key});
@@ -17,8 +17,6 @@ class PlaceholderHomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final user = ref.watch(authUserProvider);
-        ref.watch(notificationSocketListenerProvider);
-    final unreadCount = ref.watch(unreadNotificationCountProvider);
     final balanceAsync = ref.watch(residentBalanceProvider);
     final activeLocale = ref.watch(localeProvider);
     final activeThemeMode = ref.watch(themeModeProvider);
@@ -29,54 +27,6 @@ class PlaceholderHomePage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.homeTitle),
-        actions: [
-          IconButton(
-            tooltip: 'Payment History',
-            icon: const Icon(Icons.receipt_long_outlined),
-            onPressed: () {
-              context.push(RouteNames.paymentHistoryPath);
-            },
-          ),
-          IconButton(
-            tooltip: 'Maintenance',
-            icon: const Icon(Icons.build_outlined),
-            onPressed: () {
-              context.push(RouteNames.maintenanceHistoryPath);
-            },
-          ),
-          IconButton(
-            tooltip: 'Announcements',
-            icon: const Icon(Icons.campaign_outlined),
-            onPressed: () {
-              context.push(RouteNames.announcementsPath);
-            },
-          ),
-          IconButton(
-            tooltip: l10n.notificationsTitle,
-            icon: Badge(
-              isLabelVisible: unreadCount > 0,
-              label: Text(unreadCount > 99 ? '99+' : '$unreadCount'),
-              child: const Icon(Icons.notifications_outlined),
-            ),
-            onPressed: () {
-              context.push(RouteNames.notificationsPath);
-            },
-          ),
-                    IconButton(
-            tooltip: l10n.equbTitle,
-            icon: const Icon(Icons.savings_outlined),
-            onPressed: () {
-              context.push(RouteNames.equbPath);
-            },
-          ),
-                    IconButton(
-            tooltip: l10n.iddirTitle,
-            icon: const Icon(Icons.volunteer_activism_outlined),
-            onPressed: () {
-              context.push(RouteNames.iddirPath);
-            },
-          ),
-        ],
       ),
       body: SafeArea(
         child: Center(

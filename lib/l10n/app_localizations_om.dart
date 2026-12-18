@@ -394,4 +394,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get noIddirClaims => 'Gaaffiin ammaaf hin jiru.';
+
+  @override
+  String get announcements => 'Beeksisawwan';
 }

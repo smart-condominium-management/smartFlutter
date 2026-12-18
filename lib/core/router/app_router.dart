@@ -7,22 +7,23 @@ import '../../features/announcements/presentation/pages/announcement_detail_page
 import '../../features/announcements/presentation/pages/announcements_page.dart';
 import '../../features/authentication/presentation/pages/change_password_page.dart';
 import '../../features/authentication/presentation/pages/login_page.dart';
-import '../../features/home/presentation/pages/placeholder_home_page.dart';
-import '../../features/maintenance/presentation/pages/maintenance_history_page.dart';
-import '../../features/maintenance/presentation/pages/maintenance_submission_page.dart';
-import '../../features/payments/presentation/pages/payment_history_page.dart';
-import '../../features/payments/presentation/pages/payment_submission_page.dart';
-import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/equb/data/models/equb.dart';
 import '../../features/equb/presentation/pages/equb_detail_page.dart';
 import '../../features/equb/presentation/pages/equb_page.dart';
+import '../../features/home/presentation/pages/home_shell_page.dart';
+import '../../features/home/presentation/pages/more_page.dart';
+import '../../features/home/presentation/pages/placeholder_home_page.dart';
 import '../../features/iddir/data/models/iddir.dart';
 import '../../features/iddir/presentation/pages/iddir_detail_page.dart';
 import '../../features/iddir/presentation/pages/iddir_page.dart';
+import '../../features/maintenance/presentation/pages/maintenance_history_page.dart';
+import '../../features/maintenance/presentation/pages/maintenance_submission_page.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
+import '../../features/payments/presentation/pages/payment_history_page.dart';
+import '../../features/payments/presentation/pages/payment_submission_page.dart';
 import '../network/auth_session.dart';
 import 'route_names.dart';
 
-/// Notifies GoRouter when the authentication session changes.
 class _AuthSessionRefresh extends ChangeNotifier {
   void refresh() {
     notifyListeners();
@@ -52,45 +53,34 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final sessionStatus = ref.read(authSessionProvider);
       final currentLocation = state.matchedLocation;
 
-      final isLoginPage =
-          currentLocation == RouteNames.loginPath;
-
+      final isLoginPage = currentLocation == RouteNames.loginPath;
       final isChangePasswordPage =
           currentLocation == RouteNames.changePasswordPath;
 
-      // Wait for the initial authentication check.
       if (sessionStatus == AuthSessionStatus.unknown) {
         return null;
       }
 
-      // A resident who must change their temporary password
-      // can only access the change-password page.
-      if (sessionStatus ==
-          AuthSessionStatus.passwordChangeRequired) {
+      if (sessionStatus == AuthSessionStatus.passwordChangeRequired) {
         if (!isChangePasswordPage) {
           return RouteNames.changePasswordPath;
         }
-
         return null;
       }
 
-      // Fully authenticated residents should access the home page.
       if (sessionStatus == AuthSessionStatus.authenticated) {
         if (isLoginPage || isChangePasswordPage) {
           return RouteNames.homePath;
         }
-
         return null;
       }
 
-      // Residents without an authenticated session must log in.
       if (sessionStatus == AuthSessionStatus.unauthenticated ||
           sessionStatus == AuthSessionStatus.pendingVerification ||
           sessionStatus == AuthSessionStatus.suspended) {
         if (!isLoginPage) {
           return RouteNames.loginPath;
         }
-
         return null;
       }
 
@@ -108,91 +98,99 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RouteNames.changePasswordPath,
         builder: (context, state) => const ChangePasswordPage(),
       ),
-      GoRoute(
-        name: RouteNames.home,
-        path: RouteNames.homePath,
-        builder: (context, state) => const PlaceholderHomePage(),
-      ),
-      GoRoute(
-        name: RouteNames.paymentHistory,
-        path: RouteNames.paymentHistoryPath,
-        builder: (context, state) => const PaymentHistoryPage(),
-      ),
-      GoRoute(
-        name: RouteNames.paymentSubmission,
-        path: RouteNames.paymentSubmissionPath,
-        builder: (context, state) => const PaymentSubmissionPage(),
-      ),
-      GoRoute(
-        name: RouteNames.maintenanceHistory,
-        path: RouteNames.maintenanceHistoryPath,
-        builder: (context, state) => const MaintenanceHistoryPage(),
-      ),
-      GoRoute(
-        name: RouteNames.maintenanceSubmission,
-        path: RouteNames.maintenanceSubmissionPath,
-        builder: (context, state) => const MaintenanceSubmissionPage(),
-      ),
-      GoRoute(
-        name: RouteNames.announcements,
-        path: RouteNames.announcementsPath,
-        builder: (context, state) => const AnnouncementsPage(),
-      ),
-      GoRoute(
-        name: RouteNames.announcementDetail,
-        path: RouteNames.announcementDetailPath,
-        builder: (context, state) {
-          final announcement = state.extra;
 
-          if (announcement is! Announcement) {
-            // Deep link or refresh without `extra`: send the user back
-            // to the announcements list rather than throwing a cast error.
-            return const AnnouncementsPage();
-          }
-
-          return AnnouncementDetailPage(
-            announcement: announcement,
-          );
-        },
-      ),
-      GoRoute(
-        name: RouteNames.notifications,
-        path: RouteNames.notificationsPath,
-        builder: (context, state) => const NotificationsPage(),
-      ),
-            GoRoute(
-        name: RouteNames.equb,
-        path: RouteNames.equbPath,
-        builder: (context, state) => const EqubPage(),
-      ),
-      GoRoute(
-        name: RouteNames.equbDetail,
-        path: RouteNames.equbDetailPath,
-        builder: (context, state) {
-          final id = state.pathParameters['id'] ?? '';
-          final extra = state.extra;
-          return EqubDetailPage(
-            equbId: id,
-            initialEqub: extra is Equb ? extra : null,
-          );
-        },
-      ),
-            GoRoute(
-        name: RouteNames.iddir,
-        path: RouteNames.iddirPath,
-        builder: (context, state) => const IddirPage(),
-      ),
-      GoRoute(
-        name: RouteNames.iddirDetail,
-        path: RouteNames.iddirDetailPath,
-        builder: (context, state) {
-          final id = state.pathParameters['id'] ?? '';
-          final extra = state.extra;
-          return IddirDetailPage(
-            iddirId: id,
-            initialIddir: extra is Iddir ? extra : null,
-          );
-        },
+      ShellRoute(
+        builder: (context, state, child) => HomeShellPage(child: child),
+        routes: [
+          GoRoute(
+            name: RouteNames.home,
+            path: RouteNames.homePath,
+            builder: (context, state) => const PlaceholderHomePage(),
+          ),
+          GoRoute(
+            name: RouteNames.paymentHistory,
+            path: RouteNames.paymentHistoryPath,
+            builder: (context, state) => const PaymentHistoryPage(),
+          ),
+          GoRoute(
+            name: RouteNames.paymentSubmission,
+            path: RouteNames.paymentSubmissionPath,
+            builder: (context, state) => const PaymentSubmissionPage(),
+          ),
+          GoRoute(
+            name: RouteNames.maintenanceHistory,
+            path: RouteNames.maintenanceHistoryPath,
+            builder: (context, state) => const MaintenanceHistoryPage(),
+          ),
+          GoRoute(
+            name: RouteNames.maintenanceSubmission,
+            path: RouteNames.maintenanceSubmissionPath,
+            builder: (context, state) =>
+                const MaintenanceSubmissionPage(),
+          ),
+          GoRoute(
+            name: RouteNames.announcements,
+            path: RouteNames.announcementsPath,
+            builder: (context, state) => const AnnouncementsPage(),
+          ),
+          GoRoute(
+            name: RouteNames.announcementDetail,
+            path: RouteNames.announcementDetailPath,
+            builder: (context, state) {
+              final announcement = state.extra;
+              if (announcement is! Announcement) {
+                return const AnnouncementsPage();
+              }
+              return AnnouncementDetailPage(
+                announcement: announcement,
+              );
+            },
+          ),
+          GoRoute(
+            name: RouteNames.notifications,
+            path: RouteNames.notificationsPath,
+            builder: (context, state) => const NotificationsPage(),
+          ),
+          GoRoute(
+            name: RouteNames.equb,
+            path: RouteNames.equbPath,
+            builder: (context, state) => const EqubPage(),
+          ),
+          GoRoute(
+            name: RouteNames.equbDetail,
+            path: RouteNames.equbDetailPath,
+            builder: (context, state) {
+              final id = state.pathParameters['id'] ?? '';
+              final extra = state.extra;
+              return EqubDetailPage(
+                equbId: id,
+                initialEqub: extra is Equb ? extra : null,
+              );
+            },
+          ),
+          GoRoute(
+            name: RouteNames.iddir,
+            path: RouteNames.iddirPath,
+            builder: (context, state) => const IddirPage(),
+          ),
+          GoRoute(
+            name: RouteNames.iddirDetail,
+            path: RouteNames.iddirDetailPath,
+            builder: (context, state) {
+              final id = state.pathParameters['id'] ?? '';
+              final extra = state.extra;
+              return IddirDetailPage(
+                iddirId: id,
+                initialIddir: extra is Iddir ? extra : null,
+              );
+            },
+          ),
+          GoRoute(
+            name: RouteNames.more,
+            path: RouteNames.morePath,
+            builder: (context, state) => const MorePage(),
+          ),
+        ],
       ),
     ],
   );

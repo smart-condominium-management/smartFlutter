@@ -383,4 +383,7 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get noIddirClaims => 'እስካሁን ጥያቄ የለም።';
+
+  @override
+  String get announcements => 'ማስታወቂያዎች';
 }

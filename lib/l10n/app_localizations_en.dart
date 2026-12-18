@@ -390,4 +390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noIddirClaims => 'No claims yet.';
+
+  @override
+  String get announcements => 'Announcements';
 }

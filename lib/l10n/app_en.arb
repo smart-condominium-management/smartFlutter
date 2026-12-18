@@ -165,5 +165,6 @@
   "iddirJoinRequested": "Join request sent.",
   "iddirClaimsTitle": "Claims",
   "iddirClaimsError": "Could not load claims.",
-  "noIddirClaims": "No claims yet."
+  "noIddirClaims": "No claims yet.",
+  "announcements": "Announcements"
 }

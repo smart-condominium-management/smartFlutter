@@ -91,6 +91,25 @@ class AuthRepository {
 
     _onLoginSuccess(false);
   }
+
+  Future<void> logout() async {
+    final refreshToken = await _secureStorage.read(StorageKeys.refreshToken);
+
+    try {
+      if (refreshToken != null && refreshToken.isNotEmpty) {
+        await _dioClient.post<dynamic>(
+          'auth/logout',
+          data: {'refreshToken': refreshToken},
+        );
+      }
+    } catch (_) {
+      // Logout must always succeed locally even if the server call fails.
+    }
+
+    await _secureStorage.delete(StorageKeys.accessToken);
+    await _secureStorage.delete(StorageKeys.refreshToken);
+    _onNoSession();
+  }
 }
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {

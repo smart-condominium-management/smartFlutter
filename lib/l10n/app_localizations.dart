@@ -828,6 +828,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No claims yet.'**
   String get noIddirClaims;
+
+  /// No description provided for @announcements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get announcements;
 }
 
 class _AppLocalizationsDelegate

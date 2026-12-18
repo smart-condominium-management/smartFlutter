@@ -39,7 +39,10 @@ class RouteNames {
 
   static const String iddirDetail = 'iddir-detail';
   static const String iddirDetailPath = '/iddir/:id';
-  
+
   static const String home = 'home';
   static const String homePath = '/';
+
+  static const String more = 'more';
+  static const String morePath = '/more';
 }
