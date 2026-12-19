@@ -29,7 +29,7 @@ class MorePage extends ConsumerWidget {
           ),
           ListTile(
             leading: const Icon(Icons.build_outlined),
-            title: const Text('Maintenance'),
+            title: Text(l10n.maintenanceTitle),
             onTap: () => context.push(RouteNames.maintenanceHistoryPath),
           ),
           const Divider(),
@@ -40,9 +40,7 @@ class MorePage extends ConsumerWidget {
             ),
             title: Text(
               l10n.logout,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.error,
-              ),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
             onTap: () async {
               await ref.read(authRepositoryProvider).logout();

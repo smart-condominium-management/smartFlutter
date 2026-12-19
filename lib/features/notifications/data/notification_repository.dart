@@ -36,9 +36,7 @@ class NotificationRepository {
     return items
         .whereType<Map>()
         .map(
-          (item) => NotificationItem.fromJson(
-            Map<String, dynamic>.from(item),
-          ),
+          (item) => NotificationItem.fromJson(Map<String, dynamic>.from(item)),
         )
         .toList();
   }
@@ -52,7 +50,6 @@ class NotificationRepository {
   }
 }
 
-final notificationRepositoryProvider =
-    Provider<NotificationRepository>((ref) {
+final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
   return NotificationRepository(ref.watch(dioClientProvider));
 });

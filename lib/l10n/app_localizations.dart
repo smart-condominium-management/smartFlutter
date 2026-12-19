@@ -100,7 +100,7 @@ abstract class AppLocalizations {
   /// Application display name
   ///
   /// In en, this message translates to:
-  /// **'Smart Condominium'**
+  /// **'Bete'**
   String get appName;
 
   /// Welcome greeting
@@ -834,6 +834,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Announcements'**
   String get announcements;
+
+  /// No description provided for @maintenanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get maintenanceTitle;
+
+  /// No description provided for @maintenanceReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a Maintenance Problem'**
+  String get maintenanceReportTitle;
+
+  /// No description provided for @maintenanceDescribeProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the problem'**
+  String get maintenanceDescribeProblem;
+
+  /// No description provided for @maintenanceDescriptionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide details and a photo so the maintenance team can assess the issue.'**
+  String get maintenanceDescriptionHelp;
+
+  /// No description provided for @maintenanceReportTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Report title'**
+  String get maintenanceReportTitleLabel;
+
+  /// No description provided for @maintenanceTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: Leaking pipe'**
+  String get maintenanceTitleHint;
+
+  /// No description provided for @maintenanceTitleMinError.
+  ///
+  /// In en, this message translates to:
+  /// **'Title must contain at least 3 characters.'**
+  String get maintenanceTitleMinError;
+
+  /// No description provided for @maintenanceTitleMaxError.
+  ///
+  /// In en, this message translates to:
+  /// **'Title cannot exceed 100 characters.'**
+  String get maintenanceTitleMaxError;
+
+  /// No description provided for @maintenanceDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get maintenanceDescriptionLabel;
+
+  /// No description provided for @maintenanceDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain what happened and where...'**
+  String get maintenanceDescriptionHint;
+
+  /// No description provided for @maintenanceDescriptionMinError.
+  ///
+  /// In en, this message translates to:
+  /// **'Description must contain at least 5 characters.'**
+  String get maintenanceDescriptionMinError;
+
+  /// No description provided for @maintenanceDescriptionMaxError.
+  ///
+  /// In en, this message translates to:
+  /// **'Description cannot exceed 1000 characters.'**
+  String get maintenanceDescriptionMaxError;
+
+  /// No description provided for @maintenanceOriginalLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Original language'**
+  String get maintenanceOriginalLanguage;
+
+  /// No description provided for @maintenanceAmharic.
+  ///
+  /// In en, this message translates to:
+  /// **'Amharic'**
+  String get maintenanceAmharic;
+
+  /// No description provided for @maintenanceOromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Afaan Oromo'**
+  String get maintenanceOromo;
+
+  /// No description provided for @maintenanceEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get maintenanceEnglish;
+
+  /// No description provided for @maintenanceProblemPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem photo'**
+  String get maintenanceProblemPhoto;
+
+  /// No description provided for @maintenancePhotoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A clear JPEG or PNG photo is required. Maximum size: 5 MB.'**
+  String get maintenancePhotoHelp;
+
+  /// No description provided for @maintenanceTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get maintenanceTakePhoto;
+
+  /// No description provided for @maintenanceChooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get maintenanceChooseGallery;
+
+  /// No description provided for @maintenanceRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get maintenanceRemovePhoto;
+
+  /// No description provided for @maintenanceSelectPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a photo'**
+  String get maintenanceSelectPhoto;
+
+  /// No description provided for @maintenanceSubmitReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get maintenanceSubmitReport;
+
+  /// No description provided for @maintenanceSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting...'**
+  String get maintenanceSubmitting;
+
+  /// No description provided for @maintenancePhotoRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a photo of the problem.'**
+  String get maintenancePhotoRequired;
+
+  /// No description provided for @maintenanceImageSelectError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to select or process the image. Please try again.'**
+  String get maintenanceImageSelectError;
+
+  /// No description provided for @maintenanceImageFormatError.
+  ///
+  /// In en, this message translates to:
+  /// **'Only JPEG and PNG images are supported.'**
+  String get maintenanceImageFormatError;
+
+  /// No description provided for @maintenanceImageSizeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Image size must not exceed 5 MB.'**
+  String get maintenanceImageSizeError;
+
+  /// No description provided for @maintenanceImageInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file is not a valid JPEG or PNG image.'**
+  String get maintenanceImageInvalidError;
+
+  /// No description provided for @maintenanceImageDimensionsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Image dimensions must be at least 300 pixels on the short side.'**
+  String get maintenanceImageDimensionsError;
+
+  /// No description provided for @maintenanceImageReadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to read the image. Please select another photo.'**
+  String get maintenanceImageReadError;
+
+  /// No description provided for @maintenanceCheckReportError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the report details and try again.'**
+  String get maintenanceCheckReportError;
+
+  /// No description provided for @maintenanceCorrectFieldsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please correct the following: {details}'**
+  String maintenanceCorrectFieldsError(String details);
+
+  /// No description provided for @maintenancePhotoTooLargeError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is too large. Please choose a photo under 5 MB.'**
+  String get maintenancePhotoTooLargeError;
+
+  /// No description provided for @maintenancePhotoTypeError.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo must be a JPEG or PNG image.'**
+  String get maintenancePhotoTypeError;
+
+  /// No description provided for @maintenanceTooManyRequestsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please wait a moment and try again.'**
+  String get maintenanceTooManyRequestsError;
+
+  /// No description provided for @maintenanceServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not process the report. Please try again.'**
+  String get maintenanceServerError;
+
+  /// No description provided for @maintenanceRequestTimeoutError.
+  ///
+  /// In en, this message translates to:
+  /// **'The request timed out. Check your connection and try again.'**
+  String get maintenanceRequestTimeoutError;
+
+  /// No description provided for @maintenanceNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Network unavailable. Check your connection and try again.'**
+  String get maintenanceNetworkError;
+
+  /// No description provided for @maintenanceSubmitError.
+  ///
+  /// In en, this message translates to:
+  /// **'The report could not be submitted. Please try again.'**
+  String get maintenanceSubmitError;
+
+  /// No description provided for @maintenanceCouldNotSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not submit report'**
+  String get maintenanceCouldNotSubmit;
+
+  /// No description provided for @maintenanceOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get maintenanceOk;
+
+  /// No description provided for @maintenanceReportSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Report submitted'**
+  String get maintenanceReportSubmitted;
+
+  /// No description provided for @maintenanceReportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your maintenance report has been saved successfully.'**
+  String get maintenanceReportSaved;
+
+  /// No description provided for @maintenanceStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get maintenanceStatus;
+
+  /// No description provided for @maintenanceCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get maintenanceCategory;
+
+  /// No description provided for @maintenancePriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get maintenancePriority;
+
+  /// No description provided for @maintenanceUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get maintenanceUnderReview;
+
+  /// No description provided for @maintenanceAiConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'AI confidence'**
+  String get maintenanceAiConfidence;
+
+  /// No description provided for @maintenanceReviewNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is saved and its AI assessment is under review.'**
+  String get maintenanceReviewNotice;
+
+  /// No description provided for @maintenanceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get maintenanceDone;
+
+  /// No description provided for @maintenanceReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get maintenanceReference;
+
+  /// No description provided for @maintenanceRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get maintenanceRetry;
+
+  /// No description provided for @latestAnnouncementUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest updates from your condominium'**
+  String get latestAnnouncementUpdates;
+
+  /// No description provided for @pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get pinned;
+
+  /// No description provided for @urgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get urgent;
+
+  /// No description provided for @announcementSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get announcementSummary;
+
+  /// No description provided for @readMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get readMore;
+
+  /// No description provided for @noAnnouncementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No announcements yet'**
+  String get noAnnouncementsTitle;
+
+  /// No description provided for @noAnnouncementsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New condominium announcements will appear here.'**
+  String get noAnnouncementsMessage;
+
+  /// No description provided for @announcementsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load announcements'**
+  String get announcementsLoadError;
+
+  /// No description provided for @announcementDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement Details'**
+  String get announcementDetails;
+
+  /// No description provided for @emergencyAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency announcement'**
+  String get emergencyAnnouncement;
+
+  /// No description provided for @announcementFallbackNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This announcement is displayed in a fallback language.'**
+  String get announcementFallbackNotice;
+
+  /// No description provided for @announcementDateAt.
+  ///
+  /// In en, this message translates to:
+  /// **'at'**
+  String get announcementDateAt;
+
+  /// No description provided for @announcementTypeGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get announcementTypeGeneral;
+
+  /// No description provided for @announcementTypeEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get announcementTypeEmergency;
+
+  /// No description provided for @announcementTypeMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get announcementTypeMaintenance;
+
+  /// No description provided for @announcementTypePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get announcementTypePayment;
+
+  /// No description provided for @announcementTypeMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get announcementTypeMeeting;
+
+  /// No description provided for @announcementTypeEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get announcementTypeEvent;
+
+  /// No description provided for @announcementTypeSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get announcementTypeSecurity;
+
+  /// No description provided for @announcementTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get announcementTypeOther;
+
+  /// No description provided for @maintenanceStatusReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported'**
+  String get maintenanceStatusReported;
+
+  /// No description provided for @maintenanceCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get maintenanceCategoryOther;
+
+  /// No description provided for @maintenancePriorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get maintenancePriorityMedium;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get navPay;
+
+  /// No description provided for @navEqub.
+  ///
+  /// In en, this message translates to:
+  /// **'Equb'**
+  String get navEqub;
+
+  /// No description provided for @navIddir.
+  ///
+  /// In en, this message translates to:
+  /// **'Iddir'**
+  String get navIddir;
+
+  /// No description provided for @navMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get navMore;
 }
 
 class _AppLocalizationsDelegate

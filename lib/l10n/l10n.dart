@@ -73,7 +73,7 @@ class _OromoCupertinoLocalizationsFallbackDelegate
 /// Riverpod state notifier for the active application locale.
 class LocaleNotifier extends Notifier<Locale> {
   @override
-  Locale build() => AppLocaleConfig.english;
+  Locale build() => AppLocaleConfig.amharic;
 
   void setLocale(Locale locale) {
     if (AppLocaleConfig.supportedLocales.any(

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -7,6 +8,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/errors/app_exception.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/maintenance_repository.dart';
 import '../../data/models/maintenance_report.dart';
 import '../providers/maintenance_provider.dart';
@@ -28,7 +30,7 @@ class _MaintenanceSubmissionPageState
 
   XFile? _selectedImage;
   Uint8List? _selectedImageBytes;
-  String _selectedLanguage = 'en';
+  String _selectedLanguage = 'am';
   bool _isSubmitting = false;
 
   @override
@@ -38,7 +40,39 @@ class _MaintenanceSubmissionPageState
     super.dispose();
   }
 
+  // LOCALIZE MAINTENANCE STATUS
+  String _localizedStatus(String value, AppLocalizations l10n) {
+    switch (value.trim().toUpperCase()) {
+      case 'REPORTED':
+        return l10n.maintenanceStatusReported;
+      default:
+        return value;
+    }
+  }
+
+  // LOCALIZE MAINTENANCE CATEGORY
+  String _localizedCategory(String value, AppLocalizations l10n) {
+    switch (value.trim().toUpperCase()) {
+      case 'OTHER':
+        return l10n.maintenanceCategoryOther;
+      default:
+        return value;
+    }
+  }
+
+  // LOCALIZE MAINTENANCE PRIORITY
+  String _localizedPriority(String value, AppLocalizations l10n) {
+    switch (value.trim().toUpperCase()) {
+      case 'MEDIUM':
+        return l10n.maintenancePriorityMedium;
+      default:
+        return value;
+    }
+  }
+
   Future<void> _pickImage(ImageSource source) async {
+    final l10n = AppLocalizations.of(context);
+
     try {
       final pickedFile = await _imagePicker.pickImage(
         source: source,
@@ -49,7 +83,11 @@ class _MaintenanceSubmissionPageState
 
       final bytes = await pickedFile.readAsBytes();
 
-      final validationError = await _validateImage(pickedFile.name, bytes);
+      final validationError = await _validateImage(
+        pickedFile.name,
+        bytes,
+        l10n,
+      );
 
       if (!mounted) return;
 
@@ -66,30 +104,30 @@ class _MaintenanceSubmissionPageState
     } catch (_) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Unable to select or process the image. Please try again.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.maintenanceImageSelectError)));
     }
   }
 
-  Future<String?> _validateImage(String filename, Uint8List bytes) async {
+  Future<String?> _validateImage(
+    String filename,
+    Uint8List bytes,
+    AppLocalizations l10n,
+  ) async {
     final path = filename.toLowerCase();
 
     final isJpeg = path.endsWith('.jpg') || path.endsWith('.jpeg');
     final isPng = path.endsWith('.png');
 
     if (!isJpeg && !isPng) {
-      return 'Only JPEG and PNG images are supported.';
+      return l10n.maintenanceImageFormatError;
     }
 
     const maxSize = 5 * 1024 * 1024;
 
     if (bytes.length > maxSize) {
-      return 'Image size must not exceed 5 MB.';
+      return l10n.maintenanceImageSizeError;
     }
 
     final hasJpegSignature =
@@ -110,7 +148,7 @@ class _MaintenanceSubmissionPageState
         bytes[7] == 0x0A;
 
     if ((isJpeg && !hasJpegSignature) || (isPng && !hasPngSignature)) {
-      return 'The selected file is not a valid JPEG or PNG image.';
+      return l10n.maintenanceImageInvalidError;
     }
 
     ui.Codec? codec;
@@ -124,10 +162,10 @@ class _MaintenanceSubmissionPageState
       final shortSide = image.width < image.height ? image.width : image.height;
 
       if (shortSide < 300) {
-        return 'Image dimensions must be at least 300 pixels on the short side.';
+        return l10n.maintenanceImageDimensionsError;
       }
     } catch (_) {
-      return 'Unable to read the image. Please select another photo.';
+      return l10n.maintenanceImageReadError;
     } finally {
       image?.dispose();
       codec?.dispose();
@@ -137,6 +175,8 @@ class _MaintenanceSubmissionPageState
   }
 
   Future<void> _showImageSourceOptions() async {
+    final l10n = AppLocalizations.of(context);
+
     await showModalBottomSheet<void>(
       context: context,
       builder: (sheetContext) {
@@ -145,7 +185,7 @@ class _MaintenanceSubmissionPageState
             children: [
               ListTile(
                 leading: const Icon(Icons.camera_alt_outlined),
-                title: const Text('Take a photo'),
+                title: Text(l10n.maintenanceTakePhoto),
                 onTap: () {
                   Navigator.pop(sheetContext);
                   _pickImage(ImageSource.camera);
@@ -153,7 +193,7 @@ class _MaintenanceSubmissionPageState
               ),
               ListTile(
                 leading: const Icon(Icons.photo_library_outlined),
-                title: const Text('Choose from gallery'),
+                title: Text(l10n.maintenanceChooseGallery),
                 onTap: () {
                   Navigator.pop(sheetContext);
                   _pickImage(ImageSource.gallery);
@@ -166,49 +206,54 @@ class _MaintenanceSubmissionPageState
     );
   }
 
-  /// Maps the documented backend `error.code` values for `POST /reports`
-  /// to resident-facing text (Contract Sections 5.5 & 20). Never displays
-  /// `error.message`.
-  String _submissionErrorMessage(Object error) {
+  String _submissionErrorMessage(Object error, AppLocalizations l10n) {
     if (error is AppException) {
       switch (error.errorCode) {
         case 'VALIDATION_ERROR':
           final details = error.details
               .map((d) => '${d.field}: ${d.issue}')
               .join(', ');
+
           return details.isEmpty
-              ? 'Please check the report details and try again.'
-              : 'Please correct the following: $details';
+              ? l10n.maintenanceCheckReportError
+              : l10n.maintenanceCorrectFieldsError(details);
+
         case 'PAYLOAD_TOO_LARGE':
-          return 'The photo is too large. Please choose a photo under 5 MB.';
+          return l10n.maintenancePhotoTooLargeError;
+
         case 'UNSUPPORTED_MEDIA_TYPE':
-          return 'The photo must be a JPEG or PNG image.';
+          return l10n.maintenancePhotoTypeError;
+
         case 'RATE_LIMITED':
-          return 'Too many requests. Please wait a moment and try again.';
+          return l10n.maintenanceTooManyRequestsError;
+
         case 'INTERNAL_ERROR':
-          return 'The server could not process the report. Please try again.';
+          return l10n.maintenanceServerError;
+
         default:
-          return 'The report could not be submitted. Please try again.';
+          return l10n.maintenanceSubmitError;
       }
     }
 
     if (error is TimeoutException) {
-      return 'The request timed out. Check your connection and try again.';
-    }
-    if (error is NetworkException) {
-      return 'Network unavailable. Check your connection and try again.';
+      return l10n.maintenanceRequestTimeoutError;
     }
 
-    return 'The report could not be submitted. Please try again.';
+    if (error is NetworkException) {
+      return l10n.maintenanceNetworkError;
+    }
+
+    return l10n.maintenanceSubmitError;
   }
 
   Future<void> _submitReport() async {
+    final l10n = AppLocalizations.of(context);
+
     if (!_formKey.currentState!.validate()) return;
 
     if (_selectedImage == null || _selectedImageBytes == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a photo of the problem.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.maintenancePhotoRequired)));
       return;
     }
 
@@ -238,7 +283,7 @@ class _MaintenanceSubmissionPageState
 
       if (!mounted) return;
 
-      final message = _submissionErrorMessage(error);
+      final message = _submissionErrorMessage(error, l10n);
       final code = error is AppException ? error.errorCode : null;
 
       await showDialog<void>(
@@ -250,7 +295,7 @@ class _MaintenanceSubmissionPageState
               size: 44,
               color: Theme.of(dialogContext).colorScheme.error,
             ),
-            title: const Text('Could not submit report'),
+            title: Text(l10n.maintenanceCouldNotSubmit),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,7 +304,7 @@ class _MaintenanceSubmissionPageState
                 if (code != null) ...[
                   const SizedBox(height: 12),
                   Text(
-                    'Reference: $code',
+                    '${l10n.maintenanceReference}: $code',
                     style: Theme.of(dialogContext).textTheme.bodySmall,
                   ),
                 ],
@@ -268,7 +313,7 @@ class _MaintenanceSubmissionPageState
             actions: [
               FilledButton(
                 onPressed: () => Navigator.pop(dialogContext),
-                child: const Text('OK'),
+                child: Text(l10n.maintenanceOk),
               ),
             ],
           );
@@ -284,6 +329,8 @@ class _MaintenanceSubmissionPageState
   }
 
   Future<void> _showSubmissionResult(MaintenanceReport report) async {
+    final l10n = AppLocalizations.of(context);
+
     final triageStatus = report.triageStatus?.toUpperCase();
     final needsReview = triageStatus == 'FALLBACK' || triageStatus == 'PENDING';
 
@@ -297,34 +344,53 @@ class _MaintenanceSubmissionPageState
             size: 48,
             color: needsReview ? Colors.orange : Colors.green,
           ),
-          title: const Text('Report submitted'),
+          title: Text(l10n.maintenanceReportSubmitted),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Your maintenance report has been saved successfully.',
-              ),
+              Text(l10n.maintenanceReportSaved),
               const SizedBox(height: 16),
-              _ResultRow(label: 'Status', value: report.status),
               _ResultRow(
-                label: 'Category',
-                value: report.category ?? report.aiCategory ?? 'Under review',
+                label: l10n.maintenanceStatus,
+                value: _localizedStatus(report.status, l10n),
               ),
               _ResultRow(
-                label: 'Priority',
-                value: report.priority ?? report.aiPriority ?? 'Under review',
+                label: l10n.maintenanceCategory,
+                value:
+                    _localizedCategory(
+                      report.category ?? report.aiCategory ?? '',
+                      l10n,
+                    ).isEmpty
+                    ? l10n.maintenanceUnderReview
+                    : _localizedCategory(
+                        report.category ?? report.aiCategory ?? '',
+                        l10n,
+                      ),
+              ),
+              _ResultRow(
+                label: l10n.maintenancePriority,
+                value:
+                    _localizedPriority(
+                      report.priority ?? report.aiPriority ?? '',
+                      l10n,
+                    ).isEmpty
+                    ? l10n.maintenanceUnderReview
+                    : _localizedPriority(
+                        report.priority ?? report.aiPriority ?? '',
+                        l10n,
+                      ),
               ),
               if (report.aiConfidence != null)
                 _ResultRow(
-                  label: 'AI confidence',
+                  label: l10n.maintenanceAiConfidence,
                   value: '${(report.aiConfidence! * 100).toStringAsFixed(0)}%',
                 ),
               if (needsReview) ...[
                 const SizedBox(height: 12),
-                const Text(
-                  'Your report is saved and its AI assessment is under review.',
-                  style: TextStyle(color: Colors.orange),
+                Text(
+                  l10n.maintenanceReviewNotice,
+                  style: const TextStyle(color: Colors.orange),
                 ),
               ],
             ],
@@ -333,10 +399,9 @@ class _MaintenanceSubmissionPageState
             FilledButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
-
                 context.pop();
               },
-              child: const Text('Done'),
+              child: Text(l10n.maintenanceDone),
             ),
           ],
         );
@@ -346,11 +411,13 @@ class _MaintenanceSubmissionPageState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Report a Maintenance Problem')),
+      appBar: AppBar(title: Text(l10n.maintenanceTitle)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -361,85 +428,91 @@ class _MaintenanceSubmissionPageState
                 padding: const EdgeInsets.all(20),
                 children: [
                   Text(
-                    'Describe the problem',
+                    l10n.maintenanceDescribeProblem,
                     style: textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Provide details and a photo so the maintenance team can assess the issue.',
+                    l10n.maintenanceDescriptionHelp,
                     style: textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 24),
-
                   TextFormField(
                     controller: _titleController,
                     maxLength: 100,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: const InputDecoration(
-                      labelText: 'Report title',
-                      hintText: 'Example: Leaking pipe',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.title),
+                    decoration: InputDecoration(
+                      labelText: l10n.maintenanceReportTitleLabel,
+                      hintText: l10n.maintenanceTitleHint,
+                      border: const OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.title),
                     ),
                     validator: (value) {
                       final title = value?.trim() ?? '';
 
                       if (title.length < 3) {
-                        return 'Title must contain at least 3 characters.';
+                        return l10n.maintenanceTitleMinError;
                       }
 
                       if (title.length > 100) {
-                        return 'Title cannot exceed 100 characters.';
+                        return l10n.maintenanceTitleMaxError;
                       }
 
                       return null;
                     },
                   ),
                   const SizedBox(height: 16),
-
                   TextFormField(
                     controller: _descriptionController,
                     minLines: 4,
                     maxLines: 6,
                     maxLength: 1000,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: const InputDecoration(
-                      labelText: 'Description',
-                      hintText: 'Explain what happened and where...',
+                    decoration: InputDecoration(
+                      labelText: l10n.maintenanceDescriptionLabel,
+                      hintText: l10n.maintenanceDescriptionHint,
                       alignLabelWithHint: true,
-                      border: OutlineInputBorder(),
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (value) {
                       final description = value?.trim() ?? '';
 
                       if (description.length < 5) {
-                        return 'Description must contain at least 5 characters.';
+                        return l10n.maintenanceDescriptionMinError;
                       }
 
                       if (description.length > 1000) {
-                        return 'Description cannot exceed 1000 characters.';
+                        return l10n.maintenanceDescriptionMaxError;
                       }
 
                       return null;
                     },
                   ),
                   const SizedBox(height: 16),
-
                   DropdownButtonFormField<String>(
                     initialValue: _selectedLanguage,
-                    decoration: const InputDecoration(
-                      labelText: 'Original language',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.language),
+                    decoration: InputDecoration(
+                      labelText: l10n.maintenanceOriginalLanguage,
+                      border: const OutlineInputBorder(),
+                      prefixIcon: const Icon(Icons.language),
                     ),
-                    items: const [
-                      DropdownMenuItem(value: 'am', child: Text('Amharic')),
-                      DropdownMenuItem(value: 'om', child: Text('Afaan Oromo')),
-                      DropdownMenuItem(value: 'en', child: Text('English')),
+                    items: [
+                      DropdownMenuItem(
+                        value: 'am',
+                        child: Text(l10n.maintenanceAmharic),
+                      ),
+                      DropdownMenuItem(
+                        value: 'om',
+                        child: Text(l10n.maintenanceOromo),
+                      ),
+                      DropdownMenuItem(
+                        value: 'en',
+                        child: Text(l10n.maintenanceEnglish),
+                      ),
                     ],
                     onChanged: _isSubmitting
                         ? null
@@ -452,22 +525,20 @@ class _MaintenanceSubmissionPageState
                           },
                   ),
                   const SizedBox(height: 24),
-
                   Text(
-                    'Problem photo',
+                    l10n.maintenanceProblemPhoto,
                     style: textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'A clear JPEG or PNG photo is required. Maximum size: 5 MB.',
+                    l10n.maintenancePhotoHelp,
                     style: textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 12),
-
                   if (_selectedImage != null) ...[
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
@@ -491,21 +562,19 @@ class _MaintenanceSubmissionPageState
                                 });
                               },
                         icon: const Icon(Icons.delete_outline),
-                        label: const Text('Remove photo'),
+                        label: Text(l10n.maintenanceRemovePhoto),
                       ),
                     ),
                   ] else
                     OutlinedButton.icon(
                       onPressed: _isSubmitting ? null : _showImageSourceOptions,
                       icon: const Icon(Icons.add_a_photo_outlined),
-                      label: const Text('Select a photo'),
+                      label: Text(l10n.maintenanceSelectPhoto),
                       style: OutlinedButton.styleFrom(
                         minimumSize: const Size(double.infinity, 110),
                       ),
                     ),
-
                   const SizedBox(height: 28),
-
                   FilledButton.icon(
                     onPressed: _isSubmitting ? null : _submitReport,
                     icon: _isSubmitting
@@ -516,7 +585,9 @@ class _MaintenanceSubmissionPageState
                           )
                         : const Icon(Icons.send_outlined),
                     label: Text(
-                      _isSubmitting ? 'Submitting...' : 'Submit report',
+                      _isSubmitting
+                          ? l10n.maintenanceSubmitting
+                          : l10n.maintenanceSubmitReport,
                     ),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size(double.infinity, 52),

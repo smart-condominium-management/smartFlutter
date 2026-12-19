@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/router/route_names.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/models/announcement.dart';
 import '../providers/announcement_provider.dart';
 
@@ -12,19 +13,16 @@ class AnnouncementsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final announcementsAsync = ref.watch(announcementsProvider);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Announcements'),
-      ),
+      appBar: AppBar(title: Text(l10n.announcements)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
             child: announcementsAsync.when(
-              loading: () => const Center(
-                child: CircularProgressIndicator(),
-              ),
+              loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, stackTrace) => _ErrorView(
                 error: error.toString(),
                 onRetry: () {
@@ -55,7 +53,7 @@ class AnnouncementsPage extends ConsumerWidget {
                     padding: const EdgeInsets.all(20),
                     children: [
                       Text(
-                        'Latest updates from your condominium',
+                        l10n.latestAnnouncementUpdates,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 16),
@@ -67,9 +65,7 @@ class AnnouncementsPage extends ConsumerWidget {
                             onTap: () {
                               context.pushNamed(
                                 RouteNames.announcementDetail,
-                                pathParameters: {
-                                  'id': announcement.id,
-                                },
+                                pathParameters: {'id': announcement.id},
                                 extra: announcement,
                               );
                             },
@@ -89,10 +85,7 @@ class AnnouncementsPage extends ConsumerWidget {
 }
 
 class _AnnouncementCard extends StatelessWidget {
-  const _AnnouncementCard({
-    required this.announcement,
-    required this.onTap,
-  });
+  const _AnnouncementCard({required this.announcement, required this.onTap});
 
   final Announcement announcement;
   final VoidCallback onTap;
@@ -101,8 +94,9 @@ class _AnnouncementCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context);
 
-    final isUrgent = announcement.type == 'EMERGENCY';
+    final isUrgent = announcement.type.toUpperCase() == 'EMERGENCY';
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -120,9 +114,9 @@ class _AnnouncementCard extends StatelessWidget {
                 children: [
                   _TypeBadge(type: announcement.type),
                   if (announcement.isPinned)
-                    const Chip(
-                      avatar: Icon(Icons.push_pin, size: 16),
-                      label: Text('Pinned'),
+                    Chip(
+                      avatar: const Icon(Icons.push_pin, size: 16),
+                      label: Text(l10n.pinned),
                     ),
                   if (isUrgent)
                     Chip(
@@ -131,11 +125,9 @@ class _AnnouncementCard extends StatelessWidget {
                         color: colorScheme.onError,
                         size: 16,
                       ),
-                      label: const Text('Urgent'),
+                      label: Text(l10n.urgent),
                       backgroundColor: colorScheme.error,
-                      labelStyle: TextStyle(
-                        color: colorScheme.onError,
-                      ),
+                      labelStyle: TextStyle(color: colorScheme.onError),
                     ),
                 ],
               ),
@@ -155,10 +147,7 @@ class _AnnouncementCard extends StatelessWidget {
               ),
               if (announcement.summary.isNotEmpty) ...[
                 const Divider(height: 24),
-                Text(
-                  'Summary',
-                  style: textTheme.titleSmall,
-                ),
+                Text(l10n.announcementSummary, style: textTheme.titleSmall),
                 const SizedBox(height: 6),
                 ...announcement.summary.map(
                   (item) => Padding(
@@ -187,7 +176,7 @@ class _AnnouncementCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    'Read more',
+                    l10n.readMore,
                     style: textTheme.labelLarge?.copyWith(
                       color: colorScheme.primary,
                     ),
@@ -208,9 +197,7 @@ class _AnnouncementCard extends StatelessWidget {
   }
 
   String _formatDate(DateTime date) {
-    final addisAbabaTime = date.toUtc().add(
-      const Duration(hours: 3),
-    );
+    final addisAbabaTime = date.toUtc().add(const Duration(hours: 3));
 
     return '${addisAbabaTime.day.toString().padLeft(2, '0')}/'
         '${addisAbabaTime.month.toString().padLeft(2, '0')}/'
@@ -226,8 +213,9 @@ class _TypeBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
-    final label = type.replaceAll('_', ' ');
+    final label = _announcementTypeLabel(l10n, type);
 
     return Chip(
       avatar: const Icon(Icons.campaign_outlined, size: 16),
@@ -238,11 +226,34 @@ class _TypeBadge extends StatelessWidget {
   }
 }
 
+String _announcementTypeLabel(AppLocalizations l10n, String type) {
+  switch (type.toUpperCase()) {
+    case 'GENERAL':
+      return l10n.announcementTypeGeneral;
+    case 'EMERGENCY':
+      return l10n.announcementTypeEmergency;
+    case 'MAINTENANCE':
+      return l10n.announcementTypeMaintenance;
+    case 'PAYMENT':
+      return l10n.announcementTypePayment;
+    case 'MEETING':
+      return l10n.announcementTypeMeeting;
+    case 'EVENT':
+      return l10n.announcementTypeEvent;
+    case 'SECURITY':
+      return l10n.announcementTypeSecurity;
+    default:
+      return l10n.announcementTypeOther;
+  }
+}
+
 class _EmptyView extends StatelessWidget {
   const _EmptyView();
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -256,14 +267,11 @@ class _EmptyView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'No announcements yet',
+              l10n.noAnnouncementsTitle,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            const Text(
-              'New condominium announcements will appear here.',
-              textAlign: TextAlign.center,
-            ),
+            Text(l10n.noAnnouncementsMessage, textAlign: TextAlign.center),
           ],
         ),
       ),
@@ -272,10 +280,7 @@ class _EmptyView extends StatelessWidget {
 }
 
 class _ErrorView extends StatelessWidget {
-  const _ErrorView({
-    required this.error,
-    required this.onRetry,
-  });
+  const _ErrorView({required this.error, required this.onRetry});
 
   final String error;
   final VoidCallback onRetry;
@@ -283,6 +288,7 @@ class _ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context);
 
     return Center(
       child: Padding(
@@ -290,26 +296,19 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 48,
-              color: colorScheme.error,
-            ),
+            Icon(Icons.error_outline, size: 48, color: colorScheme.error),
             const SizedBox(height: 12),
             Text(
-              'Unable to load announcements',
+              l10n.announcementsLoadError,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            Text(
-              error,
-              textAlign: TextAlign.center,
-            ),
+            Text(error, textAlign: TextAlign.center),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: Text(l10n.retry),
             ),
           ],
         ),

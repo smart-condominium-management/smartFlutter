@@ -10,7 +10,7 @@ class AppLocalizationsAm extends AppLocalizations {
   AppLocalizationsAm([String locale = 'am']) : super(locale);
 
   @override
-  String get appName => 'Smart Condominium';
+  String get appName => 'ቤቴ';
 
   @override
   String get welcome => 'እንኳን ደህና መጡ';
@@ -386,4 +386,260 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get announcements => 'ማስታወቂያዎች';
+
+  @override
+  String get maintenanceTitle => 'የጥገና አገልግሎት';
+
+  @override
+  String get maintenanceReportTitle => 'የጥገና ችግር ሪፖርት ያድርጉ';
+
+  @override
+  String get maintenanceDescribeProblem => 'ችግሩን ይግለጹ';
+
+  @override
+  String get maintenanceDescriptionHelp =>
+      'የጥገና ቡድኑ ችግሩን እንዲገመግም ዝርዝር መረጃና ፎቶ ያቅርቡ።';
+
+  @override
+  String get maintenanceReportTitleLabel => 'የሪፖርቱ ርዕስ';
+
+  @override
+  String get maintenanceTitleHint => 'ምሳሌ፦ የሚያፈስ የውሃ ቧንቧ';
+
+  @override
+  String get maintenanceTitleMinError => 'ርዕሱ ቢያንስ 3 ቁምፊዎችን መያዝ አለበት።';
+
+  @override
+  String get maintenanceTitleMaxError => 'ርዕሱ ከ100 ቁምፊዎች መብለጥ የለበትም።';
+
+  @override
+  String get maintenanceDescriptionLabel => 'መግለጫ';
+
+  @override
+  String get maintenanceDescriptionHint => 'ምን እንደተፈጠረና የት እንደሆነ ያብራሩ...';
+
+  @override
+  String get maintenanceDescriptionMinError => 'መግለጫው ቢያንስ 5 ቁምፊዎችን መያዝ አለበት።';
+
+  @override
+  String get maintenanceDescriptionMaxError => 'መግለጫው ከ1000 ቁምፊዎች መብለጥ የለበትም።';
+
+  @override
+  String get maintenanceOriginalLanguage => 'የሪፖርቱ ቋንቋ';
+
+  @override
+  String get maintenanceAmharic => 'አማርኛ';
+
+  @override
+  String get maintenanceOromo => 'አፋን ኦሮሞ';
+
+  @override
+  String get maintenanceEnglish => 'እንግሊዝኛ';
+
+  @override
+  String get maintenanceProblemPhoto => 'የችግሩ ፎቶ';
+
+  @override
+  String get maintenancePhotoHelp =>
+      'ግልጽ JPEG ወይም PNG ፎቶ ያስፈልጋል። ከፍተኛው መጠን፦ 5 MB።';
+
+  @override
+  String get maintenanceTakePhoto => 'ፎቶ አንሳ';
+
+  @override
+  String get maintenanceChooseGallery => 'ከፎቶ ማዕከል ይምረጡ';
+
+  @override
+  String get maintenanceRemovePhoto => 'ፎቶውን ያስወግዱ';
+
+  @override
+  String get maintenanceSelectPhoto => 'ፎቶ ይምረጡ';
+
+  @override
+  String get maintenanceSubmitReport => 'ሪፖርት ያስገቡ';
+
+  @override
+  String get maintenanceSubmitting => 'በማስገባት ላይ...';
+
+  @override
+  String get maintenancePhotoRequired => 'እባክዎ የችግሩን ፎቶ ይምረጡ።';
+
+  @override
+  String get maintenanceImageSelectError =>
+      'ፎቶውን መምረጥ ወይም ማካሄድ አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get maintenanceImageFormatError => 'JPEG እና PNG ፎቶዎች ብቻ ይደገፋሉ።';
+
+  @override
+  String get maintenanceImageSizeError => 'የፎቶው መጠን ከ5 MB መብለጥ የለበትም።';
+
+  @override
+  String get maintenanceImageInvalidError =>
+      'የተመረጠው ፋይል ትክክለኛ JPEG ወይም PNG ፎቶ አይደለም።';
+
+  @override
+  String get maintenanceImageDimensionsError =>
+      'የፎቶው ስፋትና ቁመት በአጭሩ ቢያንስ 300 ፒክስል መሆን አለበት።';
+
+  @override
+  String get maintenanceImageReadError => 'ፎቶውን ማንበብ አልተቻለም። እባክዎ ሌላ ፎቶ ይምረጡ።';
+
+  @override
+  String get maintenanceCheckReportError =>
+      'እባክዎ የሪፖርቱን ዝርዝሮች ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String maintenanceCorrectFieldsError(String details) {
+    return 'እባክዎ የሚከተሉትን ያስተካክሉ፦ $details';
+  }
+
+  @override
+  String get maintenancePhotoTooLargeError =>
+      'ፎቶው በጣም ትልቅ ነው። ከ5 MB በታች የሆነ ፎቶ ይምረጡ።';
+
+  @override
+  String get maintenancePhotoTypeError => 'ፎቶው JPEG ወይም PNG መሆን አለበት።';
+
+  @override
+  String get maintenanceTooManyRequestsError =>
+      'በጣም ብዙ ጥያቄዎች ተልከዋል። እባክዎ ትንሽ ይጠብቁና እንደገና ይሞክሩ።';
+
+  @override
+  String get maintenanceServerError =>
+      'ሰርቨሩ ሪፖርቱን ማስኬድ አልቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get maintenanceRequestTimeoutError =>
+      'ጥያቄው ጊዜው አልፎታል። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get maintenanceNetworkError =>
+      'የኔትወርክ ግንኙነት የለም። ኢንተርኔትዎን ያረጋግጡና እንደገና ይሞክሩ።';
+
+  @override
+  String get maintenanceSubmitError => 'ሪፖርቱን ማስገባት አልተቻለም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
+  String get maintenanceCouldNotSubmit => 'ሪፖርቱን ማስገባት አልተቻለም';
+
+  @override
+  String get maintenanceOk => 'እሺ';
+
+  @override
+  String get maintenanceReportSubmitted => 'ሪፖርቱ ተልኳል';
+
+  @override
+  String get maintenanceReportSaved => 'የጥገና ሪፖርትዎ በተሳካ ሁኔታ ተቀምጧል።';
+
+  @override
+  String get maintenanceStatus => 'ሁኔታ';
+
+  @override
+  String get maintenanceCategory => 'ምድብ';
+
+  @override
+  String get maintenancePriority => 'ቅድሚያ';
+
+  @override
+  String get maintenanceUnderReview => 'በግምገማ ላይ';
+
+  @override
+  String get maintenanceAiConfidence => 'የAI እምነት ደረጃ';
+
+  @override
+  String get maintenanceReviewNotice => 'ሪፖርትዎ ተቀምጧል፤ የAI ግምገማው በማጣራት ላይ ነው።';
+
+  @override
+  String get maintenanceDone => 'ጨርስ';
+
+  @override
+  String get maintenanceReference => 'የማጣቀሻ ቁጥር';
+
+  @override
+  String get maintenanceRetry => 'እንደገና ይሞክሩ';
+
+  @override
+  String get latestAnnouncementUpdates => 'ከኮንዶሚኒየምዎ የቅርብ ጊዜ መረጃዎች';
+
+  @override
+  String get pinned => 'ተለጥፎ የተቀመጠ';
+
+  @override
+  String get urgent => 'አስቸኳይ';
+
+  @override
+  String get announcementSummary => 'ማጠቃለያ';
+
+  @override
+  String get readMore => 'ተጨማሪ ያንብቡ';
+
+  @override
+  String get noAnnouncementsTitle => 'እስካሁን ማስታወቂያ የለም';
+
+  @override
+  String get noAnnouncementsMessage => 'አዲስ የኮንዶሚኒየም ማስታወቂያዎች እዚህ ይታያሉ።';
+
+  @override
+  String get announcementsLoadError => 'ማስታወቂያዎችን መጫን አልተቻለም';
+
+  @override
+  String get announcementDetails => 'የማስታወቂያ ዝርዝር';
+
+  @override
+  String get emergencyAnnouncement => 'አስቸኳይ ማስታወቂያ';
+
+  @override
+  String get announcementFallbackNotice => 'ይህ ማስታወቂያ በሌላ ቋንቋ እየታየ ነው።';
+
+  @override
+  String get announcementDateAt => 'በ';
+
+  @override
+  String get announcementTypeGeneral => 'አጠቃላይ';
+
+  @override
+  String get announcementTypeEmergency => 'አስቸኳይ';
+
+  @override
+  String get announcementTypeMaintenance => 'ጥገና';
+
+  @override
+  String get announcementTypePayment => 'ክፍያ';
+
+  @override
+  String get announcementTypeMeeting => 'ስብሰባ';
+
+  @override
+  String get announcementTypeEvent => 'ዝግጅት';
+
+  @override
+  String get announcementTypeSecurity => 'ደህንነት';
+
+  @override
+  String get announcementTypeOther => 'ሌላ';
+
+  @override
+  String get maintenanceStatusReported => 'ተመዝግቧል';
+
+  @override
+  String get maintenanceCategoryOther => 'ሌላ';
+
+  @override
+  String get maintenancePriorityMedium => 'መካከለኛ';
+
+  @override
+  String get navHome => 'መነሻ';
+
+  @override
+  String get navPay => 'ክፍያ';
+
+  @override
+  String get navEqub => 'እቁብ';
+
+  @override
+  String get navIddir => 'እድር';
+
+  @override
+  String get navMore => 'ተጨማሪ';
 }

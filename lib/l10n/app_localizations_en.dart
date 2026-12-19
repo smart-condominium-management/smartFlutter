@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Smart Condominium';
+  String get appName => 'Bete';
 
   @override
   String get welcome => 'Welcome';
@@ -393,4 +393,273 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get announcements => 'Announcements';
+
+  @override
+  String get maintenanceTitle => 'Maintenance';
+
+  @override
+  String get maintenanceReportTitle => 'Report a Maintenance Problem';
+
+  @override
+  String get maintenanceDescribeProblem => 'Describe the problem';
+
+  @override
+  String get maintenanceDescriptionHelp =>
+      'Provide details and a photo so the maintenance team can assess the issue.';
+
+  @override
+  String get maintenanceReportTitleLabel => 'Report title';
+
+  @override
+  String get maintenanceTitleHint => 'Example: Leaking pipe';
+
+  @override
+  String get maintenanceTitleMinError =>
+      'Title must contain at least 3 characters.';
+
+  @override
+  String get maintenanceTitleMaxError => 'Title cannot exceed 100 characters.';
+
+  @override
+  String get maintenanceDescriptionLabel => 'Description';
+
+  @override
+  String get maintenanceDescriptionHint => 'Explain what happened and where...';
+
+  @override
+  String get maintenanceDescriptionMinError =>
+      'Description must contain at least 5 characters.';
+
+  @override
+  String get maintenanceDescriptionMaxError =>
+      'Description cannot exceed 1000 characters.';
+
+  @override
+  String get maintenanceOriginalLanguage => 'Original language';
+
+  @override
+  String get maintenanceAmharic => 'Amharic';
+
+  @override
+  String get maintenanceOromo => 'Afaan Oromo';
+
+  @override
+  String get maintenanceEnglish => 'English';
+
+  @override
+  String get maintenanceProblemPhoto => 'Problem photo';
+
+  @override
+  String get maintenancePhotoHelp =>
+      'A clear JPEG or PNG photo is required. Maximum size: 5 MB.';
+
+  @override
+  String get maintenanceTakePhoto => 'Take a photo';
+
+  @override
+  String get maintenanceChooseGallery => 'Choose from gallery';
+
+  @override
+  String get maintenanceRemovePhoto => 'Remove photo';
+
+  @override
+  String get maintenanceSelectPhoto => 'Select a photo';
+
+  @override
+  String get maintenanceSubmitReport => 'Submit report';
+
+  @override
+  String get maintenanceSubmitting => 'Submitting...';
+
+  @override
+  String get maintenancePhotoRequired =>
+      'Please select a photo of the problem.';
+
+  @override
+  String get maintenanceImageSelectError =>
+      'Unable to select or process the image. Please try again.';
+
+  @override
+  String get maintenanceImageFormatError =>
+      'Only JPEG and PNG images are supported.';
+
+  @override
+  String get maintenanceImageSizeError => 'Image size must not exceed 5 MB.';
+
+  @override
+  String get maintenanceImageInvalidError =>
+      'The selected file is not a valid JPEG or PNG image.';
+
+  @override
+  String get maintenanceImageDimensionsError =>
+      'Image dimensions must be at least 300 pixels on the short side.';
+
+  @override
+  String get maintenanceImageReadError =>
+      'Unable to read the image. Please select another photo.';
+
+  @override
+  String get maintenanceCheckReportError =>
+      'Please check the report details and try again.';
+
+  @override
+  String maintenanceCorrectFieldsError(String details) {
+    return 'Please correct the following: $details';
+  }
+
+  @override
+  String get maintenancePhotoTooLargeError =>
+      'The photo is too large. Please choose a photo under 5 MB.';
+
+  @override
+  String get maintenancePhotoTypeError =>
+      'The photo must be a JPEG or PNG image.';
+
+  @override
+  String get maintenanceTooManyRequestsError =>
+      'Too many requests. Please wait a moment and try again.';
+
+  @override
+  String get maintenanceServerError =>
+      'The server could not process the report. Please try again.';
+
+  @override
+  String get maintenanceRequestTimeoutError =>
+      'The request timed out. Check your connection and try again.';
+
+  @override
+  String get maintenanceNetworkError =>
+      'Network unavailable. Check your connection and try again.';
+
+  @override
+  String get maintenanceSubmitError =>
+      'The report could not be submitted. Please try again.';
+
+  @override
+  String get maintenanceCouldNotSubmit => 'Could not submit report';
+
+  @override
+  String get maintenanceOk => 'OK';
+
+  @override
+  String get maintenanceReportSubmitted => 'Report submitted';
+
+  @override
+  String get maintenanceReportSaved =>
+      'Your maintenance report has been saved successfully.';
+
+  @override
+  String get maintenanceStatus => 'Status';
+
+  @override
+  String get maintenanceCategory => 'Category';
+
+  @override
+  String get maintenancePriority => 'Priority';
+
+  @override
+  String get maintenanceUnderReview => 'Under review';
+
+  @override
+  String get maintenanceAiConfidence => 'AI confidence';
+
+  @override
+  String get maintenanceReviewNotice =>
+      'Your report is saved and its AI assessment is under review.';
+
+  @override
+  String get maintenanceDone => 'Done';
+
+  @override
+  String get maintenanceReference => 'Reference';
+
+  @override
+  String get maintenanceRetry => 'Retry';
+
+  @override
+  String get latestAnnouncementUpdates =>
+      'Latest updates from your condominium';
+
+  @override
+  String get pinned => 'Pinned';
+
+  @override
+  String get urgent => 'Urgent';
+
+  @override
+  String get announcementSummary => 'Summary';
+
+  @override
+  String get readMore => 'Read more';
+
+  @override
+  String get noAnnouncementsTitle => 'No announcements yet';
+
+  @override
+  String get noAnnouncementsMessage =>
+      'New condominium announcements will appear here.';
+
+  @override
+  String get announcementsLoadError => 'Unable to load announcements';
+
+  @override
+  String get announcementDetails => 'Announcement Details';
+
+  @override
+  String get emergencyAnnouncement => 'Emergency announcement';
+
+  @override
+  String get announcementFallbackNotice =>
+      'This announcement is displayed in a fallback language.';
+
+  @override
+  String get announcementDateAt => 'at';
+
+  @override
+  String get announcementTypeGeneral => 'General';
+
+  @override
+  String get announcementTypeEmergency => 'Emergency';
+
+  @override
+  String get announcementTypeMaintenance => 'Maintenance';
+
+  @override
+  String get announcementTypePayment => 'Payment';
+
+  @override
+  String get announcementTypeMeeting => 'Meeting';
+
+  @override
+  String get announcementTypeEvent => 'Event';
+
+  @override
+  String get announcementTypeSecurity => 'Security';
+
+  @override
+  String get announcementTypeOther => 'Other';
+
+  @override
+  String get maintenanceStatusReported => 'Reported';
+
+  @override
+  String get maintenanceCategoryOther => 'Other';
+
+  @override
+  String get maintenancePriorityMedium => 'Medium';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navPay => 'Pay';
+
+  @override
+  String get navEqub => 'Equb';
+
+  @override
+  String get navIddir => 'Iddir';
+
+  @override
+  String get navMore => 'More';
 }

@@ -10,7 +10,7 @@ class AppLocalizationsOm extends AppLocalizations {
   AppLocalizationsOm([String locale = 'om']) : super(locale);
 
   @override
-  String get appName => 'Smart Condominium';
+  String get appName => 'Bete';
 
   @override
   String get welcome => 'Baga nagaan dhuftan';
@@ -397,4 +397,275 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get announcements => 'Beeksisawwan';
+
+  @override
+  String get maintenanceTitle => 'Rakkoo Suphaa Gabaasi';
+
+  @override
+  String get maintenanceReportTitle => 'Gabaasa Suphaa';
+
+  @override
+  String get maintenanceDescribeProblem => 'Rakkoo jiru ibsi';
+
+  @override
+  String get maintenanceDescriptionHelp =>
+      'Gareen suphaa rakkoo kana akka qoratuuf ibsa fi suuraa kenni.';
+
+  @override
+  String get maintenanceReportTitleLabel => 'Mata-duree gabaasaa';
+
+  @override
+  String get maintenanceTitleHint =>
+      'Fakkeenya: Tuuboon bishaanii dhangala\'aa jira';
+
+  @override
+  String get maintenanceTitleMinError =>
+      'Mata-dureen yoo xiqqaate qubee 3 qabaachuu qaba.';
+
+  @override
+  String get maintenanceTitleMaxError =>
+      'Mata-dureen qubee 100 caaluu hin qabu.';
+
+  @override
+  String get maintenanceDescriptionLabel => 'Ibsa';
+
+  @override
+  String get maintenanceDescriptionHint =>
+      'Waan ta\'e fi bakka rakkoon itti uumame ibsi...';
+
+  @override
+  String get maintenanceDescriptionMinError =>
+      'Ibsi yoo xiqqaate qubee 5 qabaachuu qaba.';
+
+  @override
+  String get maintenanceDescriptionMaxError =>
+      'Ibsi qubee 1000 caaluu hin qabu.';
+
+  @override
+  String get maintenanceOriginalLanguage => 'Afaan jalqabaa';
+
+  @override
+  String get maintenanceAmharic => 'Afaan Amaaraa';
+
+  @override
+  String get maintenanceOromo => 'Afaan Oromoo';
+
+  @override
+  String get maintenanceEnglish => 'Afaan Ingilizii';
+
+  @override
+  String get maintenanceProblemPhoto => 'Suuraa rakkoo';
+
+  @override
+  String get maintenancePhotoHelp =>
+      'Suuraan ifa ta\'e kan JPEG ykn PNG ta\'e barbaachisa. Guddinni isaa MB 5 caaluu hin qabu.';
+
+  @override
+  String get maintenanceTakePhoto => 'Suuraa kaasi';
+
+  @override
+  String get maintenanceChooseGallery => 'Galeerii keessaa filadhu';
+
+  @override
+  String get maintenanceRemovePhoto => 'Suuraa haqi';
+
+  @override
+  String get maintenanceSelectPhoto => 'Suuraa filadhu';
+
+  @override
+  String get maintenanceSubmitReport => 'Gabaasa ergi';
+
+  @override
+  String get maintenanceSubmitting => 'Ergaa jira...';
+
+  @override
+  String get maintenancePhotoRequired => 'Maaloo suuraa rakkoo kanaa filadhu.';
+
+  @override
+  String get maintenanceImageSelectError =>
+      'Suuraa filachuu ykn qopheessuun hin danda\'amne. Maaloo irra deebi\'ii yaali.';
+
+  @override
+  String get maintenanceImageFormatError =>
+      'Suuraawwan JPEG fi PNG qofa ni deeggaramu.';
+
+  @override
+  String get maintenanceImageSizeError =>
+      'Guddinni suuraa MB 5 caaluu hin qabu.';
+
+  @override
+  String get maintenanceImageInvalidError =>
+      'Faayiliin filatame suuraa JPEG ykn PNG sirrii miti.';
+
+  @override
+  String get maintenanceImageDimensionsError =>
+      'Guddinni suuraa gama gabaabaa irratti yoo xiqqaate piikselii 300 ta\'uu qaba.';
+
+  @override
+  String get maintenanceImageReadError =>
+      'Suuraa dubbisuun hin danda\'amne. Maaloo suuraa biraa filadhu.';
+
+  @override
+  String get maintenanceCheckReportError =>
+      'Maaloo bal\'ina gabaasaa ilaaliitii irra deebi\'ii yaali.';
+
+  @override
+  String maintenanceCorrectFieldsError(String details) {
+    return 'Maaloo dirreewwan kana sirreessi: $details';
+  }
+
+  @override
+  String get maintenancePhotoTooLargeError =>
+      'Suuraan baay\'ee guddaa dha. Maaloo suuraa MB 5 gadi ta\'e filadhu.';
+
+  @override
+  String get maintenancePhotoTypeError => 'Suuraan JPEG ykn PNG ta\'uu qaba.';
+
+  @override
+  String get maintenanceTooManyRequestsError =>
+      'Gaaffiin baay\'ateera. Maaloo yeroo muraasa eegiitii irra deebi\'ii yaali.';
+
+  @override
+  String get maintenanceServerError =>
+      'Sarvariin gabaasa kana qopheessuu hin dandeenye. Maaloo irra deebi\'ii yaali.';
+
+  @override
+  String get maintenanceRequestTimeoutError =>
+      'Yeroon gaaffii darbeera. Walitti dhufeenya kee ilaaliitii irra deebi\'ii yaali.';
+
+  @override
+  String get maintenanceNetworkError =>
+      'Intarneetiin hin jiru. Walitti dhufeenya kee ilaaliitii irra deebi\'ii yaali.';
+
+  @override
+  String get maintenanceSubmitError =>
+      'Gabaasa erguun hin danda\'amne. Maaloo irra deebi\'ii yaali.';
+
+  @override
+  String get maintenanceCouldNotSubmit => 'Gabaasa erguun hin danda\'amne';
+
+  @override
+  String get maintenanceOk => 'Tole';
+
+  @override
+  String get maintenanceReportSubmitted => 'Gabaasni ergameera';
+
+  @override
+  String get maintenanceReportSaved =>
+      'Gabaasni suphaa kee milkaa\'inaan olkaa\'ameera.';
+
+  @override
+  String get maintenanceStatus => 'Haala';
+
+  @override
+  String get maintenanceCategory => 'Ramaddii';
+
+  @override
+  String get maintenancePriority => 'Dursa';
+
+  @override
+  String get maintenanceUnderReview => 'Qoratamaa jira';
+
+  @override
+  String get maintenanceAiConfidence => 'Sadarkaa amanamummaa AI';
+
+  @override
+  String get maintenanceReviewNotice =>
+      'Gabaasni kee olkaa\'ameera; madaalliin AI isaa amma qoramaa jira.';
+
+  @override
+  String get maintenanceDone => 'Xumure';
+
+  @override
+  String get maintenanceReference => 'Wabii';
+
+  @override
+  String get maintenanceRetry => 'Irra deebi\'ii yaali';
+
+  @override
+  String get latestAnnouncementUpdates =>
+      'Odeeffannoowwan haaraa kondominiyeemii keessanii';
+
+  @override
+  String get pinned => 'Olitti maxxanfame';
+
+  @override
+  String get urgent => 'Ariifachiisaa';
+
+  @override
+  String get announcementSummary => 'Cuunfaa';
+
+  @override
+  String get readMore => 'Dabalataan dubbisi';
+
+  @override
+  String get noAnnouncementsTitle => 'Ammaaf beeksisni hin jiru';
+
+  @override
+  String get noAnnouncementsMessage =>
+      'Beeksisawwan haaraan kondominiyeemii as irratti ni mul\'atu.';
+
+  @override
+  String get announcementsLoadError => 'Beeksisawwan fe\'uun hin danda\'amne';
+
+  @override
+  String get announcementDetails => 'Bal\'ina Beeksisaa';
+
+  @override
+  String get emergencyAnnouncement => 'Beeksisa ariifachiisaa';
+
+  @override
+  String get announcementFallbackNotice =>
+      'Beeksisni kun afaan bakka bu\'aa ta\'een mul\'ataa jira.';
+
+  @override
+  String get announcementDateAt => 'sa\'aatii';
+
+  @override
+  String get announcementTypeGeneral => 'Waliigalaa';
+
+  @override
+  String get announcementTypeEmergency => 'Ariifachiisaa';
+
+  @override
+  String get announcementTypeMaintenance => 'Suphaa';
+
+  @override
+  String get announcementTypePayment => 'Kaffaltii';
+
+  @override
+  String get announcementTypeMeeting => 'Walga\'ii';
+
+  @override
+  String get announcementTypeEvent => 'Sagantaa';
+
+  @override
+  String get announcementTypeSecurity => 'Nageenya';
+
+  @override
+  String get announcementTypeOther => 'Kan biraa';
+
+  @override
+  String get maintenanceStatusReported => 'Gabaafameera';
+
+  @override
+  String get maintenanceCategoryOther => 'Kan biraa';
+
+  @override
+  String get maintenancePriorityMedium => 'Giddugaleessa';
+
+  @override
+  String get navHome => 'Mana';
+
+  @override
+  String get navPay => 'Kaffaltii';
+
+  @override
+  String get navEqub => 'Iddirree';
+
+  @override
+  String get navIddir => 'Iddir';
+
+  @override
+  String get navMore => 'Dabalata';
 }
