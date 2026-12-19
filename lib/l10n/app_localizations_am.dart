@@ -388,6 +388,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get announcements => 'ማስታወቂያዎች';
 
   @override
+<<<<<<< HEAD
   String get maintenanceTitle => 'የጥገና አገልግሎት';
 
   @override
@@ -642,4 +643,28 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get navMore => 'ተጨማሪ';
+=======
+  String get lostFoundTitle => 'የጠፋ እና የተገኘ';
+
+  @override
+  String get lostFoundDetailTitle => 'የእቃ ዝርዝር';
+
+  @override
+  String get lostFoundNew => 'አዲስ እቃ';
+
+  @override
+  String get lostFoundLoadError => 'የጠፉ እና የተገኙ እቃዎችን መጫን አልተቻለም።';
+
+  @override
+  String get noLostFoundItems => 'እስካሁን የጠፋ ወይም የተገኘ እቃ የለም።';
+
+  @override
+  String get lostFoundCreated => 'እቃው በተሳካ ሁኔታ ተለጥፏል።';
+
+  @override
+  String get lostFoundClaim => 'ጠይቅ / ተወያይ';
+
+  @override
+  String get lostFoundClaimStarted => 'ጥያቄ ተጀምሯል።';
+>>>>>>> origin/flutter
 }

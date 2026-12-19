@@ -32,6 +32,11 @@ class MorePage extends ConsumerWidget {
             title: Text(l10n.maintenanceTitle),
             onTap: () => context.push(RouteNames.maintenanceHistoryPath),
           ),
+          ListTile(
+            leading: const Icon(Icons.search_outlined),
+            title: Text(l10n.lostFoundTitle),
+            onTap: () => context.push(RouteNames.lostFoundPath),
+          ),
           const Divider(),
           ListTile(
             leading: Icon(

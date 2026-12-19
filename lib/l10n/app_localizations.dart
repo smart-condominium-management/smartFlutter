@@ -835,6 +835,7 @@ abstract class AppLocalizations {
   /// **'Announcements'**
   String get announcements;
 
+<<<<<<< HEAD
   /// No description provided for @maintenanceTitle.
   ///
   /// In en, this message translates to:
@@ -1320,6 +1321,55 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get navMore;
+=======
+  /// No description provided for @lostFoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost & Found'**
+  String get lostFoundTitle;
+
+  /// No description provided for @lostFoundDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Item Details'**
+  String get lostFoundDetailTitle;
+
+  /// No description provided for @lostFoundNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Item'**
+  String get lostFoundNew;
+
+  /// No description provided for @lostFoundLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load Lost & Found items.'**
+  String get lostFoundLoadError;
+
+  /// No description provided for @noLostFoundItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No Lost & Found items yet.'**
+  String get noLostFoundItems;
+
+  /// No description provided for @lostFoundCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Item posted successfully.'**
+  String get lostFoundCreated;
+
+  /// No description provided for @lostFoundClaim.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim / Chat'**
+  String get lostFoundClaim;
+
+  /// No description provided for @lostFoundClaimStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim started.'**
+  String get lostFoundClaimStarted;
+>>>>>>> origin/flutter
 }
 
 class _AppLocalizationsDelegate

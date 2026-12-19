@@ -176,49 +176,4 @@ class _AnnouncementDetailPageState
       ),
     );
   }
-
-  String _formatDate(DateTime date) {
-    final addisAbabaTime = date.toUtc().add(
-      const Duration(hours: 3),
-    );
-
-    final day = addisAbabaTime.day.toString().padLeft(2, '0');
-    final month = addisAbabaTime.month.toString().padLeft(2, '0');
-    final year = addisAbabaTime.year;
-    final hour = addisAbabaTime.hour.toString().padLeft(2, '0');
-    final minute = addisAbabaTime.minute.toString().padLeft(2, '0');
-
-    return '$day/$month/$year at $hour:$minute';
-  }
-}
-
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({
-    required this.label,
-    required this.value,
-  });
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelMedium,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            value.isEmpty ? 'Not available' : value,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-        ],
-      ),
-    );
-  }
 }

@@ -130,6 +130,7 @@
   "iddirClaimsError": "Gaaffilee fe'uun hin danda'amne.",
   "noIddirClaims": "Gaaffiin ammaaf hin jiru.",
   "announcements": "Beeksisawwan",
+<<<<<<< HEAD
 "maintenanceTitle": "Rakkoo Suphaa Gabaasi",
 "maintenanceReportTitle": "Gabaasa Suphaa",
 "maintenanceDescribeProblem": "Rakkoo jiru ibsi",
@@ -223,4 +224,14 @@
 "navMore": "Dabalata"
 
 
+=======
+    "lostFoundTitle": "Kan & Argame",
+  "lostFoundDetailTitle": "Bal'ina Meeshaa",
+  "lostFoundNew": "Meeshaa Haaraa",
+  "lostFoundLoadError": "Meeshaalee kan & argame fe'uun hin danda'amne.",
+  "noLostFoundItems": "Meeshaan kan ykn argame ammaaf hin jiru.",
+  "lostFoundCreated": "Meeshaan milkaa'inaan maxxanfameera.",
+  "lostFoundClaim": "Gaafadhu / Haasa'i",
+  "lostFoundClaimStarted": "Gaaffiin jalqabameera."
+>>>>>>> origin/flutter
 }
