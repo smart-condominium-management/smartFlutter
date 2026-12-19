@@ -168,37 +168,6 @@ class _AnnouncementDetailPageState
                       ),
                     ),
                   ],
-
-                  const SizedBox(height: 28),
-                  const Divider(),
-                  const SizedBox(height: 12),
-
-                  _InfoRow(
-                    label: 'Original language',
-                    value: announcement.originalLang,
-                  ),
-
-                  _InfoRow(
-                    label: 'Displayed language',
-                    value: announcement.language,
-                  ),
-
-                  _InfoRow(
-                    label: 'Available languages',
-                    value: announcement.availableLanguages.join(', '),
-                  ),
-
-                  if (announcement.publishedAt != null)
-                    _InfoRow(
-                      label: 'Published',
-                      value: _formatDate(announcement.publishedAt!),
-                    ),
-
-                  if (announcement.createdAt != null)
-                    _InfoRow(
-                      label: 'Created',
-                      value: _formatDate(announcement.createdAt!),
-                    ),
                 ],
               ),
             ),

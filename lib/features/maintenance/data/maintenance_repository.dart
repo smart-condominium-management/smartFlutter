@@ -48,15 +48,20 @@ class MaintenanceRepository {
     String? unitId,
   }) async {
     final filename = imageFilename.toLowerCase();
-
     final isPng = filename.endsWith('.png');
 
+    // Backend expects UPPERCASE enum: EN, AM, OM.
+    // Accept whatever the caller passes and normalize here.
+    final normalizedLang = originalLang.trim().toUpperCase();
+
+    // IMPORTANT: The backend field name is file, NOT image.
+    // Multer on the server is configured with .single("file").
     final formData = FormData.fromMap({
       'title': title,
       'description': description,
-      'originalLang': originalLang,
+      'originalLang': normalizedLang,
       if (unitId != null && unitId.isNotEmpty) 'unitId': unitId,
-      'image': MultipartFile.fromBytes(
+      'file': MultipartFile.fromBytes(
         imageBytes,
         filename: imageFilename,
         contentType: isPng
@@ -78,6 +83,7 @@ class MaintenanceRepository {
       );
     }
 
+    // Backend returns the report object directly (not wrapped in { data }).
     final reportData = data['data'] is Map ? data['data'] as Map : data;
 
     return MaintenanceReport.fromJson(Map<String, dynamic>.from(reportData));
