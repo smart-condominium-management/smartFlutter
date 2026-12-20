@@ -30,8 +30,11 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-#/build/
 /coverage/
+
+# Ignore build output except build/web
+/build/*
+!/build/web/
 
 # Symbolication related
 app.*.symbols
