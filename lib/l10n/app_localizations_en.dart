@@ -393,4 +393,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get announcements => 'Announcements';
+
+  @override
+  String get lostFoundTitle => 'Lost & Found';
+
+  @override
+  String get lostFoundDetailTitle => 'Item Details';
+
+  @override
+  String get lostFoundNew => 'New Item';
+
+  @override
+  String get lostFoundLoadError => 'Could not load Lost & Found items.';
+
+  @override
+  String get noLostFoundItems => 'No Lost & Found items yet.';
+
+  @override
+  String get lostFoundCreated => 'Item posted successfully.';
+
+  @override
+  String get lostFoundClaim => 'Claim / Chat';
+
+  @override
+  String get lostFoundClaimStarted => 'Claim started.';
 }

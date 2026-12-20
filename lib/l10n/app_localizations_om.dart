@@ -397,4 +397,29 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get announcements => 'Beeksisawwan';
+
+  @override
+  String get lostFoundTitle => 'Kan & Argame';
+
+  @override
+  String get lostFoundDetailTitle => 'Bal\'ina Meeshaa';
+
+  @override
+  String get lostFoundNew => 'Meeshaa Haaraa';
+
+  @override
+  String get lostFoundLoadError =>
+      'Meeshaalee kan & argame fe\'uun hin danda\'amne.';
+
+  @override
+  String get noLostFoundItems => 'Meeshaan kan ykn argame ammaaf hin jiru.';
+
+  @override
+  String get lostFoundCreated => 'Meeshaan milkaa\'inaan maxxanfameera.';
+
+  @override
+  String get lostFoundClaim => 'Gaafadhu / Haasa\'i';
+
+  @override
+  String get lostFoundClaimStarted => 'Gaaffiin jalqabameera.';
 }

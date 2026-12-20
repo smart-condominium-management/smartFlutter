@@ -130,5 +130,13 @@
   "iddirClaimsTitle": "ጥያቄዎች",
   "iddirClaimsError": "ጥያቄዎችን መጫን አልተቻለም።",
   "noIddirClaims": "እስካሁን ጥያቄ የለም።",
-  "announcements": "ማስታወቂያዎች"
+  "announcements": "ማስታወቂያዎች",
+    "lostFoundTitle": "የጠፋ እና የተገኘ",
+  "lostFoundDetailTitle": "የእቃ ዝርዝር",
+  "lostFoundNew": "አዲስ እቃ",
+  "lostFoundLoadError": "የጠፉ እና የተገኙ እቃዎችን መጫን አልተቻለም።",
+  "noLostFoundItems": "እስካሁን የጠፋ ወይም የተገኘ እቃ የለም።",
+  "lostFoundCreated": "እቃው በተሳካ ሁኔታ ተለጥፏል።",
+  "lostFoundClaim": "ጠይቅ / ተወያይ",
+  "lostFoundClaimStarted": "ጥያቄ ተጀምሯል።"
 }

@@ -386,4 +386,28 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get announcements => 'ማስታወቂያዎች';
+
+  @override
+  String get lostFoundTitle => 'የጠፋ እና የተገኘ';
+
+  @override
+  String get lostFoundDetailTitle => 'የእቃ ዝርዝር';
+
+  @override
+  String get lostFoundNew => 'አዲስ እቃ';
+
+  @override
+  String get lostFoundLoadError => 'የጠፉ እና የተገኙ እቃዎችን መጫን አልተቻለም።';
+
+  @override
+  String get noLostFoundItems => 'እስካሁን የጠፋ ወይም የተገኘ እቃ የለም።';
+
+  @override
+  String get lostFoundCreated => 'እቃው በተሳካ ሁኔታ ተለጥፏል።';
+
+  @override
+  String get lostFoundClaim => 'ጠይቅ / ተወያይ';
+
+  @override
+  String get lostFoundClaimStarted => 'ጥያቄ ተጀምሯል።';
 }

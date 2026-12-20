@@ -43,6 +43,15 @@ class RouteNames {
   static const String home = 'home';
   static const String homePath = '/';
 
+  static const String lostFound = 'lost-found';
+  static const String lostFoundPath = '/lost-found';
+
+  static const String lostFoundDetail = 'lost-found-detail';
+  static const String lostFoundDetailPath = '/lost-found/:id';
+
+  static const String lostFoundCreate = 'lost-found-create';
+  static const String lostFoundCreatePath = '/lost-found/new';
+  
   static const String more = 'more';
   static const String morePath = '/more';
 }

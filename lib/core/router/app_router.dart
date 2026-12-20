@@ -21,6 +21,10 @@ import '../../features/maintenance/presentation/pages/maintenance_submission_pag
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/payments/presentation/pages/payment_history_page.dart';
 import '../../features/payments/presentation/pages/payment_submission_page.dart';
+import '../../features/lost_found/data/models/lost_found_item.dart';
+import '../../features/lost_found/presentation/pages/lost_found_create_page.dart';
+import '../../features/lost_found/presentation/pages/lost_found_detail_page.dart';
+import '../../features/lost_found/presentation/pages/lost_found_page.dart';
 import '../network/auth_session.dart';
 import 'route_names.dart';
 
@@ -189,6 +193,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             name: RouteNames.more,
             path: RouteNames.morePath,
             builder: (context, state) => const MorePage(),
+          ),
+                    GoRoute(
+            name: RouteNames.lostFound,
+            path: RouteNames.lostFoundPath,
+            builder: (context, state) => const LostFoundPage(),
+          ),
+          GoRoute(
+            name: RouteNames.lostFoundCreate,
+            path: RouteNames.lostFoundCreatePath,
+            builder: (context, state) =>
+                const LostFoundCreatePage(),
+          ),
+          GoRoute(
+            name: RouteNames.lostFoundDetail,
+            path: RouteNames.lostFoundDetailPath,
+            builder: (context, state) {
+              final id = state.pathParameters['id'] ?? '';
+              final extra = state.extra;
+              return LostFoundDetailPage(
+                itemId: id,
+                initialItem: extra is LostFoundItem ? extra : null,
+              );
+            },
           ),
         ],
       ),

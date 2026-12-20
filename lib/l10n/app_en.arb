@@ -166,5 +166,13 @@
   "iddirClaimsTitle": "Claims",
   "iddirClaimsError": "Could not load claims.",
   "noIddirClaims": "No claims yet.",
-  "announcements": "Announcements"
+  "announcements": "Announcements",
+    "lostFoundTitle": "Lost & Found",
+  "lostFoundDetailTitle": "Item Details",
+  "lostFoundNew": "New Item",
+  "lostFoundLoadError": "Could not load Lost & Found items.",
+  "noLostFoundItems": "No Lost & Found items yet.",
+  "lostFoundCreated": "Item posted successfully.",
+  "lostFoundClaim": "Claim / Chat",
+  "lostFoundClaimStarted": "Claim started."
 }
