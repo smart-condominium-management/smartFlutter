@@ -835,7 +835,6 @@ abstract class AppLocalizations {
   /// **'Announcements'**
   String get announcements;
 
-<<<<<<< HEAD
   /// No description provided for @maintenanceTitle.
   ///
   /// In en, this message translates to:
@@ -1321,7 +1320,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get navMore;
-=======
+
   /// No description provided for @lostFoundTitle.
   ///
   /// In en, this message translates to:
@@ -1369,7 +1368,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Claim started.'**
   String get lostFoundClaimStarted;
->>>>>>> origin/flutter
 }
 
 class _AppLocalizationsDelegate

@@ -399,7 +399,6 @@ class AppLocalizationsOm extends AppLocalizations {
   String get announcements => 'Beeksisawwan';
 
   @override
-<<<<<<< HEAD
   String get maintenanceTitle => 'Rakkoo Suphaa Gabaasi';
 
   @override
@@ -669,7 +668,8 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get navMore => 'Dabalata';
-=======
+
+  @override
   String get lostFoundTitle => 'Kan & Argame';
 
   @override
@@ -693,5 +693,4 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get lostFoundClaimStarted => 'Gaaffiin jalqabameera.';
->>>>>>> origin/flutter
 }

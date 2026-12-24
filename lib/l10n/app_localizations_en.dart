@@ -395,7 +395,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get announcements => 'Announcements';
 
   @override
-<<<<<<< HEAD
   String get maintenanceTitle => 'Maintenance';
 
   @override
@@ -663,7 +662,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navMore => 'More';
-=======
+
+  @override
   String get lostFoundTitle => 'Lost & Found';
 
   @override
@@ -686,5 +686,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lostFoundClaimStarted => 'Claim started.';
->>>>>>> origin/flutter
 }

@@ -388,7 +388,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get announcements => 'ማስታወቂያዎች';
 
   @override
-<<<<<<< HEAD
   String get maintenanceTitle => 'የጥገና አገልግሎት';
 
   @override
@@ -643,7 +642,8 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get navMore => 'ተጨማሪ';
-=======
+
+  @override
   String get lostFoundTitle => 'የጠፋ እና የተገኘ';
 
   @override
@@ -666,5 +666,4 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get lostFoundClaimStarted => 'ጥያቄ ተጀምሯል።';
->>>>>>> origin/flutter
 }

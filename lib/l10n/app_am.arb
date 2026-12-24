@@ -131,7 +131,7 @@
   "iddirClaimsError": "ጥያቄዎችን መጫን አልተቻለም።",
   "noIddirClaims": "እስካሁን ጥያቄ የለም።",
   "announcements": "ማስታወቂያዎች",
-<<<<<<< HEAD
+
  "maintenanceTitle": "የጥገና አገልግሎት",
   "maintenanceReportTitle": "የጥገና ችግር ሪፖርት ያድርጉ",
   "maintenanceDescribeProblem": "ችግሩን ይግለጹ",
@@ -219,8 +219,7 @@
 "navPay": "ክፍያ",
 "navEqub": "እቁብ",
 "navIddir": "እድር",
-"navMore": "ተጨማሪ"
-=======
+"navMore": "ተጨማሪ",
     "lostFoundTitle": "የጠፋ እና የተገኘ",
   "lostFoundDetailTitle": "የእቃ ዝርዝር",
   "lostFoundNew": "አዲስ እቃ",
@@ -229,6 +228,5 @@
   "lostFoundCreated": "እቃው በተሳካ ሁኔታ ተለጥፏል።",
   "lostFoundClaim": "ጠይቅ / ተወያይ",
   "lostFoundClaimStarted": "ጥያቄ ተጀምሯል።"
->>>>>>> origin/flutter
 }
 

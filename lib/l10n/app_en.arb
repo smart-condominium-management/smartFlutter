@@ -167,7 +167,7 @@
   "iddirClaimsError": "Could not load claims.",
   "noIddirClaims": "No claims yet.",
   "announcements": "Announcements",
-<<<<<<< HEAD
+
 "maintenanceTitle": "Maintenance",
 "maintenanceReportTitle": "Report a Maintenance Problem",
 "maintenanceDescribeProblem": "Describe the problem",
@@ -255,8 +255,7 @@
 "navPay": "Pay",
 "navEqub": "Equb",
 "navIddir": "Iddir",
-"navMore": "More"
-=======
+"navMore": "More",
     "lostFoundTitle": "Lost & Found",
   "lostFoundDetailTitle": "Item Details",
   "lostFoundNew": "New Item",
@@ -265,5 +264,4 @@
   "lostFoundCreated": "Item posted successfully.",
   "lostFoundClaim": "Claim / Chat",
   "lostFoundClaimStarted": "Claim started."
->>>>>>> origin/flutter
 }
