@@ -9,11 +9,7 @@ import '../../data/models/equb.dart';
 import '../providers/equb_provider.dart';
 
 class EqubDetailPage extends ConsumerWidget {
-  const EqubDetailPage({
-    super.key,
-    required this.equbId,
-    this.initialEqub,
-  });
+  const EqubDetailPage({super.key, required this.equbId, this.initialEqub});
 
   final String equbId;
   final Equb? initialEqub;
@@ -21,9 +17,12 @@ class EqubDetailPage extends ConsumerWidget {
   Future<void> _join(BuildContext context, WidgetRef ref) async {
     try {
       await ref.read(equbRepositoryProvider).requestToJoin(equbId);
+
       ref.invalidate(equbDetailProvider(equbId));
       ref.invalidate(equbListProvider);
+
       if (!context.mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context).equbJoinRequested),
@@ -32,10 +31,12 @@ class EqubDetailPage extends ConsumerWidget {
       );
     } catch (error) {
       if (!context.mounted) return;
+
       final l10n = AppLocalizations.of(context);
       final msg = error is AppException
           ? AppErrorLocalizer.messageForException(l10n, error)
           : l10n.errUnknown;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(msg),
@@ -48,7 +49,13 @@ class EqubDetailPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final equbAsync = ref.watch(equbDetailProvider(equbId));
+
+    // Use the Equb received from the list immediately.
+    // Fetch from the backend only when no initial Equb is available.
+    final equbAsync = initialEqub != null
+        ? AsyncValue.data(initialEqub!)
+        : ref.watch(equbDetailProvider(equbId));
+
     final roundsAsync = ref.watch(equbRoundsProvider(equbId));
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -65,17 +72,24 @@ class EqubDetailPage extends ConsumerWidget {
                 final msg = error is AppException
                     ? AppErrorLocalizer.messageForException(l10n, error)
                     : l10n.errUnknown;
+
                 return Center(child: Text(msg));
               },
               data: (equb) {
-                final canJoin = equb.status == 'OPEN' &&
+                final canJoin =
+                    equb.status == 'OPEN' &&
                     (equb.myStatus == null || equb.myStatus == 'REJECTED');
 
                 return RefreshIndicator(
                   onRefresh: () async {
                     ref.invalidate(equbDetailProvider(equbId));
                     ref.invalidate(equbRoundsProvider(equbId));
-                    await ref.read(equbDetailProvider(equbId).future);
+
+                    await ref.read(equbRoundsProvider(equbId).future);
+
+                    if (initialEqub == null) {
+                      await ref.read(equbDetailProvider(equbId).future);
+                    }
                   },
                   child: ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
@@ -113,16 +127,12 @@ class EqubDetailPage extends ConsumerWidget {
                                     '${equb.membersCount} / ${equb.maxMembers} (min ${equb.minMembers})',
                               ),
                               if (equb.myStatus != null)
-                                _Row(
-                                  label: 'My status',
-                                  value: equb.myStatus!,
-                                ),
+                                _Row(label: 'My status', value: equb.myStatus!),
                             ],
                           ),
                         ),
                       ),
                       const SizedBox(height: 16),
-
                       if (canJoin) ...[
                         FilledButton.icon(
                           onPressed: () => _join(context, ref),
@@ -131,11 +141,7 @@ class EqubDetailPage extends ConsumerWidget {
                         ),
                         const SizedBox(height: 24),
                       ],
-
-                      Text(
-                        l10n.equbRoundsTitle,
-                        style: textTheme.titleLarge,
-                      ),
+                      Text(l10n.equbRoundsTitle, style: textTheme.titleLarge),
                       const SizedBox(height: 12),
                       roundsAsync.when(
                         loading: () => const Center(
@@ -155,6 +161,7 @@ class EqubDetailPage extends ConsumerWidget {
                               child: Text(l10n.noEqubRounds),
                             );
                           }
+
                           return Column(
                             children: rounds
                                 .map((r) => _RoundCard(round: r))
@@ -183,6 +190,7 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -218,6 +226,7 @@ class _RoundCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -228,16 +237,16 @@ class _RoundCard extends StatelessWidget {
               children: [
                 Text(
                   'Round ${round.roundNo}',
-                  style: textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                  style: textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const Spacer(),
                 Text(round.status, style: textTheme.bodySmall),
               ],
             ),
             const SizedBox(height: 8),
-            if (round.dueDate != null)
-              Text('Due: ${round.dueDate}'),
+            if (round.dueDate != null) Text('Due: ${round.dueDate}'),
             Text('Paid: ${round.contributionsPaid}'),
             Text('Candidates: ${round.candidateCount}'),
             if (round.winnerName != null)

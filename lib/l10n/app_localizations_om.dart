@@ -70,7 +70,7 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get errRoleNotAllowed =>
-      'Herregni kun appii kana keessatti hin hayyamamu.';
+      'Herregni kun marsariitii bulchiinsaa irratti fayyadamuu qaba.';
 
   @override
   String get errAccountNotVerified => 'Mirkaneessa koree eegaa jira.';
@@ -399,10 +399,10 @@ class AppLocalizationsOm extends AppLocalizations {
   String get announcements => 'Beeksisawwan';
 
   @override
-  String get maintenanceTitle => 'Rakkoo Suphaa Gabaasi';
+  String get maintenanceTitle => 'Suphaa';
 
   @override
-  String get maintenanceReportTitle => 'Gabaasa Suphaa';
+  String get maintenanceReportTitle => 'Gabaasa Rakkoo Suphaa';
 
   @override
   String get maintenanceDescribeProblem => 'Rakkoo jiru ibsi';
@@ -661,7 +661,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get navPay => 'Kaffaltii';
 
   @override
-  String get navEqub => 'Iddirree';
+  String get navEqub => 'Equb';
 
   @override
   String get navIddir => 'Iddir';
@@ -670,7 +670,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get navMore => 'Dabalata';
 
   @override
-  String get lostFoundTitle => 'Kan & Argame';
+  String get lostFoundTitle => 'Meeshaalee Badee fi Argaman';
 
   @override
   String get lostFoundDetailTitle => 'Bal\'ina Meeshaa';
@@ -680,10 +680,11 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get lostFoundLoadError =>
-      'Meeshaalee kan & argame fe\'uun hin danda\'amne.';
+      'Meeshaalee badee fi argaman fe\'uun hin danda\'amne.';
 
   @override
-  String get noLostFoundItems => 'Meeshaan kan ykn argame ammaaf hin jiru.';
+  String get noLostFoundItems =>
+      'Meeshaaleen badee fi argaman ammaaf hin jiran.';
 
   @override
   String get lostFoundCreated => 'Meeshaan milkaa\'inaan maxxanfameera.';

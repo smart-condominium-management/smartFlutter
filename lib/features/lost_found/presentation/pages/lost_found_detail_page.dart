@@ -7,6 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/lost_found_repository.dart';
 import '../../data/models/lost_found_item.dart';
 import '../providers/lost_found_provider.dart';
+import 'lost_found_chat_page.dart';
 
 class LostFoundDetailPage extends ConsumerWidget {
   const LostFoundDetailPage({
@@ -18,29 +19,34 @@ class LostFoundDetailPage extends ConsumerWidget {
   final String itemId;
   final LostFoundItem? initialItem;
 
-   Future<void> _claim(BuildContext context, WidgetRef ref) async {
+  Future<void> _openChat(
+    BuildContext context,
+    WidgetRef ref,
+    LostFoundItem item,
+  ) async {
+    final isFound = item.type.toUpperCase() == 'FOUND';
+
     try {
-      await ref.read(lostFoundRepositoryProvider).startClaim(itemId);
+      // Only submit a claim for a found item that is still open.
+      if (isFound && item.status.toUpperCase() == 'OPEN') {
+        await ref.read(lostFoundRepositoryProvider).startClaim(itemId);
+        ref.invalidate(lostFoundDetailProvider(itemId));
+        ref.invalidate(lostFoundListProvider);
+      }
+
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context).lostFoundClaimStarted),
-          backgroundColor: Colors.green,
-        ),
-      );
-    } on NotFoundException {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Claim / chat is not available yet.'),
-        ),
+
+      await Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => LostFoundChatPage(itemId: itemId)),
       );
     } catch (error) {
       if (!context.mounted) return;
+
       final l10n = AppLocalizations.of(context);
       final msg = error is AppException
           ? AppErrorLocalizer.messageForException(l10n, error)
           : l10n.errUnknown;
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(msg),
@@ -54,8 +60,6 @@ class LostFoundDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
 
-    // If we already have the item from the list, do not call the
-    // (currently missing) GET /lost-found/:id endpoint.
     if (initialItem != null) {
       return Scaffold(
         appBar: AppBar(title: Text(l10n.lostFoundDetailTitle)),
@@ -65,7 +69,7 @@ class LostFoundDetailPage extends ConsumerWidget {
               constraints: const BoxConstraints(maxWidth: 760),
               child: _DetailBody(
                 item: initialItem!,
-                onClaim: () => _claim(context, ref),
+                onOpenChat: () => _openChat(context, ref, initialItem!),
               ),
             ),
           ),
@@ -87,11 +91,12 @@ class LostFoundDetailPage extends ConsumerWidget {
                 final msg = error is AppException
                     ? AppErrorLocalizer.messageForException(l10n, error)
                     : l10n.errUnknown;
+
                 return Center(child: Text(msg));
               },
               data: (item) => _DetailBody(
                 item: item,
-                onClaim: () => _claim(context, ref),
+                onOpenChat: () => _openChat(context, ref, item),
               ),
             ),
           ),
@@ -102,15 +107,14 @@ class LostFoundDetailPage extends ConsumerWidget {
 }
 
 class _DetailBody extends StatelessWidget {
-  const _DetailBody({required this.item, required this.onClaim});
+  const _DetailBody({required this.item, required this.onOpenChat});
 
   final LostFoundItem item;
-  final VoidCallback onClaim;
+  final VoidCallback onOpenChat;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final l10n = AppLocalizations.of(context);
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -139,12 +143,17 @@ class _DetailBody extends StatelessWidget {
         if (item.reporterName != null)
           Text('Reported by: ${item.reporterName}'),
         const SizedBox(height: 24),
-        if (item.status == 'OPEN')
-          FilledButton.icon(
-            onPressed: onClaim,
-            icon: const Icon(Icons.chat_outlined),
-            label: Text(l10n.lostFoundClaim),
+        FilledButton.icon(
+          onPressed: onOpenChat,
+          icon: const Icon(Icons.chat_outlined),
+          label: Text(
+            item.type.toUpperCase() == 'LOST'
+                ? 'Message reporter'
+                : item.status.toUpperCase() == 'OPEN'
+                ? 'Claim and message'
+                : 'Open conversation',
           ),
+        ),
       ],
     );
   }

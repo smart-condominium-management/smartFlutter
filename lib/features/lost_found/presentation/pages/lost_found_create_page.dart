@@ -16,8 +16,7 @@ class LostFoundCreatePage extends ConsumerStatefulWidget {
       _LostFoundCreatePageState();
 }
 
-class _LostFoundCreatePageState
-    extends ConsumerState<LostFoundCreatePage> {
+class _LostFoundCreatePageState extends ConsumerState<LostFoundCreatePage> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
@@ -55,7 +54,9 @@ class _LostFoundCreatePageState
     setState(() => _submitting = true);
 
     try {
-      await ref.read(lostFoundRepositoryProvider).createItem(
+      await ref
+          .read(lostFoundRepositoryProvider)
+          .createItem(
             type: _type,
             category: _category,
             title: _titleController.text.trim(),
@@ -117,8 +118,7 @@ class _LostFoundCreatePageState
                       ButtonSegment(value: 'FOUND', label: Text('FOUND')),
                     ],
                     selected: {_type},
-                    onSelectionChanged: (s) =>
-                        setState(() => _type = s.first),
+                    onSelectionChanged: (s) => setState(() => _type = s.first),
                   ),
                   const SizedBox(height: 16),
 
@@ -130,21 +130,23 @@ class _LostFoundCreatePageState
                     ),
                     items: const [
                       DropdownMenuItem(
-                          value: 'ELECTRONICS',
-                          child: Text('Electronics')),
+                        value: 'ELECTRONICS',
+                        child: Text('Electronics'),
+                      ),
                       DropdownMenuItem(
-                          value: 'DOCUMENTS',
-                          child: Text('Documents')),
+                        value: 'DOCUMENTS',
+                        child: Text('Documents'),
+                      ),
+                      DropdownMenuItem(value: 'KEYS', child: Text('Keys')),
                       DropdownMenuItem(
-                          value: 'KEYS', child: Text('Keys')),
+                        value: 'CLOTHING',
+                        child: Text('Clothing'),
+                      ),
                       DropdownMenuItem(
-                          value: 'CLOTHING',
-                          child: Text('Clothing')),
-                      DropdownMenuItem(
-                          value: 'JEWELRY',
-                          child: Text('Jewelry')),
-                      DropdownMenuItem(
-                          value: 'OTHER', child: Text('Other')),
+                        value: 'JEWELRY',
+                        child: Text('Jewelry'),
+                      ),
+                      DropdownMenuItem(value: 'OTHER', child: Text('Other')),
                     ],
                     onChanged: (v) {
                       if (v != null) setState(() => _category = v);
@@ -208,12 +210,9 @@ class _LostFoundCreatePageState
                       border: OutlineInputBorder(),
                     ),
                     items: const [
-                      DropdownMenuItem(
-                          value: 'EN', child: Text('English')),
-                      DropdownMenuItem(
-                          value: 'AM', child: Text('Amharic')),
-                      DropdownMenuItem(
-                          value: 'OM', child: Text('Afaan Oromo')),
+                      DropdownMenuItem(value: 'EN', child: Text('English')),
+                      DropdownMenuItem(value: 'AM', child: Text('Amharic')),
+                      DropdownMenuItem(value: 'OM', child: Text('Afaan Oromo')),
                     ],
                     onChanged: (v) {
                       if (v != null) setState(() => _lang = v);
@@ -227,14 +226,10 @@ class _LostFoundCreatePageState
                         ? const SizedBox(
                             width: 18,
                             height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                            ),
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.send),
-                    label: Text(
-                      _submitting ? l10n.pending : l10n.save,
-                    ),
+                    label: Text(_submitting ? l10n.pending : l10n.save),
                   ),
                 ],
               ),

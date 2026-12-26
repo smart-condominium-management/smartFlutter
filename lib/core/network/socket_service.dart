@@ -7,7 +7,6 @@ import 'package:socket_io_client/socket_io_client.dart' as io;
 import '../constants/api_constants.dart';
 import '../errors/app_exception.dart';
 
-/// Documented Socket.IO event names (Contract Section 12.3).
 class SocketEvents {
   SocketEvents._();
 
@@ -26,13 +25,18 @@ class SocketEvents {
   static const String roomUpdated = 'room:updated';
   static const String lostFoundCreated = 'lostfound:created';
   static const String lostFoundUpdated = 'lostfound:updated';
+
+  // Chat events
   static const String chatMessage = 'chat:message';
+  static const String chatTyping = 'chat:typing';
+  static const String chatPresence = 'chat:presence';
+
+  // Notification events
+  static const String notificationNew = 'notification:new';
+
   static const String promotionPublished = 'promotion:published';
 }
 
-/// Deduplicates Socket.IO events using the documented `id` field
-/// (Contract Section 12.4: "Every event has an id. Clients ignore an event id
-/// they have already shown.").
 class SocketEventDeduplicator {
   SocketEventDeduplicator({this.maxEntries = 500});
 
@@ -40,25 +44,22 @@ class SocketEventDeduplicator {
   final ListQueue<String> _order = ListQueue<String>();
   final Set<String> _seenIds = <String>{};
 
-  /// Returns `true` if the event should be processed, `false` if its `id` was
-  /// already seen.
   bool shouldProcess(Object? payload) {
-    if (payload is! Map) {
-      return true;
-    }
+    if (payload is! Map) return true;
+
     final rawId = payload['id'];
-    if (rawId is! String || rawId.isEmpty) {
-      return true;
-    }
-    if (_seenIds.contains(rawId)) {
-      return false;
-    }
+    if (rawId is! String || rawId.isEmpty) return true;
+
+    if (_seenIds.contains(rawId)) return false;
+
     _seenIds.add(rawId);
     _order.addLast(rawId);
+
     while (_order.length > maxEntries) {
       final oldest = _order.removeFirst();
       _seenIds.remove(oldest);
     }
+
     return true;
   }
 
@@ -71,7 +72,6 @@ class SocketEventDeduplicator {
 typedef SocketConnectErrorCallback = void Function(Object? error);
 typedef SocketEventHandler = void Function(dynamic data);
 
-/// Real-time Socket.IO connection manager aligned with Contract Section 12.
 class SocketService {
   SocketService({SocketEventDeduplicator? deduplicator})
     : _deduplicator = deduplicator ?? SocketEventDeduplicator();
@@ -79,7 +79,6 @@ class SocketService {
   final SocketEventDeduplicator _deduplicator;
   final Map<String, List<SocketEventHandler>> _listeners = {};
   final List<VoidCallback> _reconnectCallbacks = [];
-
   final Set<String> _attachedSocketEvents = <String>{};
 
   io.Socket? _socket;
@@ -90,21 +89,29 @@ class SocketService {
   bool get isConnected => _socket?.connected ?? false;
   bool get isActive => _socket != null;
 
-  /// Connects using `API_ORIGIN`, path `/socket.io`, and `{ token: accessToken }`
-  /// when authenticated or `{}` for the public room (Section 12.1).
   void connect({
     String? accessToken,
     String? origin,
     SocketConnectErrorCallback? onUnauthorizedHandshake,
   }) {
     final targetOrigin = origin ?? ApiConstants.resolvedSocketOrigin;
+
     if (targetOrigin.isEmpty) {
       throw const ConfigurationException(
         'Socket origin is not configured. Provide API_BASE_URL or SOCKET_URL.',
       );
     }
 
+    debugPrint('[SOCKET] Starting connection...');
+    debugPrint('[SOCKET] Server: $targetOrigin');
+    debugPrint('[SOCKET] Path: ${ApiConstants.socketPath}');
+    debugPrint(
+      '[SOCKET] Auth token available: '
+      '${accessToken != null && accessToken.isNotEmpty}',
+    );
+
     disconnect(clearListeners: false);
+
     _activeOrigin = targetOrigin;
     _onUnauthorizedHandshake = onUnauthorizedHandshake;
 
@@ -120,6 +127,7 @@ class SocketService {
         .build();
 
     final socket = io.io(targetOrigin, options);
+
     _attachCoreHandlers(socket);
     _attachRegisteredListeners(socket);
 
@@ -127,13 +135,13 @@ class SocketService {
     socket.connect();
   }
 
-  /// Reconnects an active socket using the newly rotated [newAccessToken]
-  /// (Contract Section 12.1).
   void reconnectWithToken(String newAccessToken) {
+    debugPrint('[SOCKET] Reconnecting with refreshed access token...');
+
     final targetOrigin = _activeOrigin ?? ApiConstants.resolvedSocketOrigin;
-    if (targetOrigin.isEmpty) {
-      return;
-    }
+
+    if (targetOrigin.isEmpty) return;
+
     connect(
       accessToken: newAccessToken,
       origin: targetOrigin,
@@ -141,23 +149,35 @@ class SocketService {
     );
   }
 
-  /// Registers a callback invoked on every reconnect so screens can refetch
-  /// REST lists (Contract Section 12.1).
+  /// Sends an event to the backend through Socket.IO.
+  void emitEvent(String event, [dynamic data]) {
+    if (!isConnected) {
+      debugPrint('[SOCKET] Cannot emit $event: socket is disconnected.');
+      return;
+    }
+
+    _socket!.emit(event, data);
+    debugPrint('[SOCKET] Event emitted: $event');
+  }
+
   VoidCallback addReconnectListener(VoidCallback callback) {
     _reconnectCallbacks.add(callback);
     return () => _reconnectCallbacks.remove(callback);
   }
 
-  /// Subscribes to a Socket.IO event with automatic `id`-based deduplication.
   VoidCallback onEvent(String event, SocketEventHandler handler) {
     final list = _listeners.putIfAbsent(event, () => []);
     list.add(handler);
+
     final socket = _socket;
+
     if (socket != null && _attachedSocketEvents.add(event)) {
       socket.on(event, (data) => _dispatchEvent(event, data));
     }
+
     return () {
       list.remove(handler);
+
       if (list.isEmpty) {
         _listeners.remove(event);
       }
@@ -166,30 +186,47 @@ class SocketService {
 
   void _attachCoreHandlers(io.Socket socket) {
     socket.onConnect((_) {
+      debugPrint('[SOCKET] Connected successfully!');
+      debugPrint('[SOCKET] Socket ID: ${socket.id}');
+
       if (_wasConnectedOnce) {
+        debugPrint('[SOCKET] Connection restored.');
+
         for (final cb in List<VoidCallback>.from(_reconnectCallbacks)) {
           cb();
         }
       }
+
       _wasConnectedOnce = true;
     });
 
     socket.onReconnect((_) {
+      debugPrint('[SOCKET] Reconnected.');
+
       for (final cb in List<VoidCallback>.from(_reconnectCallbacks)) {
         cb();
       }
     });
 
     socket.onConnectError((error) {
+      debugPrint('[SOCKET] Connection error: $error');
+
       final text = error?.toString() ?? '';
+
       if (text.contains('UNAUTHORIZED')) {
+        debugPrint('[SOCKET] Server rejected authentication.');
         _onUnauthorizedHandshake?.call(error);
       }
+    });
+
+    socket.onDisconnect((reason) {
+      debugPrint('[SOCKET] Disconnected: $reason');
     });
   }
 
   void _attachRegisteredListeners(io.Socket socket) {
     _attachedSocketEvents.clear();
+
     for (final event in _listeners.keys) {
       if (_attachedSocketEvents.add(event)) {
         socket.on(event, (data) => _dispatchEvent(event, data));
@@ -198,23 +235,31 @@ class SocketService {
   }
 
   void _dispatchEvent(String event, dynamic data) {
-    if (!_deduplicator.shouldProcess(data)) {
-      return;
-    }
+    if (!_deduplicator.shouldProcess(data)) return;
+
+    debugPrint('[SOCKET] Event received: $event');
+
     final handlers = List<SocketEventHandler>.from(
       _listeners[event] ?? const [],
     );
+
     for (final handler in handlers) {
       handler(data);
     }
   }
 
   void disconnect({bool clearListeners = true}) {
+    if (_socket != null) {
+      debugPrint('[SOCKET] Closing connection...');
+    }
+
     _socket?.disconnect();
     _socket?.dispose();
     _socket = null;
+
     _attachedSocketEvents.clear();
     _wasConnectedOnce = false;
+
     if (clearListeners) {
       _listeners.clear();
       _reconnectCallbacks.clear();

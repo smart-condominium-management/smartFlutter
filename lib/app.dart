@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/constants/app_constants.dart';
+import 'core/network/socket_connection_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
@@ -9,6 +10,7 @@ import 'features/authentication/presentation/providers/auth_bootstrap_provider.d
 import 'features/notifications/presentation/providers/notification_provider.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/l10n.dart';
+import 'features/lost_found/presentation/providers/lost_found_provider.dart';
 
 /// Root application widget wired to Riverpod, authentication,
 /// GoRouter, localization, and theme.
@@ -17,7 +19,9 @@ class SmartCondominiumApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(socketConnectionProvider);
     ref.watch(notificationSocketListenerProvider);
+    ref.watch(lostFoundSocketListenerProvider);
     final router = ref.watch(appRouterProvider);
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
