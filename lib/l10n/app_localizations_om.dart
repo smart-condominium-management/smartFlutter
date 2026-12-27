@@ -321,13 +321,13 @@ class AppLocalizationsOm extends AppLocalizations {
       'Kaffaltii erguun hin milkoofne. Irra deebi\'ii yaali.';
 
   @override
-  String get notificationsTitle => 'Beeksisawwan';
+  String get notificationsTitle => 'Yaadachiisa';
 
   @override
-  String get notificationsError => 'Beeksisawwan fe\'uun hin danda\'amne.';
+  String get notificationsError => 'Yaadachiisa fe\'uun hin danda\'amne.';
 
   @override
-  String get noNotifications => 'Beeksisni ammaaf hin jiru.';
+  String get noNotifications => 'Yaadachiisni ammaaf hin jiru.';
 
   @override
   String get markAllRead => 'Hunda akka dubbifame mallattoo godhi';
