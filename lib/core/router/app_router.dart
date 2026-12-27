@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
+import '../../features/authentication/presentation/pages/registration_page.dart';
 import '../../features/announcements/data/models/announcement.dart';
 import '../../features/announcements/presentation/pages/announcement_detail_page.dart';
 import '../../features/announcements/presentation/pages/announcements_page.dart';
@@ -56,7 +56,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) {
       final sessionStatus = ref.read(authSessionProvider);
       final currentLocation = state.matchedLocation;
-
+      final isRegisterPage = currentLocation == RouteNames.registerPath;
       final isLoginPage = currentLocation == RouteNames.loginPath;
       final isChangePasswordPage =
           currentLocation == RouteNames.changePasswordPath;
@@ -82,7 +82,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       if (sessionStatus == AuthSessionStatus.unauthenticated ||
           sessionStatus == AuthSessionStatus.pendingVerification ||
           sessionStatus == AuthSessionStatus.suspended) {
-        if (!isLoginPage) {
+        if (!isLoginPage && !isRegisterPage) {
           return RouteNames.loginPath;
         }
         return null;
@@ -91,17 +91,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       return null;
     },
 
-    routes: [
-      GoRoute(
-        name: RouteNames.login,
-        path: RouteNames.loginPath,
-        builder: (context, state) => const LoginPage(),
-      ),
-      GoRoute(
-        name: RouteNames.changePassword,
-        path: RouteNames.changePasswordPath,
-        builder: (context, state) => const ChangePasswordPage(),
-      ),
+        routes: [
+          GoRoute(
+            name: RouteNames.login,
+            path: RouteNames.loginPath,
+            builder: (context, state) => const LoginPage(),
+          ),
+          GoRoute(
+            name: RouteNames.register,
+            path: RouteNames.registerPath,
+            builder: (context, state) => const RegistrationPage(),
+          ),
+          GoRoute(
+            name: RouteNames.changePassword,
+            path: RouteNames.changePasswordPath,
+            builder: (context, state) => const ChangePasswordPage(),
+          ),
 
       ShellRoute(
         builder: (context, state, child) => HomeShellPage(child: child),

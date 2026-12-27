@@ -322,6 +322,54 @@ class AppLocalizationsAm extends AppLocalizations {
   String get markAllRead => 'ሁሉንም እንደተነበበ ምልክት አድርግ';
 
   @override
+  String get regCondoCode => 'የኮንዶሚኒየም ኮድ';
+
+  @override
+  String get regCondoCodeRequired => 'እባክዎ የኮንዶሚኒየም ኮድ ያስገቡ።';
+
+  @override
+  String get regUnit => 'ቤት';
+
+  @override
+  String get regSelectUnitError => 'እባክዎ ቤትዎን ይምረጡ።';
+
+  @override
+  String get regFullName => 'ሙሉ ስም';
+
+  @override
+  String get regFullNameRequired => 'እባክዎ ሙሉ ስምዎን ያስገቡ።';
+
+  @override
+  String get regPasswordTooShort => 'የይለፍ ቃሉ ቢያንስ 8 ቁምፊ መሆን አለበት።';
+
+  @override
+  String get regFaydaId => 'የፋይዳ ቁጥር';
+
+  @override
+  String get regFaydaRequired => 'እባክዎ የፋይዳ ቁጥርዎን ያስገቡ።';
+
+  @override
+  String get regEmailOptional => 'ኢሜይል (አማራጭ)';
+
+  @override
+  String get regIdUploadTitle => 'የመታወቂያ ፎቶዎችን ይላኩ';
+
+  @override
+  String get regFrontId => 'የመታወቂያ ፊት';
+
+  @override
+  String get regBackId => 'የመታወቂያ ጀርባ';
+
+  @override
+  String get regUploadIdError => 'እባክዎ ሁለቱንም የመታወቂያ ፎቶዎች ይላኩ።';
+
+  @override
+  String get regSuccessTitle => 'ምዝገባ ተልኳል';
+
+  @override
+  String get regSuccessBody => 'መለያዎ በኮሚቴው ማረጋገጫ በመጠበቅ ላይ ነው።';
+
+  @override
   String get equbTitle => 'እቁብ';
 
   @override

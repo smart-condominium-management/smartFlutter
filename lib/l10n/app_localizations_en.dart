@@ -329,6 +329,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markAllRead => 'Mark all read';
 
   @override
+  String get regCondoCode => 'Condominium code';
+
+  @override
+  String get regCondoCodeRequired => 'Please enter the condominium code.';
+
+  @override
+  String get regUnit => 'Unit';
+
+  @override
+  String get regSelectUnitError => 'Please select your unit.';
+
+  @override
+  String get regFullName => 'Full name';
+
+  @override
+  String get regFullNameRequired => 'Please enter your full name.';
+
+  @override
+  String get regPasswordTooShort => 'Password must be at least 8 characters.';
+
+  @override
+  String get regFaydaId => 'Fayda ID';
+
+  @override
+  String get regFaydaRequired => 'Please enter your Fayda ID.';
+
+  @override
+  String get regEmailOptional => 'Email (optional)';
+
+  @override
+  String get regIdUploadTitle => 'Upload ID photos';
+
+  @override
+  String get regFrontId => 'Front of ID';
+
+  @override
+  String get regBackId => 'Back of ID';
+
+  @override
+  String get regUploadIdError => 'Please upload both ID photos.';
+
+  @override
+  String get regSuccessTitle => 'Registration submitted';
+
+  @override
+  String get regSuccessBody =>
+      'Your account is pending committee verification.';
+
+  @override
   String get equbTitle => 'Equb';
 
   @override

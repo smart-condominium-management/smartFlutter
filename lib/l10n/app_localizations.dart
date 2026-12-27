@@ -703,6 +703,102 @@ abstract class AppLocalizations {
   /// **'Mark all read'**
   String get markAllRead;
 
+  /// No description provided for @regCondoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Condominium code'**
+  String get regCondoCode;
+
+  /// No description provided for @regCondoCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the condominium code.'**
+  String get regCondoCodeRequired;
+
+  /// No description provided for @regUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get regUnit;
+
+  /// No description provided for @regSelectUnitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your unit.'**
+  String get regSelectUnitError;
+
+  /// No description provided for @regFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get regFullName;
+
+  /// No description provided for @regFullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name.'**
+  String get regFullNameRequired;
+
+  /// No description provided for @regPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters.'**
+  String get regPasswordTooShort;
+
+  /// No description provided for @regFaydaId.
+  ///
+  /// In en, this message translates to:
+  /// **'Fayda ID'**
+  String get regFaydaId;
+
+  /// No description provided for @regFaydaRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your Fayda ID.'**
+  String get regFaydaRequired;
+
+  /// No description provided for @regEmailOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get regEmailOptional;
+
+  /// No description provided for @regIdUploadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload ID photos'**
+  String get regIdUploadTitle;
+
+  /// No description provided for @regFrontId.
+  ///
+  /// In en, this message translates to:
+  /// **'Front of ID'**
+  String get regFrontId;
+
+  /// No description provided for @regBackId.
+  ///
+  /// In en, this message translates to:
+  /// **'Back of ID'**
+  String get regBackId;
+
+  /// No description provided for @regUploadIdError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload both ID photos.'**
+  String get regUploadIdError;
+
+  /// No description provided for @regSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration submitted'**
+  String get regSuccessTitle;
+
+  /// No description provided for @regSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is pending committee verification.'**
+  String get regSuccessBody;
+
   /// No description provided for @equbTitle.
   ///
   /// In en, this message translates to:

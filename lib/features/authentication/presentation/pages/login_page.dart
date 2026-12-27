@@ -223,14 +223,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 16),
 
-                    Text(
-                      l10n.errAccountNotVerified,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
+                    TextButton(
+                      onPressed: _isLoading
+                          ? null
+                          : () => context.push(RouteNames.registerPath),
+                      child: Text(l10n.register),
                     ),
                   ],
                 ),

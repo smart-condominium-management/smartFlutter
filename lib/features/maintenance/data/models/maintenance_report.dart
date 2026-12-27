@@ -1,3 +1,5 @@
+import 'maintenance_ai_guidance.dart';
+
 class MaintenanceReport {
   const MaintenanceReport({
     required this.id,
@@ -13,6 +15,7 @@ class MaintenanceReport {
     this.triageStatus,
     this.photoUrl,
     this.createdAt,
+    this.aiGuidance,
   });
 
   final String id;
@@ -28,8 +31,12 @@ class MaintenanceReport {
   final String? triageStatus;
   final String? photoUrl;
   final DateTime? createdAt;
+  final MaintenanceAiGuidance? aiGuidance;
 
   factory MaintenanceReport.fromJson(Map<String, dynamic> json) {
+    final rawGuidance =
+        json['aiGuidance'] ?? json['guidance'] ?? json['selfFixGuidance'];
+
     return MaintenanceReport(
       id: json['id']?.toString() ?? '',
       title: json['title']?.toString() ?? '',
@@ -43,11 +50,17 @@ class MaintenanceReport {
           ? (json['aiConfidence'] as num).toDouble()
           : null,
       aiReason: json['aiReason']?.toString(),
-      triageStatus: json['triageStatus']?.toString(),
+      triageStatus: json['triageStatus']?.toString() ??
+          json['aiStatus']?.toString(),
       photoUrl: json['photoUrl']?.toString(),
       createdAt: json['createdAt'] == null
           ? null
           : DateTime.tryParse(json['createdAt'].toString()),
+      aiGuidance: rawGuidance is Map
+          ? MaintenanceAiGuidance.fromJson(
+              Map<String, dynamic>.from(rawGuidance),
+            )
+          : null,
     );
   }
 }

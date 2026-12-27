@@ -333,6 +333,55 @@ class AppLocalizationsOm extends AppLocalizations {
   String get markAllRead => 'Hunda akka dubbifame mallattoo godhi';
 
   @override
+  String get regCondoCode => 'Koodii Kondominiyeemii';
+
+  @override
+  String get regCondoCodeRequired => 'Maaloo koodii kondominiyeemii galchi.';
+
+  @override
+  String get regUnit => 'Mana';
+
+  @override
+  String get regSelectUnitError => 'Maaloo mana keessan filadhu.';
+
+  @override
+  String get regFullName => 'Maqaa guutuu';
+
+  @override
+  String get regFullNameRequired => 'Maaloo maqaa keessan guutuu galchi.';
+
+  @override
+  String get regPasswordTooShort =>
+      'Jechi iccitii yoo xiqqaate qubee 8 ta\'uu qaba.';
+
+  @override
+  String get regFaydaId => 'Lakkoofsa Faydaa';
+
+  @override
+  String get regFaydaRequired => 'Maaloo lakkoofsa Faydaa galchi.';
+
+  @override
+  String get regEmailOptional => 'Imeelii (filannoo)';
+
+  @override
+  String get regIdUploadTitle => 'Suuraa eenyummaa olkaa\'i';
+
+  @override
+  String get regFrontId => 'Fuula eenyummaa';
+
+  @override
+  String get regBackId => 'Duuba eenyummaa';
+
+  @override
+  String get regUploadIdError => 'Maaloo suuraa eenyummaa lamaanuu olkaa\'i.';
+
+  @override
+  String get regSuccessTitle => 'Galmeen ergameera';
+
+  @override
+  String get regSuccessBody => 'Herregni keessan mirkaneessa koree eegaa jira.';
+
+  @override
   String get equbTitle => 'Equb';
 
   @override

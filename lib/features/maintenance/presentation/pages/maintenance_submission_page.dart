@@ -12,7 +12,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../data/maintenance_repository.dart';
 import '../../data/models/maintenance_report.dart';
 import '../providers/maintenance_provider.dart';
-
+import '../widgets/maintenance_ai_guidance_card.dart';
 class MaintenanceSubmissionPage extends ConsumerStatefulWidget {
   const MaintenanceSubmissionPage({super.key});
 
@@ -39,37 +39,6 @@ class _MaintenanceSubmissionPageState
     _descriptionController.dispose();
     super.dispose();
   }
-
-  // LOCALIZE MAINTENANCE STATUS
-  String _localizedStatus(String value, AppLocalizations l10n) {
-    switch (value.trim().toUpperCase()) {
-      case 'REPORTED':
-        return l10n.maintenanceStatusReported;
-      default:
-        return value;
-    }
-  }
-
-  // LOCALIZE MAINTENANCE CATEGORY
-  String _localizedCategory(String value, AppLocalizations l10n) {
-    switch (value.trim().toUpperCase()) {
-      case 'OTHER':
-        return l10n.maintenanceCategoryOther;
-      default:
-        return value;
-    }
-  }
-
-  // LOCALIZE MAINTENANCE PRIORITY
-  String _localizedPriority(String value, AppLocalizations l10n) {
-    switch (value.trim().toUpperCase()) {
-      case 'MEDIUM':
-        return l10n.maintenancePriorityMedium;
-      default:
-        return value;
-    }
-  }
-
   Future<void> _pickImage(ImageSource source) async {
     final l10n = AppLocalizations.of(context);
 
@@ -328,11 +297,10 @@ class _MaintenanceSubmissionPageState
     }
   }
 
-  Future<void> _showSubmissionResult(MaintenanceReport report) async {
-    final l10n = AppLocalizations.of(context);
-
+    Future<void> _showSubmissionResult(MaintenanceReport report) async {
     final triageStatus = report.triageStatus?.toUpperCase();
-    final needsReview = triageStatus == 'FALLBACK' || triageStatus == 'PENDING';
+    final needsReview =
+        triageStatus == 'FALLBACK' || triageStatus == 'PENDING';
 
     await showDialog<void>(
       context: context,
@@ -344,56 +312,50 @@ class _MaintenanceSubmissionPageState
             size: 48,
             color: needsReview ? Colors.orange : Colors.green,
           ),
-          title: Text(l10n.maintenanceReportSubmitted),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.maintenanceReportSaved),
-              const SizedBox(height: 16),
-              _ResultRow(
-                label: l10n.maintenanceStatus,
-                value: _localizedStatus(report.status, l10n),
-              ),
-              _ResultRow(
-                label: l10n.maintenanceCategory,
-                value:
-                    _localizedCategory(
-                      report.category ?? report.aiCategory ?? '',
-                      l10n,
-                    ).isEmpty
-                    ? l10n.maintenanceUnderReview
-                    : _localizedCategory(
-                        report.category ?? report.aiCategory ?? '',
-                        l10n,
-                      ),
-              ),
-              _ResultRow(
-                label: l10n.maintenancePriority,
-                value:
-                    _localizedPriority(
-                      report.priority ?? report.aiPriority ?? '',
-                      l10n,
-                    ).isEmpty
-                    ? l10n.maintenanceUnderReview
-                    : _localizedPriority(
-                        report.priority ?? report.aiPriority ?? '',
-                        l10n,
-                      ),
-              ),
-              if (report.aiConfidence != null)
+          title: const Text('Report submitted'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Your maintenance report has been saved successfully.',
+                ),
+                const SizedBox(height: 16),
+                _ResultRow(label: 'Status', value: report.status),
                 _ResultRow(
-                  label: l10n.maintenanceAiConfidence,
-                  value: '${(report.aiConfidence! * 100).toStringAsFixed(0)}%',
+                  label: 'Category',
+                  value: report.category ??
+                      report.aiCategory ??
+                      'Under review',
                 ),
-              if (needsReview) ...[
-                const SizedBox(height: 12),
-                Text(
-                  l10n.maintenanceReviewNotice,
-                  style: const TextStyle(color: Colors.orange),
+                _ResultRow(
+                  label: 'Priority',
+                  value: report.priority ??
+                      report.aiPriority ??
+                      'Under review',
                 ),
+                if (report.aiConfidence != null)
+                  _ResultRow(
+                    label: 'AI confidence',
+                    value:
+                        '${(report.aiConfidence! * 100).toStringAsFixed(0)}%',
+                  ),
+                if (needsReview) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Your report is saved and its AI assessment is under review.',
+                    style: TextStyle(color: Colors.orange),
+                  ),
+                ],
+                if (report.aiGuidance != null) ...[
+                  const SizedBox(height: 20),
+                  MaintenanceAiGuidanceCard(
+                    guidance: report.aiGuidance!,
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
           actions: [
             FilledButton(
@@ -401,7 +363,7 @@ class _MaintenanceSubmissionPageState
                 Navigator.pop(dialogContext);
                 context.pop();
               },
-              child: Text(l10n.maintenanceDone),
+              child: const Text('Done'),
             ),
           ],
         );

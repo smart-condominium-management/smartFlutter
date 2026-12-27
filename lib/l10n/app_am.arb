@@ -226,6 +226,22 @@
   "noLostFoundItems": "እስካሁን የጠፋ ወይም የተገኘ እቃ የለም።",
   "lostFoundCreated": "እቃው በተሳካ ሁኔታ ተለጥፏል።",
   "lostFoundClaim": "ጠይቅ / ተወያይ",
-  "lostFoundClaim": "ጠይቅ / ተወያይ",
-  "lostFoundClaimStarted": "ጥያቄ ተጀምሯል።"
+  "lostFoundClaimStarted": "ጥያቄ ተጀምሯል።",
+  "regCondoCode": "የኮንዶሚኒየም ኮድ",
+  "regCondoCodeRequired": "እባክዎ የኮንዶሚኒየም ኮድ ያስገቡ።",
+  "regUnit": "ቤት",
+  "regSelectUnitError": "እባክዎ ቤትዎን ይምረጡ።",
+  "regFullName": "ሙሉ ስም",
+  "regFullNameRequired": "እባክዎ ሙሉ ስምዎን ያስገቡ።",
+  "regPasswordTooShort": "የይለፍ ቃሉ ቢያንስ 8 ቁምፊ መሆን አለበት።",
+  "regFaydaId": "የፋይዳ ቁጥር",
+  "regFaydaRequired": "እባክዎ የፋይዳ ቁጥርዎን ያስገቡ።",
+  "regEmailOptional": "ኢሜይል (አማራጭ)",
+  "regIdUploadTitle": "የመታወቂያ ፎቶዎችን ይላኩ",
+  "regFrontId": "የመታወቂያ ፊት",
+  "regBackId": "የመታወቂያ ጀርባ",
+  "regUploadIdError": "እባክዎ ሁለቱንም የመታወቂያ ፎቶዎች ይላኩ።",
+  "regSuccessTitle": "ምዝገባ ተልኳል",
+  "regSuccessBody": "መለያዎ በኮሚቴው ማረጋገጫ በመጠበቅ ላይ ነው።"
+
 }

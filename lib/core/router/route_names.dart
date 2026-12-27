@@ -4,6 +4,9 @@ class RouteNames {
   static const String login = 'login';
   static const String loginPath = '/login';
 
+  static const String register = 'register';
+  static const String registerPath = '/register';
+
   static const String changePassword = 'change-password';
   static const String changePasswordPath = '/change-password';
 

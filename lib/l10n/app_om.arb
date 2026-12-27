@@ -226,5 +226,21 @@
   "noLostFoundItems": "Meeshaaleen badee fi argaman ammaaf hin jiran.",
   "lostFoundCreated": "Meeshaan milkaa'inaan maxxanfameera.",
   "lostFoundClaim": "Gaafadhu / Haasa'i",
-  "lostFoundClaimStarted": "Gaaffiin jalqabameera."
+  "lostFoundClaimStarted": "Gaaffiin jalqabameera.",
+    "regCondoCode": "Koodii Kondominiyeemii",
+  "regCondoCodeRequired": "Maaloo koodii kondominiyeemii galchi.",
+  "regUnit": "Mana",
+  "regSelectUnitError": "Maaloo mana keessan filadhu.",
+  "regFullName": "Maqaa guutuu",
+  "regFullNameRequired": "Maaloo maqaa keessan guutuu galchi.",
+  "regPasswordTooShort": "Jechi iccitii yoo xiqqaate qubee 8 ta'uu qaba.",
+  "regFaydaId": "Lakkoofsa Faydaa",
+  "regFaydaRequired": "Maaloo lakkoofsa Faydaa galchi.",
+  "regEmailOptional": "Imeelii (filannoo)",
+  "regIdUploadTitle": "Suuraa eenyummaa olkaa'i",
+  "regFrontId": "Fuula eenyummaa",
+  "regBackId": "Duuba eenyummaa",
+  "regUploadIdError": "Maaloo suuraa eenyummaa lamaanuu olkaa'i.",
+  "regSuccessTitle": "Galmeen ergameera",
+  "regSuccessBody": "Herregni keessan mirkaneessa koree eegaa jira."
 }
