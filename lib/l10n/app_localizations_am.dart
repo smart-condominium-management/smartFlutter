@@ -714,4 +714,174 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get lostFoundClaimStarted => 'ጥያቄ ተጀምሯል።';
+
+  @override
+  String get required => 'ያስፈልጋል';
+
+  @override
+  String get maintenanceReportsTitle => 'የጥገና ሪፖርቶች';
+
+  @override
+  String get maintenanceNewReport => 'አዲስ ሪፖርት';
+
+  @override
+  String get maintenanceLoadError => 'የጥገና ሪፖርቶችን መጫን አልተቻለም።';
+
+  @override
+  String get maintenanceNoReports => 'እስካሁን የጥገና ሪፖርት የለም።';
+
+  @override
+  String get maintenanceNoReportsHint => 'ያስገቧቸው ሪፖርቶች እዚህ ይታያሉ።';
+
+  @override
+  String get maintenanceStatusAssigned => 'ተመድቧል';
+
+  @override
+  String get maintenanceStatusInProgress => 'በሂደት ላይ';
+
+  @override
+  String get maintenanceStatusResolved => 'ተፈትቷል';
+
+  @override
+  String get maintenanceStatusClosed => 'ተዘግቷል';
+
+  @override
+  String get maintenancePriorityUrgent => 'አስቸኳይ';
+
+  @override
+  String get maintenancePriorityHigh => 'ከፍተኛ';
+
+  @override
+  String get maintenancePriorityLow => 'ዝቅተኛ';
+
+  @override
+  String get maintenanceCategoryPlumbing => 'የውሃ ቧንቧ ጥገና';
+
+  @override
+  String get maintenanceCategoryElectrical => 'የኤሌክትሪክ ጥገና';
+
+  @override
+  String get maintenanceCategoryCleaning => 'ጽዳት';
+
+  @override
+  String get maintenanceCategorySecurity => 'ደህንነት';
+
+  @override
+  String get maintenanceCategoryStructural => 'የህንፃ መዋቅር';
+
+  @override
+  String get maintenanceCategoryElevator => 'ሊፍት';
+
+  @override
+  String get maintenanceCategoryNoise => 'ጫጫታ';
+
+  @override
+  String get maintenanceSubmitted => 'የቀረበበት ቀን';
+
+  @override
+  String get lostFoundTypeLost => 'የጠፋ';
+
+  @override
+  String get lostFoundTypeFound => 'የተገኘ';
+
+  @override
+  String get lostFoundCategory => 'ምድብ';
+
+  @override
+  String get lostFoundCategoryElectronics => 'ኤሌክትሮኒክስ';
+
+  @override
+  String get lostFoundCategoryDocuments => 'ሰነዶች';
+
+  @override
+  String get lostFoundCategoryKeys => 'ቁልፎች';
+
+  @override
+  String get lostFoundCategoryClothing => 'ልብስ';
+
+  @override
+  String get lostFoundCategoryJewelry => 'ጌጣጌጥ';
+
+  @override
+  String get lostFoundCategoryOther => 'ሌላ';
+
+  @override
+  String get lostFoundFieldTitle => 'አርዕስት';
+
+  @override
+  String get lostFoundFieldDescription => 'መግለጫ';
+
+  @override
+  String get lostFoundFieldLocation => 'ቦታ';
+
+  @override
+  String get lostFoundDateLabel => 'የጠፋ/የተገኘበት ቀን';
+
+  @override
+  String get lostFoundLocationLabel => 'ቦታ';
+
+  @override
+  String get lostFoundReportedByLabel => 'የሪፖርት አድራጊ';
+
+  @override
+  String get lostFoundStatusOpen => 'ክፍት';
+
+  @override
+  String get lostFoundStatusMatched => 'ተዛምዷል';
+
+  @override
+  String get lostFoundStatusClaimed => 'ተጠይቋል';
+
+  @override
+  String get lostFoundStatusArchived => 'ተመዝግቧል';
+
+  @override
+  String get lostFoundMessageReporter => 'ለሪፖርት አድራጊው መልእክት ላክ';
+
+  @override
+  String get lostFoundClaimAndMessage => 'ጠይቅ እና መልእክት ላክ';
+
+  @override
+  String get lostFoundOpenConversation => 'ውይይት ክፈት';
+
+  @override
+  String get lostFoundChatTitle => 'የጠፋ እና የተገኘ ውይይት';
+
+  @override
+  String get lostFoundChatSubtitle => 'የኮንዶሚኒየም ማህበረሰብ';
+
+  @override
+  String get lostFoundChatLoadError => 'መልእክቶችን መጫን አልተቻለም።';
+
+  @override
+  String get lostFoundChatEmpty => 'እስካሁን መልእክት የለም።\nውይይት ይጀምሩ!';
+
+  @override
+  String lostFoundChatReplyingTo(String name) {
+    return 'ለ$name ምላሽ በመስጠት ላይ';
+  }
+
+  @override
+  String get lostFoundChatWriteMessage => 'መልእክት ይጻፉ...';
+
+  @override
+  String get lostFoundChatSendError => 'መልእክት መላክ አልተቻለም።';
+
+  @override
+  String get lostFoundChatYou => 'እርስዎ';
+
+  @override
+  String get lostFoundChatUnknownResident => 'ያልታወቀ ነዋሪ';
+
+  @override
+  String get lostFoundChatGeneral => 'ጠቅላላ ውይይት';
+
+  @override
+  String get lostFoundChatFoundItem => 'የተገኘ እቃ';
+
+  @override
+  String get lostFoundChatLostItem => 'የጠፋ እቃ';
+
+  @override
+  String get lostFoundChatRelatedUnavailable => 'ተዛማጅ ልጥፍ አይገኝም';
 }

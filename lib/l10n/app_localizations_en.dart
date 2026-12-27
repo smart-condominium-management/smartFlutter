@@ -735,4 +735,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lostFoundClaimStarted => 'Claim started.';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get maintenanceReportsTitle => 'Maintenance Reports';
+
+  @override
+  String get maintenanceNewReport => 'New Report';
+
+  @override
+  String get maintenanceLoadError => 'Unable to load maintenance reports.';
+
+  @override
+  String get maintenanceNoReports => 'No maintenance reports yet.';
+
+  @override
+  String get maintenanceNoReportsHint =>
+      'Your submitted reports will appear here.';
+
+  @override
+  String get maintenanceStatusAssigned => 'Assigned';
+
+  @override
+  String get maintenanceStatusInProgress => 'In progress';
+
+  @override
+  String get maintenanceStatusResolved => 'Resolved';
+
+  @override
+  String get maintenanceStatusClosed => 'Closed';
+
+  @override
+  String get maintenancePriorityUrgent => 'Urgent';
+
+  @override
+  String get maintenancePriorityHigh => 'High';
+
+  @override
+  String get maintenancePriorityLow => 'Low';
+
+  @override
+  String get maintenanceCategoryPlumbing => 'Plumbing';
+
+  @override
+  String get maintenanceCategoryElectrical => 'Electrical';
+
+  @override
+  String get maintenanceCategoryCleaning => 'Cleaning';
+
+  @override
+  String get maintenanceCategorySecurity => 'Security';
+
+  @override
+  String get maintenanceCategoryStructural => 'Structural';
+
+  @override
+  String get maintenanceCategoryElevator => 'Elevator';
+
+  @override
+  String get maintenanceCategoryNoise => 'Noise';
+
+  @override
+  String get maintenanceSubmitted => 'Submitted';
+
+  @override
+  String get lostFoundTypeLost => 'LOST';
+
+  @override
+  String get lostFoundTypeFound => 'FOUND';
+
+  @override
+  String get lostFoundCategory => 'Category';
+
+  @override
+  String get lostFoundCategoryElectronics => 'Electronics';
+
+  @override
+  String get lostFoundCategoryDocuments => 'Documents';
+
+  @override
+  String get lostFoundCategoryKeys => 'Keys';
+
+  @override
+  String get lostFoundCategoryClothing => 'Clothing';
+
+  @override
+  String get lostFoundCategoryJewelry => 'Jewelry';
+
+  @override
+  String get lostFoundCategoryOther => 'Other';
+
+  @override
+  String get lostFoundFieldTitle => 'Title';
+
+  @override
+  String get lostFoundFieldDescription => 'Description';
+
+  @override
+  String get lostFoundFieldLocation => 'Location';
+
+  @override
+  String get lostFoundDateLabel => 'Date lost/found';
+
+  @override
+  String get lostFoundLocationLabel => 'Location';
+
+  @override
+  String get lostFoundReportedByLabel => 'Reported by';
+
+  @override
+  String get lostFoundStatusOpen => 'Open';
+
+  @override
+  String get lostFoundStatusMatched => 'Matched';
+
+  @override
+  String get lostFoundStatusClaimed => 'Claimed';
+
+  @override
+  String get lostFoundStatusArchived => 'Archived';
+
+  @override
+  String get lostFoundMessageReporter => 'Message reporter';
+
+  @override
+  String get lostFoundClaimAndMessage => 'Claim and message';
+
+  @override
+  String get lostFoundOpenConversation => 'Open conversation';
+
+  @override
+  String get lostFoundChatTitle => 'Lost & Found Chat';
+
+  @override
+  String get lostFoundChatSubtitle => 'Condominium community';
+
+  @override
+  String get lostFoundChatLoadError => 'Could not load messages.';
+
+  @override
+  String get lostFoundChatEmpty => 'No messages yet.\nStart a conversation!';
+
+  @override
+  String lostFoundChatReplyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get lostFoundChatWriteMessage => 'Write a message...';
+
+  @override
+  String get lostFoundChatSendError => 'Could not send message.';
+
+  @override
+  String get lostFoundChatYou => 'You';
+
+  @override
+  String get lostFoundChatUnknownResident => 'Unknown resident';
+
+  @override
+  String get lostFoundChatGeneral => 'GENERAL CHAT';
+
+  @override
+  String get lostFoundChatFoundItem => 'FOUND ITEM';
+
+  @override
+  String get lostFoundChatLostItem => 'LOST ITEM';
+
+  @override
+  String get lostFoundChatRelatedUnavailable => 'Related post unavailable';
 }

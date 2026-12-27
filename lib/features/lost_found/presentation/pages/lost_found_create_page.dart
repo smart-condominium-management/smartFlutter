@@ -113,9 +113,15 @@ class _LostFoundCreatePageState extends ConsumerState<LostFoundCreatePage> {
                 padding: const EdgeInsets.all(20),
                 children: [
                   SegmentedButton<String>(
-                    segments: const [
-                      ButtonSegment(value: 'LOST', label: Text('LOST')),
-                      ButtonSegment(value: 'FOUND', label: Text('FOUND')),
+                    segments: [
+                      ButtonSegment(
+                        value: 'LOST',
+                        label: Text(l10n.lostFoundTypeLost),
+                      ),
+                      ButtonSegment(
+                        value: 'FOUND',
+                        label: Text(l10n.lostFoundTypeFound),
+                      ),
                     ],
                     selected: {_type},
                     onSelectionChanged: (s) => setState(() => _type = s.first),
@@ -124,29 +130,35 @@ class _LostFoundCreatePageState extends ConsumerState<LostFoundCreatePage> {
 
                   DropdownButtonFormField<String>(
                     initialValue: _category,
-                    decoration: const InputDecoration(
-                      labelText: 'Category',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.lostFoundCategory,
+                      border: const OutlineInputBorder(),
                     ),
-                    items: const [
+                    items: [
                       DropdownMenuItem(
                         value: 'ELECTRONICS',
-                        child: Text('Electronics'),
+                        child: Text(l10n.lostFoundCategoryElectronics),
                       ),
                       DropdownMenuItem(
                         value: 'DOCUMENTS',
-                        child: Text('Documents'),
+                        child: Text(l10n.lostFoundCategoryDocuments),
                       ),
-                      DropdownMenuItem(value: 'KEYS', child: Text('Keys')),
+                      DropdownMenuItem(
+                        value: 'KEYS',
+                        child: Text(l10n.lostFoundCategoryKeys),
+                      ),
                       DropdownMenuItem(
                         value: 'CLOTHING',
-                        child: Text('Clothing'),
+                        child: Text(l10n.lostFoundCategoryClothing),
                       ),
                       DropdownMenuItem(
                         value: 'JEWELRY',
-                        child: Text('Jewelry'),
+                        child: Text(l10n.lostFoundCategoryJewelry),
                       ),
-                      DropdownMenuItem(value: 'OTHER', child: Text('Other')),
+                      DropdownMenuItem(
+                        value: 'OTHER',
+                        child: Text(l10n.lostFoundCategoryOther),
+                      ),
                     ],
                     onChanged: (v) {
                       if (v != null) setState(() => _category = v);
@@ -156,12 +168,12 @@ class _LostFoundCreatePageState extends ConsumerState<LostFoundCreatePage> {
 
                   TextFormField(
                     controller: _titleController,
-                    decoration: const InputDecoration(
-                      labelText: 'Title',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.lostFoundFieldTitle,
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? 'Required' : null,
+                        (v == null || v.trim().isEmpty) ? l10n.required : null,
                   ),
                   const SizedBox(height: 16),
 
@@ -169,30 +181,30 @@ class _LostFoundCreatePageState extends ConsumerState<LostFoundCreatePage> {
                     controller: _descriptionController,
                     minLines: 3,
                     maxLines: 6,
-                    decoration: const InputDecoration(
-                      labelText: 'Description',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.lostFoundFieldDescription,
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? 'Required' : null,
+                        (v == null || v.trim().isEmpty) ? l10n.required : null,
                   ),
                   const SizedBox(height: 16),
 
                   TextFormField(
                     controller: _locationController,
-                    decoration: const InputDecoration(
-                      labelText: 'Location',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.lostFoundFieldLocation,
+                      border: const OutlineInputBorder(),
                     ),
                     validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? 'Required' : null,
+                        (v == null || v.trim().isEmpty) ? l10n.required : null,
                   ),
                   const SizedBox(height: 16),
 
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.calendar_today_outlined),
-                    title: const Text('Date lost/found'),
+                    title: Text(l10n.lostFoundDateLabel),
                     subtitle: Text(
                       '${_dateLostFound.year}-'
                       '${_dateLostFound.month.toString().padLeft(2, '0')}-'
@@ -205,14 +217,23 @@ class _LostFoundCreatePageState extends ConsumerState<LostFoundCreatePage> {
 
                   DropdownButtonFormField<String>(
                     initialValue: _lang,
-                    decoration: const InputDecoration(
-                      labelText: 'Language',
-                      border: OutlineInputBorder(),
+                    decoration: InputDecoration(
+                      labelText: l10n.language,
+                      border: const OutlineInputBorder(),
                     ),
-                    items: const [
-                      DropdownMenuItem(value: 'EN', child: Text('English')),
-                      DropdownMenuItem(value: 'AM', child: Text('Amharic')),
-                      DropdownMenuItem(value: 'OM', child: Text('Afaan Oromo')),
+                    items: [
+                      DropdownMenuItem(
+                        value: 'EN',
+                        child: Text(l10n.maintenanceEnglish),
+                      ),
+                      DropdownMenuItem(
+                        value: 'AM',
+                        child: Text(l10n.maintenanceAmharic),
+                      ),
+                      DropdownMenuItem(
+                        value: 'OM',
+                        child: Text(l10n.maintenanceOromo),
+                      ),
                     ],
                     onChanged: (v) {
                       if (v != null) setState(() => _lang = v);

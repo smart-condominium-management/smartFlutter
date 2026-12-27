@@ -27,7 +27,6 @@ class LostFoundDetailPage extends ConsumerWidget {
     final isFound = item.type.toUpperCase() == 'FOUND';
 
     try {
-      // Only submit a claim for a found item that is still open.
       if (isFound && item.status.toUpperCase() == 'OPEN') {
         await ref.read(lostFoundRepositoryProvider).startClaim(itemId);
         ref.invalidate(lostFoundDetailProvider(itemId));
@@ -114,7 +113,27 @@ class _DetailBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+
+    final isLost = item.type.toUpperCase() == 'LOST';
+
+    final typeLabel =
+        isLost ? l10n.lostFoundTypeLost : l10n.lostFoundTypeFound;
+
+    final statusLabel = switch (item.status.toUpperCase()) {
+      'OPEN' => l10n.lostFoundStatusOpen,
+      'MATCHED' => l10n.lostFoundStatusMatched,
+      'CLAIMED' => l10n.lostFoundStatusClaimed,
+      'ARCHIVED' => l10n.lostFoundStatusArchived,
+      _ => item.status,
+    };
+
+    final buttonLabel = isLost
+        ? l10n.lostFoundMessageReporter
+        : item.status.toUpperCase() == 'OPEN'
+            ? l10n.lostFoundClaimAndMessage
+            : l10n.lostFoundOpenConversation;
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -135,24 +154,18 @@ class _DetailBody extends StatelessWidget {
           style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        Text('${item.type} • ${item.status}'),
+        Text('$typeLabel • $statusLabel'),
         const SizedBox(height: 12),
         Text(item.description),
         const SizedBox(height: 12),
-        Text('Location: ${item.location}'),
+        Text('${l10n.lostFoundLocationLabel}: ${item.location}'),
         if (item.reporterName != null)
-          Text('Reported by: ${item.reporterName}'),
+          Text('${l10n.lostFoundReportedByLabel}: ${item.reporterName}'),
         const SizedBox(height: 24),
         FilledButton.icon(
           onPressed: onOpenChat,
           icon: const Icon(Icons.chat_outlined),
-          label: Text(
-            item.type.toUpperCase() == 'LOST'
-                ? 'Message reporter'
-                : item.status.toUpperCase() == 'OPEN'
-                ? 'Claim and message'
-                : 'Open conversation',
-          ),
+          label: Text(buttonLabel),
         ),
       ],
     );

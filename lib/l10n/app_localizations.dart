@@ -1464,6 +1464,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Claim started.'**
   String get lostFoundClaimStarted;
+
+  /// No description provided for @required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get required;
+
+  /// No description provided for @maintenanceReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance Reports'**
+  String get maintenanceReportsTitle;
+
+  /// No description provided for @maintenanceNewReport.
+  ///
+  /// In en, this message translates to:
+  /// **'New Report'**
+  String get maintenanceNewReport;
+
+  /// No description provided for @maintenanceLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load maintenance reports.'**
+  String get maintenanceLoadError;
+
+  /// No description provided for @maintenanceNoReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No maintenance reports yet.'**
+  String get maintenanceNoReports;
+
+  /// No description provided for @maintenanceNoReportsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your submitted reports will appear here.'**
+  String get maintenanceNoReportsHint;
+
+  /// No description provided for @maintenanceStatusAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get maintenanceStatusAssigned;
+
+  /// No description provided for @maintenanceStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get maintenanceStatusInProgress;
+
+  /// No description provided for @maintenanceStatusResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get maintenanceStatusResolved;
+
+  /// No description provided for @maintenanceStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get maintenanceStatusClosed;
+
+  /// No description provided for @maintenancePriorityUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get maintenancePriorityUrgent;
+
+  /// No description provided for @maintenancePriorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get maintenancePriorityHigh;
+
+  /// No description provided for @maintenancePriorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get maintenancePriorityLow;
+
+  /// No description provided for @maintenanceCategoryPlumbing.
+  ///
+  /// In en, this message translates to:
+  /// **'Plumbing'**
+  String get maintenanceCategoryPlumbing;
+
+  /// No description provided for @maintenanceCategoryElectrical.
+  ///
+  /// In en, this message translates to:
+  /// **'Electrical'**
+  String get maintenanceCategoryElectrical;
+
+  /// No description provided for @maintenanceCategoryCleaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleaning'**
+  String get maintenanceCategoryCleaning;
+
+  /// No description provided for @maintenanceCategorySecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Security'**
+  String get maintenanceCategorySecurity;
+
+  /// No description provided for @maintenanceCategoryStructural.
+  ///
+  /// In en, this message translates to:
+  /// **'Structural'**
+  String get maintenanceCategoryStructural;
+
+  /// No description provided for @maintenanceCategoryElevator.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevator'**
+  String get maintenanceCategoryElevator;
+
+  /// No description provided for @maintenanceCategoryNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Noise'**
+  String get maintenanceCategoryNoise;
+
+  /// No description provided for @maintenanceSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get maintenanceSubmitted;
+
+  /// No description provided for @lostFoundTypeLost.
+  ///
+  /// In en, this message translates to:
+  /// **'LOST'**
+  String get lostFoundTypeLost;
+
+  /// No description provided for @lostFoundTypeFound.
+  ///
+  /// In en, this message translates to:
+  /// **'FOUND'**
+  String get lostFoundTypeFound;
+
+  /// No description provided for @lostFoundCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get lostFoundCategory;
+
+  /// No description provided for @lostFoundCategoryElectronics.
+  ///
+  /// In en, this message translates to:
+  /// **'Electronics'**
+  String get lostFoundCategoryElectronics;
+
+  /// No description provided for @lostFoundCategoryDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get lostFoundCategoryDocuments;
+
+  /// No description provided for @lostFoundCategoryKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys'**
+  String get lostFoundCategoryKeys;
+
+  /// No description provided for @lostFoundCategoryClothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing'**
+  String get lostFoundCategoryClothing;
+
+  /// No description provided for @lostFoundCategoryJewelry.
+  ///
+  /// In en, this message translates to:
+  /// **'Jewelry'**
+  String get lostFoundCategoryJewelry;
+
+  /// No description provided for @lostFoundCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get lostFoundCategoryOther;
+
+  /// No description provided for @lostFoundFieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get lostFoundFieldTitle;
+
+  /// No description provided for @lostFoundFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get lostFoundFieldDescription;
+
+  /// No description provided for @lostFoundFieldLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get lostFoundFieldLocation;
+
+  /// No description provided for @lostFoundDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date lost/found'**
+  String get lostFoundDateLabel;
+
+  /// No description provided for @lostFoundLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get lostFoundLocationLabel;
+
+  /// No description provided for @lostFoundReportedByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by'**
+  String get lostFoundReportedByLabel;
+
+  /// No description provided for @lostFoundStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get lostFoundStatusOpen;
+
+  /// No description provided for @lostFoundStatusMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get lostFoundStatusMatched;
+
+  /// No description provided for @lostFoundStatusClaimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Claimed'**
+  String get lostFoundStatusClaimed;
+
+  /// No description provided for @lostFoundStatusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get lostFoundStatusArchived;
+
+  /// No description provided for @lostFoundMessageReporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Message reporter'**
+  String get lostFoundMessageReporter;
+
+  /// No description provided for @lostFoundClaimAndMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim and message'**
+  String get lostFoundClaimAndMessage;
+
+  /// No description provided for @lostFoundOpenConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Open conversation'**
+  String get lostFoundOpenConversation;
+
+  /// No description provided for @lostFoundChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost & Found Chat'**
+  String get lostFoundChatTitle;
+
+  /// No description provided for @lostFoundChatSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Condominium community'**
+  String get lostFoundChatSubtitle;
+
+  /// No description provided for @lostFoundChatLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load messages.'**
+  String get lostFoundChatLoadError;
+
+  /// No description provided for @lostFoundChatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.\nStart a conversation!'**
+  String get lostFoundChatEmpty;
+
+  /// No description provided for @lostFoundChatReplyingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String lostFoundChatReplyingTo(String name);
+
+  /// No description provided for @lostFoundChatWriteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message...'**
+  String get lostFoundChatWriteMessage;
+
+  /// No description provided for @lostFoundChatSendError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send message.'**
+  String get lostFoundChatSendError;
+
+  /// No description provided for @lostFoundChatYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get lostFoundChatYou;
+
+  /// No description provided for @lostFoundChatUnknownResident.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown resident'**
+  String get lostFoundChatUnknownResident;
+
+  /// No description provided for @lostFoundChatGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'GENERAL CHAT'**
+  String get lostFoundChatGeneral;
+
+  /// No description provided for @lostFoundChatFoundItem.
+  ///
+  /// In en, this message translates to:
+  /// **'FOUND ITEM'**
+  String get lostFoundChatFoundItem;
+
+  /// No description provided for @lostFoundChatLostItem.
+  ///
+  /// In en, this message translates to:
+  /// **'LOST ITEM'**
+  String get lostFoundChatLostItem;
+
+  /// No description provided for @lostFoundChatRelatedUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Related post unavailable'**
+  String get lostFoundChatRelatedUnavailable;
 }
 
 class _AppLocalizationsDelegate

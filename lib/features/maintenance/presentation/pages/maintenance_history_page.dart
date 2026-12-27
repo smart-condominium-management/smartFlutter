@@ -1,8 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/router/route_names.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/models/maintenance_report.dart';
 import '../providers/maintenance_provider.dart';
 
@@ -15,22 +16,17 @@ class MaintenanceHistoryPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final reportsAsync = ref.watch(maintenanceHistoryProvider);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final isAmharic = Localizations.localeOf(context).languageCode == 'am';
-
-    String tr(String english, String amharic) {
-      return isAmharic ? amharic : english;
-    }
-
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Maintenance Reports', 'የጥገና ሪፖርቶች'))),
+      appBar: AppBar(title: Text(l10n.maintenanceReportsTitle)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openSubmissionPage(context),
         icon: const Icon(Icons.add),
-        label: Text(tr('New Report', 'አዲስ ሪፖርት')),
+        label: Text(l10n.maintenanceNewReport),
       ),
       body: SafeArea(
         child: Center(
@@ -51,10 +47,7 @@ class MaintenanceHistoryPage extends ConsumerWidget {
                       ),
                       const SizedBox(height: 12),
                       Text(
-                        tr(
-                          'Unable to load maintenance reports.',
-                          'የጥገና ሪፖርቶችን መጫን አልተቻለም።',
-                        ),
+                        l10n.maintenanceLoadError,
                         textAlign: TextAlign.center,
                         style: textTheme.titleMedium,
                       ),
@@ -64,7 +57,7 @@ class MaintenanceHistoryPage extends ConsumerWidget {
                           ref.invalidate(maintenanceHistoryProvider);
                         },
                         icon: const Icon(Icons.refresh),
-                        label: Text(tr('Try Again', 'እንደገና ይሞክሩ')),
+                        label: Text(l10n.retry),
                       ),
                     ],
                   ),
@@ -89,20 +82,14 @@ class MaintenanceHistoryPage extends ConsumerWidget {
                         const SizedBox(height: 16),
                         Center(
                           child: Text(
-                            tr(
-                              'No maintenance reports yet.',
-                              'እስካሁን ምንም የጥገና ሪፖርት የለም።',
-                            ),
+                            l10n.maintenanceNoReports,
                             style: textTheme.titleMedium,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Center(
                           child: Text(
-                            tr(
-                              'Your submitted reports will appear here.',
-                              'ያስገቧቸው ሪፖርቶች እዚህ ይታያሉ።',
-                            ),
+                            l10n.maintenanceNoReportsHint,
                             textAlign: TextAlign.center,
                             style: textTheme.bodyMedium,
                           ),
@@ -123,10 +110,7 @@ class MaintenanceHistoryPage extends ConsumerWidget {
                     itemCount: reports.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (context, index) {
-                      return _MaintenanceReportCard(
-                        report: reports[index],
-                        isAmharic: isAmharic,
-                      );
+                      return _MaintenanceReportCard(report: reports[index]);
                     },
                   ),
                 );
@@ -140,63 +124,60 @@ class MaintenanceHistoryPage extends ConsumerWidget {
 }
 
 class _MaintenanceReportCard extends StatelessWidget {
-  const _MaintenanceReportCard({required this.report, required this.isAmharic});
+  const _MaintenanceReportCard({required this.report});
 
   final MaintenanceReport report;
-  final bool isAmharic;
 
-  String _tr(String english, String amharic) {
-    return isAmharic ? amharic : english;
-  }
-
-  String _translateStatus(String value) {
+  String _translateStatus(String value, AppLocalizations l10n) {
     switch (value.toUpperCase()) {
       case 'REPORTED':
-        return _tr('Reported', 'ሪፖርት ተደርጓል');
+        return l10n.maintenanceStatusReported;
       case 'ASSIGNED':
-        return _tr('Assigned', 'ተመድቧል');
+        return l10n.maintenanceStatusAssigned;
       case 'IN_PROGRESS':
-        return _tr('In Progress', 'በሂደት ላይ');
+        return l10n.maintenanceStatusInProgress;
       case 'RESOLVED':
-        return _tr('Resolved', 'ተፈትቷል');
+        return l10n.maintenanceStatusResolved;
       case 'CLOSED':
-        return _tr('Closed', 'ተዘግቷል');
+        return l10n.maintenanceStatusClosed;
       default:
         return value.replaceAll('_', ' ');
     }
   }
 
-  String _translatePriority(String value) {
+  String _translatePriority(String value, AppLocalizations l10n) {
     switch (value.toUpperCase()) {
       case 'URGENT':
-        return _tr('Urgent', 'አስቸኳይ');
+        return l10n.maintenancePriorityUrgent;
       case 'HIGH':
-        return _tr('High', 'ከፍተኛ');
+        return l10n.maintenancePriorityHigh;
       case 'MEDIUM':
-        return _tr('Medium', 'መካከለኛ');
+        return l10n.maintenancePriorityMedium;
       case 'LOW':
-        return _tr('Low', 'ዝቅተኛ');
+        return l10n.maintenancePriorityLow;
       default:
         return value;
     }
   }
 
-  String _translateCategory(String value) {
+  String _translateCategory(String value, AppLocalizations l10n) {
     switch (value.toUpperCase()) {
       case 'PLUMBING':
-        return _tr('Plumbing', 'የውሃ ቧንቧ ጥገና');
+        return l10n.maintenanceCategoryPlumbing;
       case 'ELECTRICAL':
-        return _tr('Electrical', 'የኤሌክትሪክ ጥገና');
+        return l10n.maintenanceCategoryElectrical;
       case 'CLEANING':
-        return _tr('Cleaning', 'ጽዳት');
+        return l10n.maintenanceCategoryCleaning;
       case 'SECURITY':
-        return _tr('Security', 'ደህንነት');
+        return l10n.maintenanceCategorySecurity;
       case 'STRUCTURAL':
-        return _tr('Structural', 'የህንፃ መዋቅር');
+        return l10n.maintenanceCategoryStructural;
       case 'ELEVATOR':
-        return _tr('Elevator', 'ሊፍት');
+        return l10n.maintenanceCategoryElevator;
+      case 'NOISE':
+        return l10n.maintenanceCategoryNoise;
       case 'OTHER':
-        return _tr('Other', 'ሌላ');
+        return l10n.maintenanceCategoryOther;
       default:
         return value.replaceAll('_', ' ');
     }
@@ -204,6 +185,7 @@ class _MaintenanceReportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -260,7 +242,7 @@ class _MaintenanceReportCard extends StatelessWidget {
                   ),
                 ),
                 _StatusChip(
-                  label: _translateStatus(status),
+                  label: _translateStatus(status, l10n),
                   color: statusColor,
                 ),
               ],
@@ -271,16 +253,19 @@ class _MaintenanceReportCard extends StatelessWidget {
             ],
             const Divider(height: 24),
             _DetailRow(
-              label: _tr('Category', 'ምድብ'),
-              value: _translateCategory(category),
+              label: l10n.maintenanceCategory,
+              value: _translateCategory(category, l10n),
             ),
             if (priority != null)
               _DetailRow(
-                label: _tr('Priority', 'ቅድሚያ'),
-                value: _translatePriority(priority),
+                label: l10n.maintenancePriority,
+                value: _translatePriority(priority, l10n),
                 valueColor: priorityColor,
               ),
-            _DetailRow(label: _tr('Submitted', 'የቀረበበት ቀን'), value: date),
+            _DetailRow(
+              label: l10n.maintenanceSubmitted,
+              value: date,
+            ),
             if (needsReview) ...[
               const SizedBox(height: 12),
               Row(
@@ -293,7 +278,7 @@ class _MaintenanceReportCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      _tr('Under review', 'በግምገማ ላይ ነው'),
+                      l10n.maintenanceUnderReview,
                       style: textTheme.bodySmall?.copyWith(
                         color: Colors.orange,
                         fontWeight: FontWeight.w600,

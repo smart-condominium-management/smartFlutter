@@ -743,4 +743,177 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get lostFoundClaimStarted => 'Gaaffiin jalqabameera.';
+
+  @override
+  String get required => 'Barbaachisa';
+
+  @override
+  String get maintenanceReportsTitle => 'Gabaasawwan Suphaa';
+
+  @override
+  String get maintenanceNewReport => 'Gabaasa Haaraa';
+
+  @override
+  String get maintenanceLoadError =>
+      'Gabaasawwan suphaa fe\'uun hin danda\'amne.';
+
+  @override
+  String get maintenanceNoReports => 'Gabaasni suphaa ammaaf hin jiru.';
+
+  @override
+  String get maintenanceNoReportsHint =>
+      'Gabaasawwan keessan as irratti ni mul\'atu.';
+
+  @override
+  String get maintenanceStatusAssigned => 'Ramadameera';
+
+  @override
+  String get maintenanceStatusInProgress => 'Adeemsa irra jira';
+
+  @override
+  String get maintenanceStatusResolved => 'Furmaatameera';
+
+  @override
+  String get maintenanceStatusClosed => 'Cufameera';
+
+  @override
+  String get maintenancePriorityUrgent => 'Ariifachiisaa';
+
+  @override
+  String get maintenancePriorityHigh => 'Ol\'aanaa';
+
+  @override
+  String get maintenancePriorityLow => 'Gadi aanaa';
+
+  @override
+  String get maintenanceCategoryPlumbing => 'Suphaa bishaanii';
+
+  @override
+  String get maintenanceCategoryElectrical => 'Suphaa elektirikii';
+
+  @override
+  String get maintenanceCategoryCleaning => 'Qulqulleessuu';
+
+  @override
+  String get maintenanceCategorySecurity => 'Nageenya';
+
+  @override
+  String get maintenanceCategoryStructural => 'Ijaarsa';
+
+  @override
+  String get maintenanceCategoryElevator => 'Liftii';
+
+  @override
+  String get maintenanceCategoryNoise => 'Sagalee';
+
+  @override
+  String get maintenanceSubmitted => 'Dhiyaate';
+
+  @override
+  String get lostFoundTypeLost => 'BADHATE';
+
+  @override
+  String get lostFoundTypeFound => 'ARGAME';
+
+  @override
+  String get lostFoundCategory => 'Ramaddii';
+
+  @override
+  String get lostFoundCategoryElectronics => 'Elektirooniksii';
+
+  @override
+  String get lostFoundCategoryDocuments => 'Dokumentoota';
+
+  @override
+  String get lostFoundCategoryKeys => 'Furtuu';
+
+  @override
+  String get lostFoundCategoryClothing => 'Uffata';
+
+  @override
+  String get lostFoundCategoryJewelry => 'Faaya';
+
+  @override
+  String get lostFoundCategoryOther => 'Kan biraa';
+
+  @override
+  String get lostFoundFieldTitle => 'Mata-duree';
+
+  @override
+  String get lostFoundFieldDescription => 'Ibsa';
+
+  @override
+  String get lostFoundFieldLocation => 'Bakka';
+
+  @override
+  String get lostFoundDateLabel => 'Guyyaa badhate/argame';
+
+  @override
+  String get lostFoundLocationLabel => 'Bakka';
+
+  @override
+  String get lostFoundReportedByLabel => 'Kan gabaase';
+
+  @override
+  String get lostFoundStatusOpen => 'Banaa';
+
+  @override
+  String get lostFoundStatusMatched => 'Walsimameera';
+
+  @override
+  String get lostFoundStatusClaimed => 'Gaafatameera';
+
+  @override
+  String get lostFoundStatusArchived => 'Kuufameera';
+
+  @override
+  String get lostFoundMessageReporter => 'Gabaasaa irratti ergaa';
+
+  @override
+  String get lostFoundClaimAndMessage => 'Gaafadhuun ergaa';
+
+  @override
+  String get lostFoundOpenConversation => 'Haasaa bani';
+
+  @override
+  String get lostFoundChatTitle => 'Haasaa Kan & Argame';
+
+  @override
+  String get lostFoundChatSubtitle => 'Hawaasa Kondominiyeemii';
+
+  @override
+  String get lostFoundChatLoadError => 'Ergaawwan fe\'uun hin danda\'amne.';
+
+  @override
+  String get lostFoundChatEmpty => 'Ergaan ammaaf hin jiru.\nHaasaa jalqabi!';
+
+  @override
+  String lostFoundChatReplyingTo(String name) {
+    return '$name\'f deebii kennamaa jira';
+  }
+
+  @override
+  String get lostFoundChatWriteMessage => 'Ergaa barreessi...';
+
+  @override
+  String get lostFoundChatSendError => 'Ergaa erguun hin danda\'amne.';
+
+  @override
+  String get lostFoundChatYou => 'Ati';
+
+  @override
+  String get lostFoundChatUnknownResident => 'Jiraataa hin beekamne';
+
+  @override
+  String get lostFoundChatGeneral => 'HAASAA WALIIGALAA';
+
+  @override
+  String get lostFoundChatFoundItem => 'MEESHAA ARGAME';
+
+  @override
+  String get lostFoundChatLostItem => 'MEESHAA BADHATE';
+
+  @override
+  String get lostFoundChatRelatedUnavailable =>
+      'Maxxansi walitti hidhame hin argamne';
 }

@@ -1,11 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_condo_mang/features/authentication/presentation/providers/auth_user_provider.dart';
 
+import '../../../../core/network/socket_service.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/lost_found_repository.dart';
 import '../../data/models/lost_found_item.dart';
 import '../providers/lost_found_provider.dart';
-import '../../../../core/network/socket_service.dart';
 
 class LostFoundChatPage extends ConsumerStatefulWidget {
   const LostFoundChatPage({super.key, required this.itemId});
@@ -46,12 +47,13 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
   }
 
   Future<void> _sendMessage() async {
+    final l10n = AppLocalizations.of(context);
     final content = _messageController.text.trim();
 
     if (content.isEmpty || _sending) return;
 
     setState(() => _sending = true);
-    debugPrint('Replying to message ID: ${_replyingTo?.id}');
+
     try {
       await ref
           .read(lostFoundRepositoryProvider)
@@ -73,9 +75,9 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
     } catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Could not send message: $error')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.lostFoundChatSendError)),
+      );
     } finally {
       if (mounted) {
         setState(() => _sending = false);
@@ -85,6 +87,7 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final messagesAsync = ref.watch(condoChatMessagesProvider);
     final itemsAsync = ref.watch(lostFoundListProvider);
     final currentUser = ref.watch(authUserProvider);
@@ -96,11 +99,14 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Lost & Found Chat'),
-            Text('Condominium community', style: TextStyle(fontSize: 12)),
+            Text(l10n.lostFoundChatTitle),
+            Text(
+              l10n.lostFoundChatSubtitle,
+              style: const TextStyle(fontSize: 12),
+            ),
           ],
         ),
       ),
@@ -113,28 +119,27 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('Could not load messages.'),
+                    Text(l10n.lostFoundChatLoadError),
                     const SizedBox(height: 8),
                     TextButton(
                       onPressed: () {
                         ref.invalidate(condoChatMessagesProvider);
                       },
-                      child: const Text('Retry'),
+                      child: Text(l10n.retry),
                     ),
                   ],
                 ),
               ),
               data: (messages) {
                 if (messages.isEmpty) {
-                  return const Center(
+                  return Center(
                     child: Text(
-                      'No messages yet.\nStart a conversation!',
+                      l10n.lostFoundChatEmpty,
                       textAlign: TextAlign.center,
                     ),
                   );
                 }
 
-                // Sort messages from oldest to newest.
                 final orderedMessages = [...messages];
 
                 orderedMessages.sort((a, b) {
@@ -144,9 +149,6 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
                   return a.createdAt!.compareTo(b.createdAt!);
                 });
 
-                // reverse:true places index 0 at the bottom.
-                // We therefore display the newest message first
-                // in the builder.
                 return ListView.builder(
                   reverse: true,
                   padding: const EdgeInsets.symmetric(
@@ -189,7 +191,6 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
 
           const Divider(height: 1),
 
-          // Reply preview above the message input.
           if (_replyingTo != null)
             Container(
               width: double.infinity,
@@ -204,7 +205,10 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Replying to ${_replyingTo!.senderName ?? 'Unknown'}',
+                          l10n.lostFoundChatReplyingTo(
+                            _replyingTo!.senderName ??
+                                l10n.lostFoundChatUnknownResident,
+                          ),
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 12,
@@ -241,7 +245,7 @@ class _LostFoundChatPageState extends ConsumerState<LostFoundChatPage> {
                       maxLines: 4,
                       textCapitalization: TextCapitalization.sentences,
                       decoration: InputDecoration(
-                        hintText: 'Write a message...',
+                        hintText: l10n.lostFoundChatWriteMessage,
                         filled: true,
                         fillColor: Theme.of(context)
                             .colorScheme
@@ -303,6 +307,7 @@ class _MessageBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
@@ -332,7 +337,10 @@ class _MessageBubble extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
-                  isMine ? 'You' : message.senderName ?? 'Unknown resident',
+                  isMine
+                      ? l10n.lostFoundChatYou
+                      : message.senderName ??
+                          l10n.lostFoundChatUnknownResident,
                   style: theme.textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -353,10 +361,9 @@ class _MessageBubble extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Related Lost & Found post.
                     if (message.lostFoundId == null)
                       Text(
-                        'GENERAL CHAT',
+                        l10n.lostFoundChatGeneral,
                         style: theme.textTheme.labelSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: textColor,
@@ -376,8 +383,8 @@ class _MessageBubble extends StatelessWidget {
                           children: [
                             Text(
                               relatedItem!.type.toUpperCase() == 'FOUND'
-                                  ? 'FOUND ITEM'
-                                  : 'LOST ITEM',
+                                  ? l10n.lostFoundChatFoundItem
+                                  : l10n.lostFoundChatLostItem,
                               style: theme.textTheme.labelSmall?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: textColor,
@@ -396,11 +403,10 @@ class _MessageBubble extends StatelessWidget {
                       )
                     else
                       Text(
-                        'Related post unavailable',
+                        l10n.lostFoundChatRelatedUnavailable,
                         style: theme.textTheme.labelSmall,
                       ),
 
-                    // Quoted original message.
                     if (originalMessage != null)
                       Container(
                         width: double.infinity,
@@ -417,7 +423,8 @@ class _MessageBubble extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              originalMessage!.senderName ?? 'Unknown',
+                              originalMessage!.senderName ??
+                                  l10n.lostFoundChatUnknownResident,
                               style: theme.textTheme.labelSmall?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: colors.primary,
